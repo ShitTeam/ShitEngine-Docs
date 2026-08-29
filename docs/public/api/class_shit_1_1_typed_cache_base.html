@@ -192,7 +192,8 @@ Public 成员函数</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>类型擦除缓存接口 —— <a class="el" href="class_shit_1_1_resource_manager.html" title="资源管理器（引擎上下文持有）—— 模板化统一门面">ResourceManager</a> 按资源类型注册缓存，经此统一遍历/清理 </p>
-<p>引擎/插件侧新增的资源类型缓存都以此基类指针进入管理器的类型注册表， GetResourceByUuid / 全量清理 / 日志计数只依赖本接口（无跨 DLL 模板问题）。 </p>
+<p>引擎/插件侧新增的资源类型缓存都以此基类指针进入管理器的类型注册表， GetResourceByUuid / 全量清理 / 日志计数只依赖本接口（无跨 DLL 模板问题）。</p>
+<p>注意：插件侧实例化的 <a class="el" href="class_shit_1_1_typed_resource_cache.html" title="类型化缓存 —— 统一「查缓存 → 工厂创建 → 加载 → 插入」模式">TypedResourceCache&lt;T&gt;</a> 其虚函数实现在插件 DLL 内—— 插件热卸载前必须先 <a class="el" href="class_shit_1_1_resource_manager.html#a0a411c917b6c53f4bbcf8e315c11fee8" title="清空某类资源的全部缓存（如 Clear&lt;Audio&gt;()）">ResourceManager::Clear&lt;T&gt;()</a> 清掉该类型缓存，否则引擎 关停遍历注册表会调进已卸载模块（将来做插件资源需补 <a class="el" href="class_shit_1_1_system.html" title="System 基类">System</a>:: unregisterSystemsBySource 同款按来源注销机制；引擎内置三类型不受影响）。 </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a271ada31a84e66ef683beb754734ab8e" name="a271ada31a84e66ef683beb754734ab8e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a271ada31a84e66ef683beb754734ab8e">&#9670;&#160;</a></span>~TypedCacheBase()</h2>
