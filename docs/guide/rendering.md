@@ -41,7 +41,7 @@ auto* sprite = go->addComponent<Shit::SpriteRenderer>();
 sprite->setTexturePath("textures/player.png");
 ```
 
-纹理由 `ResourceManager` 自动缓存。同一个 png 加载一百次也只占一份内存。
+纹理由 `ResourceManager` 自动缓存（经 `Load<Texture>(path)` 取用）。同一个 png 加载一百次也只占一份内存。
 
 ### 源矩形裁剪
 

@@ -113,6 +113,8 @@ Vector2 vel = body->getLinearVelocity();   // 读取速度
 
 力的单位是**像素·质量/秒²**。密度越大需要越大的力才能推动。
 
+> 施力、设速度等需稳定帧率的逻辑应放在 `Behavior::onFixedUpdate(fixedDt)` 而非 `onUpdate`——前者在固定步长阶段与物理同拍执行，帧率无关且模拟更稳定。详见下文[物理循环时机](#物理循环时机)。
+
 ## 属性控制
 
 ```cpp
@@ -123,14 +125,13 @@ body->setFixedRotation(true);              // 防止旋转（角色用）
 
 ## 物理循环时机
 
-```
-BehaviorSystem::update()   (priority   0)  → 用户力的代码
-PhysicsSystem2D::update()  (priority  50)  → b2World_Step + 同步 Transform
-RenderSystem::update()     (priority 100)  → 用更新后的位置渲染
-UIRenderSystem::update()   (priority 200)  → UI 叠加
-```
+ShitEngine 采用 **固定步长 + 变步长** 双循环（由 `Scene` 统一驱动）：
 
-用户的力/速度控制代码先执行，然后物理步进，最后渲染。这样物理驱动的移动每帧都正确反映在画面上。
+**固定步循环**（默认 60Hz；单渲染帧最多 3 步防死亡螺旋）：每固定步按 System 优先级先调 `fixedUpdate(fixedDt)`——`BehaviorSystem`（priority 0）驱动各 `Behavior::onFixedUpdate(fixedDt)`（施力 / 设速度放这里），随后 `PhysicsSystem2D`（priority 50）步进一次 Box2D、同步 `Transform` 并派发本步接触事件（`onCollisionEnter/Stay/Exit`）。
+
+**变步长循环**（每渲染帧）：`BehaviorSystem` 驱动 `onUpdate`（输入、移动、碰撞检测），`RenderSystem` / `UIRenderSystem` 用更新后的位置渲染。
+
+高帧率下部分渲染帧不执行固定步属预期；全局暂停时固定步整体冻结（画面冻结但 UI 可交互）。这样物理驱动的移动每帧都正确反映在画面上，且与帧率解耦。
 
 ## 完整示例
 

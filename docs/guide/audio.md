@@ -113,7 +113,7 @@ group->setVolume(0.3f);  // 批量调音量
 
 ## 缓存机制
 
-音频文件由 `ResourceManager` 统一管理（`Resource` 基类 + 会话级缓存）。第一次播的时候从磁盘加载，后续直接从缓存返回——不会重复读文件：
+音频文件由 `ResourceManager` 统一管理（`Resource` 基类 + 会话级缓存，经 `Load<Audio>(path)` 取用）。第一次播的时候从磁盘加载，后续直接从缓存返回——不会重复读文件：
 
 ```cpp
 // 第一次加载，磁盘 I/O

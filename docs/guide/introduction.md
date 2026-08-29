@@ -20,7 +20,7 @@ ShitEngine 是一个基于 **C++20** 的轻量级 2D 游戏引擎。它不依赖
 
 **因为想啃源码也啃得动。**
 
-如果有一天你想真正理解引擎在做什么——全部子系统收进 `EngineContext`，纹理/字体/音频由统一的 `Resource` 基类与缓存管理（带资产根解析），源码即文档，没有黑盒，没有魔法。
+如果有一天你想真正理解引擎在做什么——全部子系统收进 `EngineContext`，纹理/字体/音频由统一的 `Resource` 基类与 `ResourceManager::Load<T>` 模板门面管理（带资产根解析），源码即文档，没有黑盒，没有魔法。
 
 ## 核心架构
 
@@ -49,7 +49,7 @@ auto* player = scene->createGameObject("player");
 - `AnimationComponent` — 让 sprite 动起来
 - `Animator` — 参数驱动的动画状态机（状态/转换/float·bool·trigger）
 - `Tilemap` — 瓦片地图（网格刷图、.scene 序列化）
-- `Behavior` — 你自己的游戏逻辑——继承它，重写 `onUpdate`
+- `Behavior` — 你自己的游戏逻辑——继承它，重写 `onStart` / `onUpdate` / `onFixedUpdate`
 - `UITransform` / `UIImage` / `UIText` — UI 控件三件套
 - `UIButton` — 可交互按钮
 - `UITextBox` / `UITextArea` — 文本输入（含 IME 中文）
@@ -85,7 +85,7 @@ ShitEngine 内置了一套**编译期反射系统**，通过 libClang 解析源�
 | **Time** | 告诉你上一帧花了多久（DeltaTime）|
 | **Input** | 键盘鼠标 Down / Pressed / Released 三态 + 动作轴映射 |
 | **Config** | `config.json` / `settings.json` 读配置，没有就默认 |
-| **ResourceManager** | 纹理/音频/字体自动缓存，不重复加载 |
+| **ResourceManager** | 模板化 `Load<T>` 门面统一缓存纹理/音频/字体，`ResourceTraits` 可扩展新类型 |
 | **AudioPlayer** | 分层音频：master × group × track |
 | **EventBus** | 事件缓冲区，统一时刻派发 |
 | **SceneManager** | 单一当前场景 + LoadSceneFromFile 切换（唯一公开入口）|

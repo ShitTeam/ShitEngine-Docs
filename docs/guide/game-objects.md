@@ -176,16 +176,17 @@ go->removeComponent<MyComponent>();
 
 ## Behavior — 写你自己的游戏逻辑
 
-`Behavior` 是组件体系中最重要的一个——它是让你写自定义脚本的地方。它继承自 `Component`，额外加了两个阶段：
+`Behavior` 是组件体系中最重要的一个——它是让你写自定义脚本的地方。它继承自 `Component`，额外加了三个阶段：
 
 ```
-onCreate → onAttach → onStart → onUpdate(每帧) → onDetach → onDestroy
+onCreate → onAttach → onStart → (固定步)onFixedUpdate / (每帧)onUpdate → onDetach → onDestroy
 ```
 
 | 阶段 | 说明 |
 |---|---|
 | `onStart` | 第一次 update 前执行一次。适合缓存指针、初始化状态 |
-| `onUpdate` | **每帧执行**。适合输入处理、位置更新、碰撞检测 |
+| `onFixedUpdate` | **固定步长执行**（默认 60Hz，与物理步进同拍、先于本步物理模拟）。适合施力、设速度、计时器等需稳定帧率的逻辑 |
+| `onUpdate` | **每渲染帧执行**。适合输入处理、位置更新、碰撞检测 |
 
 ### 写一个 Behavior
 
@@ -208,6 +209,8 @@ class Player : public Shit::Behavior {
     }
 };
 ```
+
+需要稳定帧率的逻辑（施力、设速度、物理相关）放 `onFixedUpdate`——它在固定步长阶段与物理同拍执行，详见 [物理系统](/guide/physics)。
 
 ::: warning 命名提醒
 ShitEngine 中 `IsKeyPressed` = 持续按住（适合移动），`IsKeyDown` = 按下瞬间（适合跳跃）。这和 Unity/Godot 相反，详见[输入系统](/guide/input)。
@@ -288,7 +291,7 @@ private:
 
 | System | 驱动什么 | 优先级 |
 |---|---|---|
-| BehaviorSystem | 所有 Behavior 的 onStart/onUpdate | 0 |
+| BehaviorSystem | 所有 Behavior 的 onStart/onFixedUpdate/onUpdate | 0 |
 | PhysicsSystem2D | 2D 物理刚体模拟（可选，按需注册） | 50 |
 | RenderSystem | 所有 RendererComponent 的 onRender | 100 |
 | UIRenderSystem | 所有 UIRendererComponent 的 onRender + Raycasting + 聚焦 | 200 |

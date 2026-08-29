@@ -339,7 +339,7 @@ input->setCharacterLimit(16);  // 最多输入 16 个 UTF-8 字符
 ### 注意事项
 
 - **字体**：显示中文需要加载支持 CJK 字形的字体（如 NotoSansSC、SourceHanSans 等），默认的 Roboto 不含中文字形。
-- **字体缓存**：所有 UIText / UITextInput 系列共用 `ResourceManager::GetFont(path, size)` 缓存，同路径+字号只加载一次。
+- **字体缓存**：所有 UIText / UITextInput 系列共用 `ResourceManager::Load<Font>(path, size)` 缓存（`FontKey` = 路径+字号），同路径同字号只加载一次。
 - **输入框默认不自绘背景**：背景由同 GameObject 上的 `UIImage` 提供（与按钮一致），你也可通过 `setTextColor` 自行设色。
 
 ---
