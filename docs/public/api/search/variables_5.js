@@ -7,6 +7,7 @@ var searchData=
   ['framedurations_4',['frameDurations',['../struct_shit_1_1_animation_clip.html#a75386ce23f4b4d3e0c73fcbb05a45b10',1,'Shit::AnimationClip']]],
   ['frameheight_5',['frameHeight',['../struct_shit_1_1_animation_clip.html#a56bc3cb64fa74f13ecdf031d44e15a78',1,'Shit::AnimationClip']]],
   ['frames_6',['frames',['../struct_shit_1_1_animation_clip.html#a9c46f523f87401a418d5f261ea2b72ea',1,'Shit::AnimationClip']]],
-  ['framewidth_7',['frameWidth',['../struct_shit_1_1_animation_clip.html#a4ee78e8942a842be44aa8592bca6a979',1,'Shit::AnimationClip']]],
-  ['fromstate_8',['fromState',['../struct_shit_1_1_animator_transition.html#a04d785214421919229777e3019b05a78',1,'Shit::AnimatorTransition']]]
+  ['framesprites_7',['frameSprites',['../struct_shit_1_1_animation_clip.html#a85df32ad618e39fad6cbd9ca9cc54c30',1,'Shit::AnimationClip']]],
+  ['framewidth_8',['frameWidth',['../struct_shit_1_1_animation_clip.html#a4ee78e8942a842be44aa8592bca6a979',1,'Shit::AnimationClip']]],
+  ['fromstate_9',['fromState',['../struct_shit_1_1_animator_transition.html#a04d785214421919229777e3019b05a78',1,'Shit::AnimatorTransition']]]
 ];

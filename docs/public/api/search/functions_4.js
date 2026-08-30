@@ -6,5 +6,6 @@ var searchData=
   ['ensureshape_3',['ensureShape',['../class_shit_1_1_box_collider2_d.html#ad9713377b12abde3f340627ead8b7d04',1,'Shit::BoxCollider2D::ensureShape()'],['../class_shit_1_1_circle_collider2_d.html#ad9713377b12abde3f340627ead8b7d04',1,'Shit::CircleCollider2D::ensureShape()']]],
   ['error_4',['Error',['../class_shit_1_1_log.html#a38d349d74eb6ca356a7a9e5b29b0bdc8',1,'Shit::Log']]],
   ['evaluatetransitions_5',['evaluateTransitions',['../class_shit_1_1_animator.html#a73d6c35e0dc66e9657eba7c45a0b4f47',1,'Shit::Animator']]],
-  ['eventbus_6',['EventBus',['../class_shit_1_1_event_bus.html#aea518fa2333bad9241acb92f499b1c62',1,'Shit::EventBus::EventBus(const EventBus &amp;)=delete'],['../class_shit_1_1_event_bus.html#ab4fc8ca0de8c342fb85269a7d6c21c9b',1,'Shit::EventBus::EventBus(EventBus &amp;&amp;)=delete']]]
+  ['eventbus_6',['EventBus',['../class_shit_1_1_event_bus.html#aea518fa2333bad9241acb92f499b1c62',1,'Shit::EventBus::EventBus(const EventBus &amp;)=delete'],['../class_shit_1_1_event_bus.html#ab4fc8ca0de8c342fb85269a7d6c21c9b',1,'Shit::EventBus::EventBus(EventBus &amp;&amp;)=delete']]],
+  ['expandframestosprites_7',['expandFramesToSprites',['../struct_shit_1_1_animation_clip.html#a38a4bbba5b9c5e175433560e91d09216',1,'Shit::AnimationClip']]]
 ];

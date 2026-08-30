@@ -18,5 +18,6 @@ var searchData=
   ['eventbus_15',['EventBus',['../class_shit_1_1_event_bus.html',1,'EventBus'],['../class_shit_1_1_event_bus.html#aea518fa2333bad9241acb92f499b1c62',1,'Shit::EventBus::EventBus(const EventBus &amp;)=delete'],['../class_shit_1_1_event_bus.html#ab4fc8ca0de8c342fb85269a7d6c21c9b',1,'Shit::EventBus::EventBus(EventBus &amp;&amp;)=delete']]],
   ['eventbus_16',['eventBus',['../class_shit_1_1_engine_context.html#a62fbe3fc750d9394c8188c85aaf3717c',1,'Shit::EngineContext']]],
   ['eventbus_2eh_17',['EventBus.h',['../_event_bus_8h.html',1,'']]],
-  ['exittime_18',['exitTime',['../struct_shit_1_1_animator_transition.html#ae47dbd5b17b8cf39f96efc84d8a7a3dd',1,'Shit::AnimatorTransition']]]
+  ['exittime_18',['exitTime',['../struct_shit_1_1_animator_transition.html#ae47dbd5b17b8cf39f96efc84d8a7a3dd',1,'Shit::AnimatorTransition']]],
+  ['expandframestosprites_19',['expandFramesToSprites',['../struct_shit_1_1_animation_clip.html#a38a4bbba5b9c5e175433560e91d09216',1,'Shit::AnimationClip']]]
 ];

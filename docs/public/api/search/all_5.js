@@ -55,9 +55,10 @@ var searchData=
   ['framedurations_52',['frameDurations',['../struct_shit_1_1_animation_clip.html#a75386ce23f4b4d3e0c73fcbb05a45b10',1,'Shit::AnimationClip']]],
   ['frameheight_53',['frameHeight',['../struct_shit_1_1_animation_clip.html#a56bc3cb64fa74f13ecdf031d44e15a78',1,'Shit::AnimationClip']]],
   ['frames_54',['frames',['../struct_shit_1_1_animation_clip.html#a9c46f523f87401a418d5f261ea2b72ea',1,'Shit::AnimationClip']]],
-  ['framewidth_55',['frameWidth',['../struct_shit_1_1_animation_clip.html#a4ee78e8942a842be44aa8592bca6a979',1,'Shit::AnimationClip']]],
-  ['fromjson_56',['FromJson',['../class_shit_1_1_prefab.html#a7799270796d824226f9daafb14463bad',1,'Shit::Prefab']]],
-  ['fromjson_57',['fromJson',['../struct_shit_1_1_animation_clip.html#af45795b6689ae3e529abe569e6ef7fd7',1,'Shit::AnimationClip::fromJson()'],['../class_shit_1_1_scene_serializer.html#a92d24a1b1e91ebe5c228b9eb5d879409',1,'Shit::SceneSerializer::fromJson()']]],
-  ['fromsdl_58',['fromSDL',['../struct_shit_1_1_rect.html#add80e77d24ec5312c990b43f6a5f3b33',1,'Shit::Rect']]],
-  ['fromstate_59',['fromState',['../struct_shit_1_1_animator_transition.html#a04d785214421919229777e3019b05a78',1,'Shit::AnimatorTransition']]]
+  ['framesprites_55',['frameSprites',['../struct_shit_1_1_animation_clip.html#a85df32ad618e39fad6cbd9ca9cc54c30',1,'Shit::AnimationClip']]],
+  ['framewidth_56',['frameWidth',['../struct_shit_1_1_animation_clip.html#a4ee78e8942a842be44aa8592bca6a979',1,'Shit::AnimationClip']]],
+  ['fromjson_57',['FromJson',['../class_shit_1_1_prefab.html#a7799270796d824226f9daafb14463bad',1,'Shit::Prefab']]],
+  ['fromjson_58',['fromJson',['../struct_shit_1_1_animation_clip.html#af45795b6689ae3e529abe569e6ef7fd7',1,'Shit::AnimationClip::fromJson()'],['../class_shit_1_1_scene_serializer.html#a92d24a1b1e91ebe5c228b9eb5d879409',1,'Shit::SceneSerializer::fromJson()']]],
+  ['fromsdl_59',['fromSDL',['../struct_shit_1_1_rect.html#add80e77d24ec5312c990b43f6a5f3b33',1,'Shit::Rect']]],
+  ['fromstate_60',['fromState',['../struct_shit_1_1_animator_transition.html#a04d785214421919229777e3019b05a78',1,'Shit::AnimatorTransition']]]
 ];

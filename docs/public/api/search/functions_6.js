@@ -41,7 +41,7 @@ var searchData=
   ['getfontheight_38',['getFontHeight',['../class_shit_1_1_u_i_text_input.html#ab6290c5dcc3b5716d29ead2a86670753',1,'Shit::UITextInput']]],
   ['getfontpath_39',['getFontPath',['../class_shit_1_1_u_i_text.html#a68d3ab9331c4b1086e0692b0288e89c0',1,'Shit::UIText::getFontPath()'],['../class_shit_1_1_u_i_text_input.html#a68d3ab9331c4b1086e0692b0288e89c0',1,'Shit::UITextInput::getFontPath()']]],
   ['getfontsize_40',['getFontSize',['../class_shit_1_1_u_i_text.html#a04d14d037f00dc9ed6bfa3b7efff33fd',1,'Shit::UIText::getFontSize()'],['../class_shit_1_1_u_i_text_input.html#a04d14d037f00dc9ed6bfa3b7efff33fd',1,'Shit::UITextInput::getFontSize()']]],
-  ['getframe_41',['getFrame',['../class_shit_1_1_animation.html#a44bbb2d5baecccbea2df5f7ffccd08d9',1,'Shit::Animation']]],
+  ['getframe_41',['getFrame',['../class_shit_1_1_animation.html#a89ebc672ad117f113fe902da26d28519',1,'Shit::Animation']]],
   ['getframecount_42',['getFrameCount',['../class_shit_1_1_animation.html#a020bc01fe5af38371c152924e10e817e',1,'Shit::Animation::getFrameCount()'],['../class_shit_1_1_sprite_sheet.html#a020bc01fe5af38371c152924e10e817e',1,'Shit::SpriteSheet::getFrameCount()']]],
   ['getframeduration_43',['getFrameDuration',['../class_shit_1_1_animation.html#a81a7f3a1ecde30dfe86febe418d96124',1,'Shit::Animation']]],
   ['getframeheight_44',['getFrameHeight',['../class_shit_1_1_sprite_sheet.html#a6b72e2634e52bca5934299ffd9d455e8',1,'Shit::SpriteSheet']]],

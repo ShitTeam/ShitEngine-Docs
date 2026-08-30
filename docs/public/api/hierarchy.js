@@ -7,6 +7,7 @@ var hierarchy =
     [ "AnimatorState", "struct_shit_1_1_animator_state.html", null ],
     [ "AnimatorTransition", "struct_shit_1_1_animator_transition.html", null ],
     [ "AnimatorTransitionCondition", "struct_shit_1_1_animator_transition_condition.html", null ],
+    [ "AnimFrame", "struct_shit_1_1_anim_frame.html", null ],
     [ "AudioPlayer", "class_shit_1_1_audio_player.html", null ],
     [ "AudioTrack", "class_shit_1_1_audio_track.html", null ],
     [ "AxisBinding", "struct_shit_1_1_axis_binding.html", null ],

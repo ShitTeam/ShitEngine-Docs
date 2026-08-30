@@ -10,6 +10,7 @@ var annotated_dup =
       [ "AnimatorState", "struct_shit_1_1_animator_state.html", "struct_shit_1_1_animator_state" ],
       [ "AnimatorTransition", "struct_shit_1_1_animator_transition.html", "struct_shit_1_1_animator_transition" ],
       [ "AnimatorTransitionCondition", "struct_shit_1_1_animator_transition_condition.html", "struct_shit_1_1_animator_transition_condition" ],
+      [ "AnimFrame", "struct_shit_1_1_anim_frame.html", "struct_shit_1_1_anim_frame" ],
       [ "Audio", "class_shit_1_1_audio.html", "class_shit_1_1_audio" ],
       [ "AudioPlayer", "class_shit_1_1_audio_player.html", "class_shit_1_1_audio_player" ],
       [ "AudioSource", "class_shit_1_1_audio_source.html", "class_shit_1_1_audio_source" ],

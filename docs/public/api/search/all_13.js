@@ -8,7 +8,7 @@ var searchData=
   ['textinputgate_5',['textInputGate',['../class_shit_1_1_engine_context.html#af66f2c76efa2d73abacb2576c04beea7',1,'Shit::EngineContext']]],
   ['textinputgate_2eh_6',['TextInputGate.h',['../_text_input_gate_8h.html',1,'']]],
   ['texture_7',['Texture',['../class_shit_1_1_texture.html',1,'Texture'],['../class_shit_1_1_texture.html#a4352febdf7ad703745a2134e1ace33ff',1,'Shit::Texture::Texture()']]],
-  ['texturepath_8',['texturePath',['../struct_shit_1_1_animation_clip.html#a317ee047b4a1a39fcbc2e9b0461ef2b1',1,'Shit::AnimationClip']]],
+  ['texturepath_8',['texturePath',['../struct_shit_1_1_anim_frame.html#a317ee047b4a1a39fcbc2e9b0461ef2b1',1,'Shit::AnimFrame::texturePath'],['../struct_shit_1_1_animation_clip.html#a317ee047b4a1a39fcbc2e9b0461ef2b1',1,'Shit::AnimationClip::texturePath']]],
   ['threshold_9',['threshold',['../struct_shit_1_1_animator_transition_condition.html#a376acef8954eadc70f4b55e8e0588e13',1,'Shit::AnimatorTransitionCondition']]],
   ['tilemap_10',['Tilemap',['../class_shit_1_1_tilemap.html',1,'Tilemap'],['../class_shit_1_1_tilemap.html#ad2033e542abe87a295cce7c0c072b474',1,'Shit::Tilemap::Tilemap()']]],
   ['tilemap_2eh_11',['Tilemap.h',['../_tilemap_8h.html',1,'']]],

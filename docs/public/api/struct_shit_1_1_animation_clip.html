@@ -177,6 +177,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a098007f3dd2a938824a819aa09423ca9"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列化到 JSON（载体 / .anim 资产）  <br /></td></tr>
 <tr class="memitem:af45795b6689ae3e529abe569e6ef7fd7" id="r_af45795b6689ae3e529abe569e6ef7fd7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af45795b6689ae3e529abe569e6ef7fd7">fromJson</a> (const nlohmann::json &amp;j)</td></tr>
 <tr class="memdesc:af45795b6689ae3e529abe569e6ef7fd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 JSON 解析（失败返回 false，字段保持默认）  <br /></td></tr>
+<tr class="memitem:a38a4bbba5b9c5e175433560e91d09216" id="r_a38a4bbba5b9c5e175433560e91d09216"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a38a4bbba5b9c5e175433560e91d09216">expandFramesToSprites</a> ()</td></tr>
+<tr class="memdesc:a38a4bbba5b9c5e175433560e91d09216"><td class="mdescLeft">&#160;</td><td class="mdescRight">若 frameSprites 为空且 frames 非空，用网格+texturePath 展开填充 frameSprites（幂等）  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
@@ -203,15 +205,36 @@ Public 属性</h2></td></tr>
 <tr class="memitem:a0cf294044cc229207fd8966ede32a9bf" id="r_a0cf294044cc229207fd8966ede32a9bf"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0cf294044cc229207fd8966ede32a9bf">isDefault</a> = false</td></tr>
 <tr class="memdesc:a0cf294044cc229207fd8966ede32a9bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否默认播放（onStart 自动播放）  <br /></td></tr>
 <tr class="memitem:a9c46f523f87401a418d5f261ea2b72ea" id="r_a9c46f523f87401a418d5f261ea2b72ea"><td class="memItemLeft">std::vector&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9c46f523f87401a418d5f261ea2b72ea">frames</a></td></tr>
-<tr class="memdesc:a9c46f523f87401a418d5f261ea2b72ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局帧索引序列  <br /></td></tr>
+<tr class="memdesc:a9c46f523f87401a418d5f261ea2b72ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局帧索引序列（旧格式 / 单图集快捷选帧）  <br /></td></tr>
 <tr class="memitem:a75386ce23f4b4d3e0c73fcbb05a45b10" id="r_a75386ce23f4b4d3e0c73fcbb05a45b10"><td class="memItemLeft">std::vector&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a75386ce23f4b4d3e0c73fcbb05a45b10">frameDurations</a></td></tr>
-<tr class="memdesc:a75386ce23f4b4d3e0c73fcbb05a45b10"><td class="mdescLeft">&#160;</td><td class="mdescRight">每帧独立时长（秒，可选）。长度与 frames 相同时逐帧生效， 否则回退到统一 duration（Dope Sheet 时间轴，P29）  <br /></td></tr>
+<tr class="memdesc:a75386ce23f4b4d3e0c73fcbb05a45b10"><td class="mdescLeft">&#160;</td><td class="mdescRight">每帧独立时长（秒，可选）。长度与 frameSprites 等长时逐帧生效， 否则回退到统一 duration（Dope Sheet 时间轴，P29）  <br /></td></tr>
+<tr class="memitem:a85df32ad618e39fad6cbd9ca9cc54c30" id="r_a85df32ad618e39fad6cbd9ca9cc54c30"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_shit_1_1_anim_frame.html">AnimFrame</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a85df32ad618e39fad6cbd9ca9cc54c30">frameSprites</a></td></tr>
+<tr class="memdesc:a85df32ad618e39fad6cbd9ca9cc54c30"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行时真值：每帧 {纹理路径 + 源矩形}，支持跨图集多纹理。 空 = 旧格式，由 fromJson 从 frames+网格+texturePath 展开  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>动画剪辑（可序列化数据，P28） </p>
 <p>一份动画剪辑描述"从某张精灵表纹理按网格切出的帧序列 + 播放参数"。 作为独立数据类，既可作为运行时/编辑器的动画数据，也可序列化为 <span class="tt">.anim</span> 资产 （AnimationClip 资产化）或内嵌进 <a class="el" href="class_shit_1_1_animator.html" title="动画状态机 / Animator（P28）">Animator</a> / <a class="el" href="class_shit_1_1_animation_component.html" title="动画组件 / Animator（可序列化多剪辑版本）">AnimationComponent</a> 的载体字符串。</p>
-<p>frames 为 <a class="el" href="class_shit_1_1_sprite_sheet.html" title="Sprite sheet grid cutter">SpriteSheet</a> 全局帧索引序列（与 <a class="el" href="class_shit_1_1_animation_component.html#a35603aab48b6df36d41ee5c7b3dccc5a">AnimationComponent::play</a> 的 frames 语义一致）。 </p>
+<p>frames 为 <a class="el" href="class_shit_1_1_sprite_sheet.html" title="Sprite sheet grid cutter">SpriteSheet</a> 全局帧索引序列（与 <a class="el" href="class_shit_1_1_animation_component.html#a35603aab48b6df36d41ee5c7b3dccc5a">AnimationComponent::play</a> 的 frames 语义一致）。 frameSprites 为运行时真值（每帧自带纹理路径，支持跨图集多纹理）； 旧格式（frames + 网格 + texturePath）加载时由 fromJson 自动展开为 frameSprites。 </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a38a4bbba5b9c5e175433560e91d09216" name="a38a4bbba5b9c5e175433560e91d09216"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38a4bbba5b9c5e175433560e91d09216">&#9670;&#160;</a></span>expandFramesToSprites()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void expandFramesToSprites </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>若 frameSprites 为空且 frames 非空，用网格+texturePath 展开填充 frameSprites（幂等） </p>
+
+</div>
+</div>
 <a id="af45795b6689ae3e529abe569e6ef7fd7" name="af45795b6689ae3e529abe569e6ef7fd7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af45795b6689ae3e529abe569e6ef7fd7">&#9670;&#160;</a></span>fromJson()</h2>
 
@@ -295,7 +318,7 @@ Public 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>每帧独立时长（秒，可选）。长度与 frames 相同时逐帧生效， 否则回退到统一 duration（Dope Sheet 时间轴，P29） </p>
+<p>每帧独立时长（秒，可选）。长度与 frameSprites 等长时逐帧生效， 否则回退到统一 duration（Dope Sheet 时间轴，P29） </p>
 
 </div>
 </div>
@@ -327,7 +350,23 @@ Public 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>全局帧索引序列 </p>
+<p>全局帧索引序列（旧格式 / 单图集快捷选帧） </p>
+
+</div>
+</div>
+<a id="a85df32ad618e39fad6cbd9ca9cc54c30" name="a85df32ad618e39fad6cbd9ca9cc54c30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85df32ad618e39fad6cbd9ca9cc54c30">&#9670;&#160;</a></span>frameSprites</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="struct_shit_1_1_anim_frame.html">AnimFrame</a>&gt; frameSprites</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>运行时真值：每帧 {纹理路径 + 源矩形}，支持跨图集多纹理。 空 = 旧格式，由 fromJson 从 frames+网格+texturePath 展开 </p>
 
 </div>
 </div>
