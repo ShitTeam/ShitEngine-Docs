@@ -11,11 +11,11 @@ hero:
     alt: ShitEngine Logo
   actions:
     - theme: brand
+      text: 了解更多
+      link: /guide/introduction
+    - theme: alt
       text: 快速开始
       link: /guide/quick_start
-    - theme: alt
-      text: 可视化编辑器
-      link: /guide/editor
 
 features:
   - title: 可视化编辑器
