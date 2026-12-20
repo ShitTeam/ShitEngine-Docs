@@ -19,7 +19,6 @@ var class_shit_1_1_rigid_body2_d =
     [ "getLinearVelocity", "class_shit_1_1_rigid_body2_d.html#a0247d583fec416ff2525a2c6b4d2f419", null ],
     [ "hasValidBody", "class_shit_1_1_rigid_body2_d.html#aab0d57dd9c879d057ad83ae1977915a2", null ],
     [ "isFixedRotation", "class_shit_1_1_rigid_body2_d.html#a1eaadc1e86b3688c7430f556b29e3ade", null ],
-    [ "onAttach", "class_shit_1_1_rigid_body2_d.html#acbef2688cd43fd22241759f89fe12d28", null ],
     [ "onCreate", "class_shit_1_1_rigid_body2_d.html#acbe76e0ea44ef342a8c85726573860d4", null ],
     [ "onDestroy", "class_shit_1_1_rigid_body2_d.html#aee7be93617a6078496df31830d454990", null ],
     [ "onDetach", "class_shit_1_1_rigid_body2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914", null ],

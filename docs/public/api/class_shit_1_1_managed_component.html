@@ -201,6 +201,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:ab2a8d904ddcc93c9af17c7d1203d930c"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否有待重放的字段写入（诊断/测试用）  <br /></td></tr>
 <tr class="memitem:acbe76e0ea44ef342a8c85726573860d4" id="r_acbe76e0ea44ef342a8c85726573860d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acbe76e0ea44ef342a8c85726573860d4">onCreate</a> () override</td></tr>
 <tr class="memitem:acbef2688cd43fd22241759f89fe12d28" id="r_acbef2688cd43fd22241759f89fe12d28"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acbef2688cd43fd22241759f89fe12d28">onAttach</a> () override</td></tr>
+<tr class="memdesc:acbef2688cd43fd22241759f89fe12d28"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件挂载到活动场景时。**基类默认实现是唯一的注册入口**： 向 <a class="el" href="class_shit_1_1_scene.html" title="场景类">Scene</a> 广播挂载，由 <span class="tt">onComponentAttached</span> 返回 true 的 <a class="el" href="class_shit_1_1_system.html" title="System 基类">System</a> 认领并写 m_isRegistered。 子类覆写时必须先调用 <span class="tt"><a class="el" href="class_shit_1_1_component.html#a6f4c9e6fe81d4bffc712d4d0ae4d72ff" title="组件挂载到活动场景时。**基类默认实现是唯一的注册入口**： 向 Scene 广播挂载，由 onComponentAttached 返回 true 的 System 认领并写 m_isRegistere...">Component::onAttach()</a></span>——不要再自己写 <span class="tt"><a class="el" href="class_shit_1_1_component.html#ae8fd281c96362b5079bc11b6ae10007a">m_isRegistered</a> = scene-&gt;registerComponent(this)</span>（那段样板曾在 6 个组件族里各抄一遍）。  <br /></td></tr>
 <tr class="memitem:a14127bfdcd55437a44ca5a76b916d899" id="r_a14127bfdcd55437a44ca5a76b916d899"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a14127bfdcd55437a44ca5a76b916d899">onStart</a> () override</td></tr>
 <tr class="memdesc:a14127bfdcd55437a44ca5a76b916d899"><td class="mdescLeft">&#160;</td><td class="mdescRight">首次 update 前执行一次  <br /></td></tr>
 <tr class="memitem:a01685936d3f6560c6707a2ebc70520a4" id="r_a01685936d3f6560c6707a2ebc70520a4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01685936d3f6560c6707a2ebc70520a4">onFixedUpdate</a> (float fixedDt) override</td></tr>
@@ -214,6 +215,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:aa253ecb79b70c12b4747294ae23f1c92" id="r_aa253ecb79b70c12b4747294ae23f1c92"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa253ecb79b70c12b4747294ae23f1c92">onCollisionExit</a> (<a class="el" href="class_shit_1_1_behavior.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *other) override</td></tr>
 <tr class="memdesc:aa253ecb79b70c12b4747294ae23f1c92"><td class="mdescLeft">&#160;</td><td class="mdescRight">与 other 结束接触  <br /></td></tr>
 <tr class="memitem:ad43b1fbcd8f355c3f312fa47fb3be914" id="r_ad43b1fbcd8f355c3f312fa47fb3be914"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad43b1fbcd8f355c3f312fa47fb3be914">onDetach</a> () override</td></tr>
+<tr class="memdesc:ad43b1fbcd8f355c3f312fa47fb3be914"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件从场景卸下时。**基类默认实现是唯一的注销入口**： 向 <a class="el" href="class_shit_1_1_scene.html" title="场景类">Scene</a> 广播卸下并清 m_isRegistered。子类覆写时必须先调用 <span class="tt"><a class="el" href="class_shit_1_1_component.html#aae1f5204fbabb92a0de013b8f0fd6616" title="组件从场景卸下时。**基类默认实现是唯一的注销入口**： 向 Scene 广播卸下并清 m_isRegistered。子类覆写时必须先调用 Component::onDetach()。">Component::onDetach()</a></span>。  <br /></td></tr>
 <tr class="memitem:aee7be93617a6078496df31830d454990" id="r_aee7be93617a6078496df31830d454990"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
 <tr class="memitem:a9270529a4341cf8bf3f6a29a56556366" id="r_a9270529a4341cf8bf3f6a29a56556366"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9270529a4341cf8bf3f6a29a56556366">onAfterDeserialize</a> () override</td></tr>
 <tr class="memdesc:a9270529a4341cf8bf3f6a29a56556366"><td class="mdescLeft">&#160;</td><td class="mdescRight">反序列化完成后回调（Prefab::apply 逐组件调用一次，字段已写入）。 用于重建"直写字段绕过了 setter、无法自动触发的引擎状态"（如精灵纹理加载）。  <br /></td></tr>
@@ -555,7 +557,9 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>重载 <a class="el" href="class_shit_1_1_behavior.html#acbef2688cd43fd22241759f89fe12d28">Behavior</a> .</p>
+<p>组件挂载到活动场景时。**基类默认实现是唯一的注册入口**： 向 <a class="el" href="class_shit_1_1_scene.html" title="场景类">Scene</a> 广播挂载，由 <span class="tt">onComponentAttached</span> 返回 true 的 <a class="el" href="class_shit_1_1_system.html" title="System 基类">System</a> 认领并写 m_isRegistered。 子类覆写时必须先调用 <span class="tt"><a class="el" href="class_shit_1_1_component.html#a6f4c9e6fe81d4bffc712d4d0ae4d72ff" title="组件挂载到活动场景时。**基类默认实现是唯一的注册入口**： 向 Scene 广播挂载，由 onComponentAttached 返回 true 的 System 认领并写 m_isRegistere...">Component::onAttach()</a></span>——不要再自己写 <span class="tt"><a class="el" href="class_shit_1_1_component.html#ae8fd281c96362b5079bc11b6ae10007a">m_isRegistered</a> = scene-&gt;registerComponent(this)</span>（那段样板曾在 6 个组件族里各抄一遍）。 </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_component.html#a6f4c9e6fe81d4bffc712d4d0ae4d72ff">Component</a> .</p>
 
 </div>
 </div>
@@ -723,6 +727,8 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>组件从场景卸下时。**基类默认实现是唯一的注销入口**： 向 <a class="el" href="class_shit_1_1_scene.html" title="场景类">Scene</a> 广播卸下并清 m_isRegistered。子类覆写时必须先调用 <span class="tt"><a class="el" href="class_shit_1_1_component.html#aae1f5204fbabb92a0de013b8f0fd6616" title="组件从场景卸下时。**基类默认实现是唯一的注销入口**： 向 Scene 广播卸下并清 m_isRegistered。子类覆写时必须先调用 Component::onDetach()。">Component::onDetach()</a></span>。 </p>
+
 <p>重载 <a class="el" href="class_shit_1_1_behavior.html#ad43b1fbcd8f355c3f312fa47fb3be914">Behavior</a> .</p>
 
 </div>
@@ -888,7 +894,7 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>实例未就绪时暂存一次字段写入（供实例建成后重放） </p>
-<p>── 为什么需要它（真实缺陷，非防御性代码）──────────────────────────── <span class="tt">Prefab::applyInternal</span> 的顺序是：**先**用工厂建组件 → <b>再**把 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里的字段逐个 <span class="tt"><a class="el" href="namespace_shit_1_1_field_codec.html#a97a3277a2118f6dbafb418e147de183d" title="JSON → FieldValue（按 kind 校验形状）">FieldCodec::FromJson</a></span> 写进去 → **最后</b> <span class="tt">addComponentInstance</span> 挂载。而托管实例只在挂载后 （<span class="tt"><a class="el" href="#acbef2688cd43fd22241759f89fe12d28">ManagedComponent::onAttach</a></span>）才创建 —— 于是字段写入的那一刻 <span class="tt">m_script == 0</span>，写访问器找不到实例，返回 false， <span class="tt"><a class="el" href="class_shit_1_1_prefab.html" title="预制体，可重复生成相同配置的 GameObject">Prefab</a></span> 打一条「字段 X 无法从 JSON 恢复」的 WARN，**值直接丢失**。</p>
+<p>── 为什么需要它（真实缺陷，非防御性代码）──────────────────────────── <span class="tt">Prefab::applyInternal</span> 的顺序是：**先**用工厂建组件 → <b>再**把 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里的字段逐个 <span class="tt"><a class="el" href="namespace_shit_1_1_field_codec.html#a97a3277a2118f6dbafb418e147de183d" title="JSON → FieldValue（按 kind 校验形状）">FieldCodec::FromJson</a></span> 写进去 → **最后</b> <span class="tt">addComponentInstance</span> 挂载。而托管实例只在挂载后 （<span class="tt"><a class="el" href="#acbef2688cd43fd22241759f89fe12d28" title="组件挂载到活动场景时。**基类默认实现是唯一的注册入口**： 向 Scene 广播挂载，由 onComponentAttached 返回 true 的 System 认领并写 m_isRegistere...">ManagedComponent::onAttach</a></span>）才创建 —— 于是字段写入的那一刻 <span class="tt">m_script == 0</span>，写访问器找不到实例，返回 false， <span class="tt"><a class="el" href="class_shit_1_1_prefab.html" title="预制体，可重复生成相同配置的 GameObject">Prefab</a></span> 打一条「字段 X 无法从 JSON 恢复」的 WARN，**值直接丢失**。</p>
 <p>症状是"保存场景时字段是对的，重新打开就变回 C# 里写的默认值"， 而且每个字段都刷一条 WARN —— 看起来像序列化格式坏了，实际是 时序问题。原生组件没有这个矛盾（字段就在 C++ 对象内存里，随对象 一起存在），只有托管组件才有"字段在别处"这个第二层。</p>
 <p>所以这里把值先存下来，等 <span class="tt"><a class="el" href="#a956bd8b15f983032bdd64de27eb7106b" title="创建托管实例（引擎在组件挂载后调用一次）">ensureScriptInstance()</a></span> 成功后按原顺序 重放。重放走**与写入完全相同的路径**（<span class="tt">Script_WriteField</span>）， 不另造一套编码。</p>
 <p>只在实例未就绪时才走这条路；实例已存在时写入是即时的（正常编辑）。 </p>

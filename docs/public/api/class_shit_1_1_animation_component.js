@@ -12,7 +12,6 @@ var class_shit_1_1_animation_component =
     [ "isPaused", "class_shit_1_1_animation_component.html#a48ffb22c4b73bf70c93e036abeab81f2", null ],
     [ "isPlaying", "class_shit_1_1_animation_component.html#a389ad71786b00ae81f69060f153509d2", null ],
     [ "onAfterDeserialize", "class_shit_1_1_animation_component.html#a9270529a4341cf8bf3f6a29a56556366", null ],
-    [ "onAttach", "class_shit_1_1_animation_component.html#acbef2688cd43fd22241759f89fe12d28", null ],
     [ "onDestroy", "class_shit_1_1_animation_component.html#aee7be93617a6078496df31830d454990", null ],
     [ "onFieldChanged", "class_shit_1_1_animation_component.html#aadba02841897aadd2819172be6c50058", null ],
     [ "onStart", "class_shit_1_1_animation_component.html#a14127bfdcd55437a44ca5a76b916d899", null ],

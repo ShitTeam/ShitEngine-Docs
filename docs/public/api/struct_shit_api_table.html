@@ -207,7 +207,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a21e4643641fe8a1ef40fcd08cce86915" id="r_a21e4643641fe8a1ef40fcd08cce86915"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a21e4643641fe8a1ef40fcd08cce86915">ShitGameObject</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_FindGameObject)(const char *name)</td></tr>
 <tr class="memdesc:a21e4643641fe8a1ef40fcd08cce86915"><td class="mdescLeft">&#160;</td><td class="mdescRight">按名查找对象；找不到返回 0。同名多个时返回**创建最早**的那个。  <br /></td></tr>
 <tr class="memitem:a021260d7230fb40249e751f5149bf4ac" id="r_a021260d7230fb40249e751f5149bf4ac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a021260d7230fb40249e751f5149bf4ac">ShitGameObject</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_CreateGameObject)(const char *name)</td></tr>
-<tr class="memdesc:a021260d7230fb40249e751f5149bf4ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建对象；失败返回 0。运行态走延迟添加（帧末才进正式容器）。  <br /></td></tr>
+<tr class="memdesc:a021260d7230fb40249e751f5149bf4ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建对象；失败返回 0。创建即属于场景（立即入容器并触发组件 onAttach），运行态与编辑态一致。  <br /></td></tr>
 <tr class="memitem:a3d0aa1228ffbb0489be69e15ca47fb56" id="r_a3d0aa1228ffbb0489be69e15ca47fb56"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3d0aa1228ffbb0489be69e15ca47fb56">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_LoadFromFile)(const char *<a class="el" href="#adb73c95e1e038bd6d752fd13ce5103a6">utf8Path</a>)</td></tr>
 <tr class="memdesc:a3d0aa1228ffbb0489be69e15ca47fb56"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 文件加载并替换当前场景。成功返回非 0。  <br /></td></tr>
 <tr class="memitem:a4ccd3c043bdcebe5be6ba476719d5408" id="r_a4ccd3c043bdcebe5be6ba476719d5408"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4ccd3c043bdcebe5be6ba476719d5408">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_GetSystemCount)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
@@ -1265,7 +1265,7 @@ Public 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>创建对象；失败返回 0。运行态走延迟添加（帧末才进正式容器）。 </p>
+<p>创建对象；失败返回 0。创建即属于场景（立即入容器并触发组件 onAttach），运行态与编辑态一致。 </p>
 
 </div>
 </div>

@@ -188,13 +188,13 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a7904c998322c92e144f5dba063b17e11" id="r_a7904c998322c92e144f5dba063b17e11"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7904c998322c92e144f5dba063b17e11">hasSystems</a> () const</td></tr>
 <tr class="memdesc:a7904c998322c92e144f5dba063b17e11"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否已注册任何 System（SceneManager 用于自动初始化，防止漏调 <a class="el" href="#a02fd73d861ef2e4aabb38c0c9ff82947" title="注册默认系统（BehaviorSystem + RenderSystem + UIRenderSystem），幂等">init()</a> 导致空场景）  <br /></td></tr>
 <tr class="memitem:a8e78398f1721d60fbd3237b4d120f672" id="r_a8e78398f1721d60fbd3237b4d120f672"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8e78398f1721d60fbd3237b4d120f672">hasEnabledCamera</a> ()</td></tr>
-<tr class="memdesc:a8e78398f1721d60fbd3237b4d120f672"><td class="mdescLeft">&#160;</td><td class="mdescRight">场景中是否存在已启用的相机（含延迟添加的 pending 对象）。 运行态加载场景时对象先进 m_pendingAdditions、m_gameObjects 为空， 只扫正式容器会误判"没有相机"而重复注入兜底相机。  <br /></td></tr>
+<tr class="memdesc:a8e78398f1721d60fbd3237b4d120f672"><td class="mdescLeft">&#160;</td><td class="mdescRight">场景中是否存在已启用的相机。  <br /></td></tr>
 <tr class="memitem:adedf6af630101825258dda6f3ffd23b5" id="r_adedf6af630101825258dda6f3ffd23b5"><td class="memItemLeft"><a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="#adedf6af630101825258dda6f3ffd23b5">findGameObjectByName</a> (const std::string &amp;name)</td></tr>
-<tr class="memdesc:adedf6af630101825258dda6f3ffd23b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历全部对象（正式 + pending），返回第一个名为 name 的对象。 与 hasEnabledCamera 同理，覆盖 pending 防止运行态漏判。  <br /></td></tr>
+<tr class="memdesc:adedf6af630101825258dda6f3ffd23b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历全部对象，返回第一个名为 name 的对象。  <br /></td></tr>
 <tr class="memitem:a86da96d5f10b2590864f7295c9e22260" id="r_a86da96d5f10b2590864f7295c9e22260"><td class="memItemLeft">std::vector&lt; <a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a86da96d5f10b2590864f7295c9e22260">collectGameObjects</a> () const</td></tr>
-<tr class="memdesc:a86da96d5f10b2590864f7295c9e22260"><td class="mdescLeft">&#160;</td><td class="mdescRight">收集全部对象指针（正式容器 + 延迟添加队列），**快照**  <br /></td></tr>
+<tr class="memdesc:a86da96d5f10b2590864f7295c9e22260"><td class="mdescLeft">&#160;</td><td class="mdescRight">收集全部对象指针，**快照**  <br /></td></tr>
 <tr class="memitem:a011567ea2e90782dc7cffbd962549f88" id="r_a011567ea2e90782dc7cffbd962549f88"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a011567ea2e90782dc7cffbd962549f88">addGameObject</a> (std::unique_ptr&lt; <a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> &gt; &amp;&amp;gameObject)</td></tr>
-<tr class="memdesc:a011567ea2e90782dc7cffbd962549f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">延迟添加 GameObject（帧末生效）  <br /></td></tr>
+<tr class="memdesc:a011567ea2e90782dc7cffbd962549f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加 GameObject（立即属于场景并触发 onAttach）  <br /></td></tr>
 <tr class="memitem:a9f4ae128a66f2c918b57e58ed9534677" id="r_a9f4ae128a66f2c918b57e58ed9534677"><td class="memItemLeft"><a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a9f4ae128a66f2c918b57e58ed9534677">createGameObject</a> (const std::string &amp;name)</td></tr>
 <tr class="memdesc:a9f4ae128a66f2c918b57e58ed9534677"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建并添加 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a>  <br /></td></tr>
 <tr class="memitem:aacfe102452215e81fe047bfe6de8e4d0" id="r_aacfe102452215e81fe047bfe6de8e4d0"><td class="memItemLeft"><a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aacfe102452215e81fe047bfe6de8e4d0">instantiate</a> (const <a class="el" href="class_shit_1_1_prefab.html">Prefab</a> &amp;prefab, const std::string &amp;name=&quot;&quot;)</td></tr>
@@ -237,7 +237,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a09c903ef22a1fcd1e672368ffc96f0f0" id="r_a09c903ef22a1fcd1e672368ffc96f0f0"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a09c903ef22a1fcd1e672368ffc96f0f0">getGeneration</a> () const</td></tr>
 <tr class="memdesc:a09c903ef22a1fcd1e672368ffc96f0f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">场景结构代数：任何对象增删/组件增删/改名/改父都会递增。 编辑器据此判断"场景内容是否变化"，及时重建场景树、校验选中态， 避免播放中对象被游戏逻辑销毁后仍持有悬垂指针。  <br /></td></tr>
 <tr class="memitem:a4df86bf18be1baecc1768d2a53d7c591" id="r_a4df86bf18be1baecc1768d2a53d7c591"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4df86bf18be1baecc1768d2a53d7c591">containsGameObject</a> (const <a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *gameObject) const</td></tr>
-<tr class="memdesc:a4df86bf18be1baecc1768d2a53d7c591"><td class="mdescLeft">&#160;</td><td class="mdescRight">对象是否仍在当前场景容器中（地址比较，供编辑器校验旧选中指针）  <br /></td></tr>
+<tr class="memdesc:a4df86bf18be1baecc1768d2a53d7c591"><td class="mdescLeft">&#160;</td><td class="mdescRight">对象是否仍在当前场景容器中（地址比较，供编辑器校验旧选中指针） 创建即入容器，所以运行态新建的对象**当帧**就返回 true。  <br /></td></tr>
 <tr class="memitem:a37c73db4fb406e7db9ad0a3acc119c0d" id="r_a37c73db4fb406e7db9ad0a3acc119c0d"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html">Component</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a37c73db4fb406e7db9ad0a3acc119c0d">componentByUuid</a> (uint64_t uuid) const</td></tr>
 <tr class="memdesc:a37c73db4fb406e7db9ad0a3acc119c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">按持久 UUID 查找组件（ComponentRef&lt;T&gt; 懒解析 / 编辑器拖拽引用共用） 组件已移除或对象已销毁后返回 nullptr（UUID 索引随组件生命周期维护）。  <br /></td></tr>
 </table><table class="memberdecls">
@@ -367,7 +367,7 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>延迟添加 GameObject（帧末生效） </p>
+<p>添加 GameObject（立即属于场景并触发 onAttach） </p>
 
 </div>
 </div>
@@ -386,8 +386,8 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>收集全部对象指针（正式容器 + 延迟添加队列），**快照** </p>
-<p>为什么需要它：运行态新建的对象先进 <span class="tt">m_pendingAdditions</span>（帧末才并入 正式容器），但它们**已经是可以合法使用的对象**——<span class="tt"><a class="el" href="#a9f4ae128a66f2c918b57e58ed9534677" title="创建并添加 GameObject">createGameObject</a></span> 返回的就是那个指针。只扫 <span class="tt"><a class="el" href="#ae81a7db40b4b7cdc5f0b037e999fd560">getGameObjects()</a></span> 会让"刚创建的对象" 在整整一帧里查不到，于是跨语言句柄解析（<span class="tt">CApi</span>）会把它误判成 已销毁。C++ 侧同样存在这个落差（<span class="tt"><a class="el" href="#adedf6af630101825258dda6f3ffd23b5" title="遍历全部对象（正式 + pending），返回第一个名为 name 的对象。 与 hasEnabledCamera 同理，覆盖 pending 防止运行态漏判。">findGameObjectByName</a></span> 与 <span class="tt"><a class="el" href="#a8e78398f1721d60fbd3237b4d120f672" title="场景中是否存在已启用的相机（含延迟添加的 pending 对象）。 运行态加载场景时对象先进 m_pendingAdditions、m_gameObjects 为空， 只扫正式容器会误判&quot;没有相机&quot;而重...">hasEnabledCamera</a></span> 都是特意覆盖 pending 的），这里把它统一收口。</p>
+<p>收集全部对象指针，**快照** </p>
+<p>创建即入容器（运行态与编辑态一致，见 createGameObject），因此快照 与 <span class="tt"><a class="el" href="#ae81a7db40b4b7cdc5f0b037e999fd560">getGameObjects()</a></span> 的对象集合相同；区别只在于**遍历期间增删对象 不会使快照失效**（容器本身会重分配）。句柄解析（<span class="tt">CApi</span>）等 "边遍历边操作"的调用方应使用它，而不是直接 range-for <span class="tt"><a class="el" href="#ae81a7db40b4b7cdc5f0b037e999fd560">getGameObjects()</a></span>。</p>
 <p>返回的是裸指针快照：调用方可以边遍历边销毁（指针只会变成失效， 不会变成悬垂——销毁是延迟的，实际释放发生在帧末/<span class="tt"><a class="el" href="#a476333bb647cc4e1f5a6085a4a8abf00" title="按指针标记销毁">removeGameObject</a></span> 的搬移阶段），但**不要在遍历中解引用已销毁对象的成员**。 </p>
 
 </div>
@@ -434,7 +434,7 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>对象是否仍在当前场景容器中（地址比较，供编辑器校验旧选中指针） </p>
+<p>对象是否仍在当前场景容器中（地址比较，供编辑器校验旧选中指针） 创建即入容器，所以运行态新建的对象**当帧**就返回 true。 </p>
 
 </div>
 </div>
@@ -491,7 +491,7 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>遍历全部对象（正式 + pending），返回第一个名为 name 的对象。 与 hasEnabledCamera 同理，覆盖 pending 防止运行态漏判。 </p>
+<p>遍历全部对象，返回第一个名为 name 的对象。 </p>
 
 </div>
 </div>
@@ -671,7 +671,7 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>场景中是否存在已启用的相机（含延迟添加的 pending 对象）。 运行态加载场景时对象先进 m_pendingAdditions、m_gameObjects 为空， 只扫正式容器会误判"没有相机"而重复注入兜底相机。 </p>
+<p>场景中是否存在已启用的相机。 </p>
 
 </div>
 </div>
