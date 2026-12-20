@@ -1,0 +1,539 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: include/ShitEngine/CApi/ShitScriptHostApi.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_shit_script_host_api_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ShitScriptHostApi.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_shit_script_host_api_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * ShitEngine 脚本宿主反向 ABI —— 阶段 3.1/3.2</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * ┌─ 这个文件是什么 ────────────────────────────────────────────────────────┐</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * │ `ShitApi.h` 是「引擎 → 调用方」的函数表（C 宿主 / C# 都从它取引擎能力）。│</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * │ 本文件是**反向**的那一张：引擎持有的、由 `ShitScriptHost.dll` 实现的     │</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * │ 函数表 —— 引擎靠它驱动托管脚本。                                    │</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * │ 两张表合起来才是完整的跨语言契约：                                  │</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * │     ShitApiTable      ：引擎能力 → 托管侧（GetName / SetPosition…）  │</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * │     ShitScriptHostApi ：托管脚本 → 引擎侧（建实例 / 调钩子 / 读写字段）│</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * │ 与 `ShitApi.h` 一样：**纯 C11**，零 C++ 头、零 `namespace`、零 `std::`。│</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * │ `Tests/capi_smoke.c` 同样的方式验证它（C 编译器直接编译）。          │</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> * └────────────────────────────────────────────────────────────────────┘</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * ┌─ 为什么是「反向表」而不是让引擎直接引用托管侧的头 ────────────────────┐</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> * │ 引擎（`ShitEngine.dll`）绝不能 `#include` 任何托管相关的东西：        │</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> * │   - 引擎必须能在**完全没有 .NET** 的机器上编译和运行（CI 四平台、     │</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * │     纯 C++ 项目、headless 单元测试）；                              │</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * │   - 反过来，托管宿主必须能在**没有引擎源码**的机器上重新构建。        │</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * │ 两张 C 表是唯一能让两边各自独立编译、运行时靠指针表缝合的形状。        │</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> * │ 这也是本项目已经验证过的模式（`ShitApi.h` + `PluginManager` 的        │</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * │ 4 个导出函数），这里只是把方向补齐。                                │</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * └────────────────────────────────────────────────────────────────────┘</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * ┌─ 三个硬约束（改这个文件前必须先读）──────────────────────────────────┐</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * │ 1. **只追加，不改布局**。与 `ShitApiTable` 同规矩：新函数一律追加在   │</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> * │    末尾；`structSize` / `abiVersion` 必须是前两个成员。删一个成员 =   │</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> * │    引擎按错误偏移读函数指针 → 调用到随机代码。                       │</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"> * │ 2. **引擎不持有托管对象引用**。托管实例在引擎眼里是一个不透明的       │</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment"> * │    `uint64_t`（`ShitScriptInstance`），绝不把它变成 `GCHandle` /      │</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment"> * │    `IntPtr` 暴露给 C++ 侧。句柄单调递增、永不复用（与 GameObject 句柄 │</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment"> * │    同一条纪律），于是「脚本已卸载但组件还在」这种情况有明确否定答案，  │</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment"> * │    而不是悬垂。                                                     │</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> * │ 3. **字符串一律走调用方缓冲区（两趟协议）**，与 `ShitApi.h` 逐字同规矩。│</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> * │    托管侧的 GC 堆与 C++ 的 CRT 堆之间&quot;谁分配谁释放&quot;不成立，因此       │</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> * │    **任何方向都不允许一方分配、另一方释放**。                        │</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> * └────────────────────────────────────────────────────────────────────┘</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * ┌─ 类型描述符与字段值为什么走 JSON，而不是又设计一个跨语言结构体 ────────┐</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> * │ 引擎内部有 `FieldValue`（17 种 `FieldKind` + 容器 + 嵌套聚合体），托管侧│</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> * │ 有它自己的对等物。要在 C ABI 上把它们对上，只有两条路：              │</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"> * │   ① 设计一个跨语言 `ShitValue` 联合体；                              │</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment"> * │   ② 走 JSON。                                                       │</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment"> * │ 选 ②，理由是**它已经是本项目的序列化格式**：`.scene` 就是 JSON，      │</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment"> * │ `FieldCodec` 已经把「FieldValue ↔ JSON」的每一种 kind 写过一遍并     │</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"> * │ 被测试钉住。再造一个跨语言变体类型，等于把那张已经验证过的映射表       │</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment"> * │ 手抄第二遍 —— 而&quot;两份实现慢慢漂移&quot;正是 Phase 1 花整轮删掉的东西       │</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"> * │ （`AUDIT.md` S3/S7/S8）。JSON 这条路让托管侧只需产出与 `FieldCodec`    │</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment"> * │ 同形的 JSON，正确性由现有测试与 `FieldCodec` 单向承担。               │</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment"> * │                                                                    │</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment"> * │ 代价是字段读写有 JSON 编解码开销。**这不在每帧热路径上**：钩子        │</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment"> * │ （onUpdate 等）是纯函数调用，只有检查器回读与场景存盘走 JSON。        │</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment"> * │ 将来真成瓶颈，正确做法是给**标量**加一组专用快速函数追加在表末尾      │</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment"> * │ （只追加不改布局的规则让这条路一直敞着），而不是现在就为它设计        │</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment"> * │ 一套新结构。                                                       │</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment"> * └────────────────────────────────────────────────────────────────────┘</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"> * 线程模型：与 `ShitApi.h` 完全相同 —— **全部函数只在主线程调用**。</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment"> * 托管侧的 `async`/`Task` 会破坏引擎的同步单线程前提（`Scripting/` 刻意</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> * 不暴露任何异步 API）。宿主入口做线程断言，非主线程调用是未定义行为。</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment"> * 消费者：`Engine/src/ShitEngine/Scripting/ScriptBridge.cpp`（引擎侧，唯一使用者）。</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment"> * 实现者：`ShitScriptHost.dll` 内的托管宿主（阶段 3.1）。</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">/* ── 导出宏 / 调用约定 ──</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment"> * 与 `ShitApi.h` 的 `SHIT_CAPI` / `SHIT_CALL` **刻意不同名**：这两张表分属</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment"> * 两个 DLL（`ShitEngine.dll` 与 `ShitScriptHost.dll`），导出方向相反。</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment"> * 共用一个宏会让&quot;哪边是 dllexport&quot;变成一道要靠 -D 顺序猜的题，而猜错的</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment"> * 症状是链接期找不到符号、编译期完全正常。</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment"> *   SHIT_SCRIPT_HOST_EXPORTS 由 CGI 宿主自己的 CMakeLists 定义（构建 DLL 时）</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment"> *   SHIT_SCRIPT_HOST_CAPI    消费方（引擎）自动变成 dllimport</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="preprocessor">#ifdef SHIT_SCRIPT_HOST_EXPORTS</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="preprocessor">#define SHIT_SCRIPT_HOST_CAPI __declspec(dllexport)</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#define SHIT_SCRIPT_HOST_CAPI __declspec(dllimport)</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="preprocessor">#define SHIT_SCRIPT_HOST_CALL __cdecl</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#a321e701bad49b93cd6c0a3b66b14227d">   95</a></span><span class="preprocessor">#define SHIT_SCRIPT_HOST_CAPI</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">   96</a></span><span class="preprocessor">#define SHIT_SCRIPT_HOST_CALL</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment"> * 版本</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment"> * ══════════════════════════════════════════════════════════════════════════ */</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="comment">/* 反向 ABI 版本。与 `SHIT_CAPI_ABI_VERSION` **独立编号**：两张表演进节奏不同</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment"> * （引擎能力表跟着引擎走，本表跟着脚本宿主走）。只追加不需要升版本；</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment"> * 向后不兼容改动时 +1。 */</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#ab68eaf5492a62a702942228639ecf8ac">  110</a></span><span class="preprocessor">#define SHIT_SCRIPT_HOST_ABI_VERSION 1</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment"> * 基础类型</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment"> * ══════════════════════════════════════════════════════════════════════════ */</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment">/* 布尔用 int32_t，理由与 `ShitApi.h` 完全相同（各 ABI 上 bool 的传参宽度</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment"> * 与寄存器填充规则不一致；int32_t 是唯一零歧义的选择，托管侧不做任何封送）。 */</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="keyword">typedef</span> int32_t <a class="code hl_typedef" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a>;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="preprocessor">#ifndef SHIT_TRUE</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#af1c9c8c457b95c042d020c411423515f">  120</a></span><span class="preprocessor">#define SHIT_TRUE 1</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#ifndef SHIT_FALSE</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#a798ddf094772a7e500ba886ce4d9bade">  123</a></span><span class="preprocessor">#define SHIT_FALSE 0</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment">/* 托管脚本实例的不透明句柄。0 = 无效。</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment"> * 单调递增、**永不复用**（与 ShitGameObject 同一条纪律）：</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="comment"> * 若句柄会复用，一个已被销毁脚本的旧句柄就会静默指向另一份新实例，</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="comment"> * 所有调用都成功但语义全错 —— 这正是 `typeId` / `uuid` 当初要解决的问题。 */</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">  130</a></span><span class="keyword">typedef</span> uint64_t <a class="code hl_typedef" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a>;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="comment"> * 生命周期钩子编号</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="comment"> * 数值是**跨语言二进制契约**，不可重排（与 `FieldKind` 同规矩）：</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="comment"> * 引擎按编号调用，托管侧按编号分派。加钩子只能追加在末尾。</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment"> * 顺序刻意与 `Scripting/CONVENTIONS.md` 里那条继承链一致：</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment"> *   onCreate → onAttach → onStart → (固定步)onFixedUpdate / (每帧)onUpdate</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment"> *   → onDetach → onDestroy</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="comment"> * 外加碰撞三态与两个&quot;事后&quot;钩子。这不是&quot;随便排的编号表&quot;：它就是文档里</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment"> * 那条生命周期的机器可读形式。</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment"> * ══════════════════════════════════════════════════════════════════════════ */</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="foldopen" id="foldopen00145" data-start="{" data-end="};">
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7">  145</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span> <a class="code hl_enumeration" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7">ShitScriptHook</a> {</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="comment">/* ���命周期（与 C++ Component/Behavior 虚函数一一对应） */</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a41753a9875548a52e636df2801707be7">  147</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a41753a9875548a52e636df2801707be7">SHIT_HOOK_CREATE</a>             = 0,  </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a2f16fa65ccaa7a81bb53e90a8926348c">  148</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a2f16fa65ccaa7a81bb53e90a8926348c">SHIT_HOOK_ATTACH</a>             = 1,  </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7ad2bfc224b0cfc4b2efb2a321955d8160">  149</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7ad2bfc224b0cfc4b2efb2a321955d8160">SHIT_HOOK_START</a>              = 2,  </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a0a5d307d2ad0986a7d696a2522954ddc">  150</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a0a5d307d2ad0986a7d696a2522954ddc">SHIT_HOOK_FIXED_UPDATE</a>       = 3,  </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a86f4d82092c90385aec7e779965e8a4c">  151</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a86f4d82092c90385aec7e779965e8a4c">SHIT_HOOK_UPDATE</a>             = 4,  </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a8ae9904f134f092b2a465318770d614e">  152</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a8ae9904f134f092b2a465318770d614e">SHIT_HOOK_DETACH</a>             = 5,  </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a5ba247f8ccb5a52062fc3f2829d691a2">  153</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a5ba247f8ccb5a52062fc3f2829d691a2">SHIT_HOOK_DESTROY</a>            = 6,  </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="comment">/* 碰撞（由 PhysicsSystem2D 在物理步进后派发；other = 对方对象句柄） */</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7aa50e5ae721f20d0907fb6ba07163d7fa">  156</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7aa50e5ae721f20d0907fb6ba07163d7fa">SHIT_HOOK_COLLISION_ENTER</a>    = 7,</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a0de80b5b50ae821ef8138f3b2912c86a">  157</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a0de80b5b50ae821ef8138f3b2912c86a">SHIT_HOOK_COLLISION_STAY</a>     = 8,</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a7df645643d1c410bf5576b56464ac323">  158</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a7df645643d1c410bf5576b56464ac323">SHIT_HOOK_COLLISION_EXIT</a>     = 9,</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="comment">/* 事后钩子 */</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7af53c06bee48d74e84cd2157cd110bdbc">  161</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7af53c06bee48d74e84cd2157cd110bdbc">SHIT_HOOK_AFTER_DESERIALIZE</a>  = 10, </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7ad12b0b093241dfe0f1f93e7458f0c199">  162</a></span>    <a class="code hl_enumvalue" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7ad12b0b093241dfe0f1f93e7458f0c199">SHIT_HOOK_FIELD_CHANGED</a>      = 11  </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#a84219de890b45ad3255261f8d2008610">  163</a></span>} <a class="code hl_enumeration" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7">ShitScriptHook</a>;</div>
+</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="comment"> * 函数表</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="comment"> * ══════════════════════════════════════════════════════════════════════════ */</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="};">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html">  180</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="struct_shit_script_host_api.html">ShitScriptHostApi</a> {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#acd6bbfd3f8e8a87e0580fb6624055703">  182</a></span>    uint32_t <a class="code hl_variable" href="struct_shit_script_host_api.html#acd6bbfd3f8e8a87e0580fb6624055703">structSize</a>;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a3c025bf742d5d5297483b9c134263eda">  185</a></span>    uint32_t <a class="code hl_variable" href="struct_shit_script_host_api.html#a3c025bf742d5d5297483b9c134263eda">abiVersion</a>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <span class="comment">/* ──────────────────────────────────────────────────────────────────</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="comment">     * 宿主级</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="comment">     * ────────────────────────────────────────────────────────────────── */</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#ae23eb43ced9f1503816f02bbaaf52824">  197</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#ae23eb43ced9f1503816f02bbaaf52824">ShitBool</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_IsReady)(<a class="code hl_function" href="struct_shit_script_host_api.html#ad992ca039475cca87fc553824da160c8">void</a>);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">  207</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">int32_t</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_GetTypeCount)(<a class="code hl_function" href="struct_shit_script_host_api.html#ad992ca039475cca87fc553824da160c8">void</a>);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#aff2566f4c366b48d73479bef43ee4d2e">  220</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">int32_t</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_GetTypeDescriptor)(<a class="code hl_function" href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">int32_t</a> typeIndex, <span class="keywordtype">char</span>* <a class="code hl_variable" href="struct_shit_script_host_api.html#aff2566f4c366b48d73479bef43ee4d2e">buffer</a>, uint32_t <a class="code hl_variable" href="struct_shit_script_host_api.html#a68821e929c51bc5932b46c41e4fd99a3">capacity</a>);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a101641733171cd72218ed34c373db5cd">  233</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a101641733171cd72218ed34c373db5cd">ShitBool</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_Reload)(<span class="keyword">const</span> <span class="keywordtype">char</span>* utf8AssemblyPath);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a391c992c66c3e5540265a85ec2b9216a">  236</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">int32_t</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_GetLastError)(<span class="keywordtype">char</span>* <a class="code hl_variable" href="struct_shit_script_host_api.html#aff2566f4c366b48d73479bef43ee4d2e">buffer</a>, uint32_t <a class="code hl_variable" href="struct_shit_script_host_api.html#a68821e929c51bc5932b46c41e4fd99a3">capacity</a>);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="comment">/* ──────────────────────────────────────────────────────────────────</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span><span class="comment">     * 实例级</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><span class="comment">     * ────────────────────────────────────────────────────────────────── */</span></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">  258</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptInstance</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_CreateInstance)(</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#ac14f07f9a4de3184d7c9e30d1415aab9">  259</a></span>        <a class="code hl_function" href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">int32_t</a> typeIndex, uint64_t <a class="code hl_variable" href="struct_shit_script_host_api.html#ac14f07f9a4de3184d7c9e30d1415aab9">componentUuid</a>, uint64_t <a class="code hl_variable" href="struct_shit_script_host_api.html#a7ba2c3c39dcd4c260ff61daf2a4ed47c">ownerHandle</a>);</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span></div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#ad992ca039475cca87fc553824da160c8">  267</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#ad992ca039475cca87fc553824da160c8">void</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_DestroyInstance)(<a class="code hl_function" href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptInstance</a> script);</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a4935b44495484355ca1f93eb38c57e03">  288</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a4935b44495484355ca1f93eb38c57e03">void</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_Invoke)(</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#acbe45433753306a81a9927662e534169">  289</a></span>        <a class="code hl_function" href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptInstance</a> script, <a class="code hl_function" href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">int32_t</a> <a class="code hl_variable" href="struct_shit_script_host_api.html#acbe45433753306a81a9927662e534169">hook</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="struct_shit_script_host_api.html#a74fb800cdcc2a8c8f4138fe096fb80a4">number</a>, uint64_t <a class="code hl_variable" href="struct_shit_script_host_api.html#a3b97141d67cfd11e2783984dba2bbb51">other</a>, <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_variable" href="struct_shit_script_host_api.html#adbebf37b010626a3ca9268fb09748e27">text</a>);</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span></div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#afac50f370f1fda33e959aa6c5b10e6bd">  301</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#afac50f370f1fda33e959aa6c5b10e6bd">int32_t</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_ReadField)(</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#abe6e4d4442f0fc84e0113ad2c8f72242">  302</a></span>        <a class="code hl_function" href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptInstance</a> script, <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_variable" href="struct_shit_script_host_api.html#aed04854c3c3a7a99946b3d3da6fe28a1">memberName</a>, <span class="keywordtype">char</span>* <a class="code hl_variable" href="struct_shit_script_host_api.html#aff2566f4c366b48d73479bef43ee4d2e">buffer</a>, uint32_t <a class="code hl_variable" href="struct_shit_script_host_api.html#a68821e929c51bc5932b46c41e4fd99a3">capacity</a>);</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span></div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a14b70aafaaa9f1cd2f96a65e810ff0a0">  313</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a14b70aafaaa9f1cd2f96a65e810ff0a0">ShitBool</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_WriteField)(</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#aecd219d0b0e830a666b3341632569602">  314</a></span>        <a class="code hl_function" href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptInstance</a> script, <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_variable" href="struct_shit_script_host_api.html#aed04854c3c3a7a99946b3d3da6fe28a1">memberName</a>, <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_variable" href="struct_shit_script_host_api.html#aecd219d0b0e830a666b3341632569602">json</a>);</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno"><a class="line" href="struct_shit_script_host_api.html#a31cbff95cf4d79fc3dec8938c388ca78">  323</a></span>    <a class="code hl_function" href="struct_shit_script_host_api.html#a31cbff95cf4d79fc3dec8938c388ca78">ShitBool</a> (<a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_IsAlive)(<a class="code hl_function" href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptInstance</a> script);</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="comment">/* ──────────────────────────────────────────────────────────────────</span></div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="comment">     * 以下为未来扩展预留（追加在这里，绝不插到上面）</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span><span class="comment">     * ────────────────────────────────────────────────────────────────── */</span></div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#a66e932c29f32b9da6864deba89000b8a">  328</a></span>} <a class="code hl_struct" href="struct_shit_script_host_api.html">ShitScriptHostApi</a>;</div>
+</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="comment"> * 宿主 DLL 的导出入口</span></div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="comment"> * ══════════════════════════════════════════════════════════════════════════ */</span></div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span><span class="comment">/* `ShitScriptHost.dll` 唯一需要导出的符号（`extern &quot;C&quot;`，无修饰）。</span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span><span class="comment"> * 引擎侧 `ScriptBridge` 用 `GetProcAddress` 取它。</span></div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span><span class="comment"> * 语义：</span></div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span><span class="comment"> *   1. 首次调用时**启动 CoreCLR（hostfxr）**、加载托管宿主程序集、</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span><span class="comment"> *      把引擎的 `ShitApiTable`（经 `Shit_GetApi` 取得）交给托管侧；</span></div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span><span class="comment"> *   2. 返回宿主填好的函数表指针（指向 DLL 内的静态存储，**永不释放**）；</span></div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span><span class="comment"> *   3. 幂等：重复调用返回同一张表（重复初始化 CLR 会失败，这里吞掉）。</span></div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span><span class="comment"> * @param requestedAbiVersion 引擎编译时用的 `SHIT_SCRIPT_HOST_ABI_VERSION`。</span></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="comment"> *        只做记录性校验（与 `Shit_GetApi` 同策略：版本不同并不拒绝，</span></div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="comment"> *        因为只追加的改动是兼容的），不符时打 INFO 说明双方版本。</span></div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span><span class="comment"> * @return 函数表指针；宿主无法启动（无 .NET、程序集缺失）时返回 NULL。</span></div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span><span class="comment"> * **返回 NULL 是完全正常的一种结果**：没有 .NET 运行时的机器上，引擎必须</span></div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span><span class="comment"> * 照常工作（纯 C++ 项目、CI 四平台、headless 测试）。因此引擎把 NULL 当作</span></div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span><span class="comment"> * &quot;脚本功能不可用&quot;处理，而不是初始化失败。</span></div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span><a class="code hl_define" href="_shit_script_host_api_8h.html#a321e701bad49b93cd6c0a3b66b14227d">SHIT_SCRIPT_HOST_CAPI</a> <span class="keyword">const</span> <a class="code hl_struct" href="struct_shit_script_host_api.html">ShitScriptHostApi</a>* <a class="code hl_define" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a></div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno"><a class="line" href="_shit_script_host_api_8h.html#a9dc4a4df84e0f00dd5946559b9b70f5f">  353</a></span><a class="code hl_function" href="_shit_script_host_api_8h.html#a9dc4a4df84e0f00dd5946559b9b70f5f">Shit_CreateScriptHostApi</a>(uint32_t requestedAbiVersion);</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>} <span class="comment">/* extern &quot;C&quot; */</span></div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span><span class="comment"> * 类型描述符 JSON 契约（`Host_GetTypeDescriptor` 的返回值）</span></div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span><span class="comment"> * 与 `Shit::TypeInfo` 的对应关系是**一对一的**，没有额外概念：</span></div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span><span class="comment"> *   {</span></div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span><span class="comment"> *     &quot;name&quot;:          &quot;Player&quot;,              // 裸名 = TypeRegistry 裸名索引键</span></div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span><span class="comment"> *     &quot;qualifiedName&quot;: &quot;MyGame.Player&quot;,       // C# 全名（TypeInfo::qualifiedName）</span></div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span><span class="comment"> *     &quot;displayName&quot;:   &quot;玩家&quot;,                // 检查器显示名（空 = 用 name）</span></div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span><span class="comment"> *     &quot;category&quot;:      &quot;&quot;,                    // Add Component 菜单分组</span></div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span><span class="comment"> *     &quot;allowMultiple&quot;: false,                 // 同对象能否挂多个（C++ 侧恒 false）</span></div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span><span class="comment"> *     &quot;members&quot;: [                            // [Export] 成员，基类在前</span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span><span class="comment"> *       {</span></div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span><span class="comment"> *         &quot;name&quot;:            &quot;Speed&quot;,         // 成员名（序列化键）</span></div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span><span class="comment"> *         &quot;kind&quot;:            6,               // FieldKind 数值（跨语言契约！）</span></div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span><span class="comment"> *         &quot;elementKind&quot;:     0,               // 容器元素 kind（非容器时 0）</span></div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span><span class="comment"> *         &quot;elementTypeName&quot;: &quot;&quot;,              // 容器元素是聚合体时的裸名</span></div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span><span class="comment"> *         &quot;refType&quot;:         &quot;&quot;,              // ComponentRef&lt;T&gt; 的目标裸名</span></div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span><span class="comment"> *         &quot;meta&quot;: {                           // FieldMeta::meta[0]（单条）</span></div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span><span class="comment"> *           &quot;displayName&quot;:     &quot;移动速度&quot;,</span></div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span><span class="comment"> *           &quot;tooltip&quot;:         &quot;&quot;,</span></div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span><span class="comment"> *           &quot;min&quot;:             0.0,</span></div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span><span class="comment"> *           &quot;max&quot;:             0.0,</span></div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span><span class="comment"> *           &quot;step&quot;:            0.0,</span></div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span><span class="comment"> *           &quot;category&quot;:        &quot;&quot;,</span></div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span><span class="comment"> *           &quot;readOnly&quot;:        false,</span></div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span><span class="comment"> *           &quot;serializeAlways&quot;: false,</span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span><span class="comment"> *           &quot;unit&quot;:            &quot;px/s&quot;,</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span><span class="comment"> *           &quot;assetType&quot;:       0              // AssetType 数值（跨语言契约！）</span></div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span><span class="comment"> *         }</span></div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span><span class="comment"> *       }</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span><span class="comment"> *     ]</span></div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span><span class="comment"> *   }</span></div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span><span class="comment"> * 缺字段一律按默认值处理（引擎侧不因缺键报错）：热重载/版本漂移时</span></div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span><span class="comment"> * &quot;旧描述符缺新字段&quot;必须是降级而不是失败，与 `.scene` 的向后兼容同策略。</span></div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span><span class="comment"> * `kind` / `elementKind` / `assetType` 的数值是**跨语言二进制契约**，</span></div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span><span class="comment"> * 由 `Scripting/tests/.../CrossLanguageContractTests.cs` 逐个写死钉住。</span></div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span><span class="comment"> * C++ 侧加一个 `FieldKind` 而托管侧忘了改时那个测试会立刻红——</span></div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span><span class="comment"> * 这是唯一能拦住&quot;静默串类型&quot;的手段（串类型没有任何编译错误可依赖，</span></div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span><span class="comment"> * 症状是检查器显示错控件、序列化按错宽度读写）。</span></div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span><span class="comment"> * ══════════════════════════════════════════════════════════════════════════ */</span></div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span> </div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span><span class="comment"> * 字段值 JSON 契约（`Script_ReadField` 产出 / `Script_WriteField` 接受的形状）</span></div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span><span class="comment"> * **逐 kind 必须与 `Shit::FieldCodec::ToJson` / `FromJson` 完全同形**，</span></div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span><span class="comment"> * 因为引擎侧就是把两边直接对接的。形状（按 `FieldKind` 数值）：</span></div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span><span class="comment"> *   Bool(1)         true / false</span></div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span><span class="comment"> *   Int32(2)        整数</span></div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span><span class="comment"> *   Int64(3)        整数（超出 double 精确范围的 64 位整数**必须**原样输出，</span></div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span><span class="comment"> *                   不能被转成浮点——否则大 ID 会静默丢精度）</span></div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span><span class="comment"> *   UInt32(4)       整数</span></div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span><span class="comment"> *   UInt64(5)       整数（同上）</span></div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span><span class="comment"> *   Float(6)        数值</span></div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span><span class="comment"> *   Double(7)       数值</span></div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span><span class="comment"> *   String(8)       字符串</span></div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span><span class="comment"> *   Vector2(9)      [x, y]                  ← **数组，不是对象**</span></div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span><span class="comment"> *   Color(10)       [r, g, b, a]            ← 4 个 0..255 整数</span></div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span><span class="comment"> *   Rect(11)        [x, y, w, h]</span></div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span><span class="comment"> *   Enum(12)        整数（底层 int64，与 C++ `MakeEnum` 一致）</span></div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span><span class="comment"> *   ComponentRef(13) 整数（目标组件 UUID；0 = 空引用）</span></div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span><span class="comment"> *   AssetRef(14)    字符串（与 String 同形，只是语义标签）</span></div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span><span class="comment"> *   Container(15)   [ ...元素... ]          ← 元素各自按自己的 kind 编码</span></div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span><span class="comment"> *   Struct(16)      { &quot;字段名&quot;: 值, ... }    ← 顺序 = 类型注册顺序</span></div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span><span class="comment"> *   Unknown(0)      不出现（不可编解码的成员不会出现在描述符里）</span></div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span><span class="comment"> * 「Vector2 是数组不是对象」这条值得单独强调：`.scene` 里一直就是</span></div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span><span class="comment"> * `[x, y]`（`FieldCodec` 的既有约定），曾经在修 C ABI 往返测试时因为</span></div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span><span class="comment"> * 手写 `{&quot;x&quot;:..,&quot;y&quot;:..}` 而踩过一次&quot;字段无法从 JSON 恢复&quot;的坑。</span></div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span><span class="comment"> * 托管侧产出形状时必须按上表，**不要按直觉写对象形式**。</span></div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span><span class="comment"> * ══════════════════════════════════════════════════════════════════════════ */</span></div>
+<div class="ttc" id="a_shit_api_8h_html_a2c8b995a76233f16e1de7e120ae7ff7f"><div class="ttname"><a href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a></div><div class="ttdeci">int32_t ShitBool</div><div class="ttdef"><b>定义</b> ShitApi.h:120</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_a321e701bad49b93cd6c0a3b66b14227d"><div class="ttname"><a href="_shit_script_host_api_8h.html#a321e701bad49b93cd6c0a3b66b14227d">SHIT_SCRIPT_HOST_CAPI</a></div><div class="ttdeci">#define SHIT_SCRIPT_HOST_CAPI</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:95</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_a8ded6e01a13b29182e5e2fb73c6cea67"><div class="ttname"><a href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a></div><div class="ttdeci">#define SHIT_SCRIPT_HOST_CALL</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:96</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_a9dc4a4df84e0f00dd5946559b9b70f5f"><div class="ttname"><a href="_shit_script_host_api_8h.html#a9dc4a4df84e0f00dd5946559b9b70f5f">Shit_CreateScriptHostApi</a></div><div class="ttdeci">SHIT_SCRIPT_HOST_CAPI const ShitScriptHostApi *SHIT_SCRIPT_HOST_CALL Shit_CreateScriptHostApi(uint32_t requestedAbiVersion)</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7">ShitScriptHook</a></div><div class="ttdeci">ShitScriptHook</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:145</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a0a5d307d2ad0986a7d696a2522954ddc"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a0a5d307d2ad0986a7d696a2522954ddc">SHIT_HOOK_FIXED_UPDATE</a></div><div class="ttdeci">@ SHIT_HOOK_FIXED_UPDATE</div><div class="ttdoc">onFixedUpdate(fixedDt)：number = fixedDt</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:150</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a0de80b5b50ae821ef8138f3b2912c86a"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a0de80b5b50ae821ef8138f3b2912c86a">SHIT_HOOK_COLLISION_STAY</a></div><div class="ttdeci">@ SHIT_HOOK_COLLISION_STAY</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:157</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a2f16fa65ccaa7a81bb53e90a8926348c"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a2f16fa65ccaa7a81bb53e90a8926348c">SHIT_HOOK_ATTACH</a></div><div class="ttdeci">@ SHIT_HOOK_ATTACH</div><div class="ttdoc">onAttach：进入活动场景</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:148</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a41753a9875548a52e636df2801707be7"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a41753a9875548a52e636df2801707be7">SHIT_HOOK_CREATE</a></div><div class="ttdeci">@ SHIT_HOOK_CREATE</div><div class="ttdoc">onCreate：实例刚建好，owner 已绑定</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:147</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a5ba247f8ccb5a52062fc3f2829d691a2"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a5ba247f8ccb5a52062fc3f2829d691a2">SHIT_HOOK_DESTROY</a></div><div class="ttdeci">@ SHIT_HOOK_DESTROY</div><div class="ttdoc">onDestroy</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:153</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a7df645643d1c410bf5576b56464ac323"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a7df645643d1c410bf5576b56464ac323">SHIT_HOOK_COLLISION_EXIT</a></div><div class="ttdeci">@ SHIT_HOOK_COLLISION_EXIT</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:158</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a86f4d82092c90385aec7e779965e8a4c"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a86f4d82092c90385aec7e779965e8a4c">SHIT_HOOK_UPDATE</a></div><div class="ttdeci">@ SHIT_HOOK_UPDATE</div><div class="ttdoc">onUpdate：每渲染帧</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:151</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7a8ae9904f134f092b2a465318770d614e"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7a8ae9904f134f092b2a465318770d614e">SHIT_HOOK_DETACH</a></div><div class="ttdeci">@ SHIT_HOOK_DETACH</div><div class="ttdoc">onDetach</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:152</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7aa50e5ae721f20d0907fb6ba07163d7fa"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7aa50e5ae721f20d0907fb6ba07163d7fa">SHIT_HOOK_COLLISION_ENTER</a></div><div class="ttdeci">@ SHIT_HOOK_COLLISION_ENTER</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:156</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7ad12b0b093241dfe0f1f93e7458f0c199"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7ad12b0b093241dfe0f1f93e7458f0c199">SHIT_HOOK_FIELD_CHANGED</a></div><div class="ttdeci">@ SHIT_HOOK_FIELD_CHANGED</div><div class="ttdoc">onFieldChanged(text = 成员名)</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:162</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7ad2bfc224b0cfc4b2efb2a321955d8160"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7ad2bfc224b0cfc4b2efb2a321955d8160">SHIT_HOOK_START</a></div><div class="ttdeci">@ SHIT_HOOK_START</div><div class="ttdoc">onStart：首次 update 前一次</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:149</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_aa928747e0e5fec3c9eaf370dd773cec7af53c06bee48d74e84cd2157cd110bdbc"><div class="ttname"><a href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7af53c06bee48d74e84cd2157cd110bdbc">SHIT_HOOK_AFTER_DESERIALIZE</a></div><div class="ttdeci">@ SHIT_HOOK_AFTER_DESERIALIZE</div><div class="ttdoc">onAfterDeserialize：字段已写入</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:161</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html_ae90c81db2ae64d45806e374f3ecd2d8d"><div class="ttname"><a href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a></div><div class="ttdeci">uint64_t ShitScriptInstance</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:130</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html"><div class="ttname"><a href="struct_shit_script_host_api.html">ShitScriptHostApi</a></div><div class="ttdoc">脚本宿主函数表（由 ShitScriptHost.dll 填满，引擎只读）。</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:180</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a101641733171cd72218ed34c373db5cd"><div class="ttname"><a href="struct_shit_script_host_api.html#a101641733171cd72218ed34c373db5cd">ShitScriptHostApi::ShitBool</a></div><div class="ttdeci">ShitBool(SHIT_SCRIPT_HOST_CALL *Host_Reload)(const char *utf8AssemblyPath)</div><div class="ttdoc">热重载：卸载旧脚本程序集、重新加载、重建类型表。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a14b70aafaaa9f1cd2f96a65e810ff0a0"><div class="ttname"><a href="struct_shit_script_host_api.html#a14b70aafaaa9f1cd2f96a65e810ff0a0">ShitScriptHostApi::ShitBool</a></div><div class="ttdeci">ShitBool(SHIT_SCRIPT_HOST_CALL *Script_WriteField)(ShitScriptInstance script</div><div class="ttdoc">写一个 [Export] 成员的值（输入 JSON）。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a28986650a1242d77d4b35d91e4dce6bc"><div class="ttname"><a href="struct_shit_script_host_api.html#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptHostApi::ShitScriptInstance</a></div><div class="ttdeci">ShitScriptInstance(SHIT_SCRIPT_HOST_CALL *Host_CreateInstance)(int32_t typeIndex</div><div class="ttdoc">创建一个脚本实例。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a31cbff95cf4d79fc3dec8938c388ca78"><div class="ttname"><a href="struct_shit_script_host_api.html#a31cbff95cf4d79fc3dec8938c388ca78">ShitScriptHostApi::ShitBool</a></div><div class="ttdeci">ShitBool(SHIT_SCRIPT_HOST_CALL *Script_IsAlive)(ShitScriptInstance script)</div><div class="ttdoc">实例是否仍然有效（宿主侧还持有它）。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a3b97141d67cfd11e2783984dba2bbb51"><div class="ttname"><a href="struct_shit_script_host_api.html#a3b97141d67cfd11e2783984dba2bbb51">ShitScriptHostApi::other</a></div><div class="ttdeci">int32_t float uint64_t other</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:289</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a3c025bf742d5d5297483b9c134263eda"><div class="ttname"><a href="struct_shit_script_host_api.html#a3c025bf742d5d5297483b9c134263eda">ShitScriptHostApi::abiVersion</a></div><div class="ttdeci">uint32_t abiVersion</div><div class="ttdoc">宿主的 SHIT_SCRIPT_HOST_ABI_VERSION。</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:185</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a3e3c701c8163806d9258fb968925705c"><div class="ttname"><a href="struct_shit_script_host_api.html#a3e3c701c8163806d9258fb968925705c">ShitScriptHostApi::int32_t</a></div><div class="ttdeci">int32_t(SHIT_SCRIPT_HOST_CALL *Host_GetTypeCount)(void)</div><div class="ttdoc">已加载的可注册脚本类型数量（ScriptBehaviour 派生 + [ScriptComponent]）。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a4935b44495484355ca1f93eb38c57e03"><div class="ttname"><a href="struct_shit_script_host_api.html#a4935b44495484355ca1f93eb38c57e03">ShitScriptHostApi::void</a></div><div class="ttdeci">void(SHIT_SCRIPT_HOST_CALL *Script_Invoke)(ShitScriptInstance script</div><div class="ttdoc">调用一个生命周期钩子。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a68821e929c51bc5932b46c41e4fd99a3"><div class="ttname"><a href="struct_shit_script_host_api.html#a68821e929c51bc5932b46c41e4fd99a3">ShitScriptHostApi::capacity</a></div><div class="ttdeci">char uint32_t capacity</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:220</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a74fb800cdcc2a8c8f4138fe096fb80a4"><div class="ttname"><a href="struct_shit_script_host_api.html#a74fb800cdcc2a8c8f4138fe096fb80a4">ShitScriptHostApi::number</a></div><div class="ttdeci">int32_t float number</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:289</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_a7ba2c3c39dcd4c260ff61daf2a4ed47c"><div class="ttname"><a href="struct_shit_script_host_api.html#a7ba2c3c39dcd4c260ff61daf2a4ed47c">ShitScriptHostApi::ownerHandle</a></div><div class="ttdeci">uint64_t uint64_t ownerHandle</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:259</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_ac14f07f9a4de3184d7c9e30d1415aab9"><div class="ttname"><a href="struct_shit_script_host_api.html#ac14f07f9a4de3184d7c9e30d1415aab9">ShitScriptHostApi::componentUuid</a></div><div class="ttdeci">uint64_t componentUuid</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:259</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_acbe45433753306a81a9927662e534169"><div class="ttname"><a href="struct_shit_script_host_api.html#acbe45433753306a81a9927662e534169">ShitScriptHostApi::hook</a></div><div class="ttdeci">int32_t hook</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:289</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_acd6bbfd3f8e8a87e0580fb6624055703"><div class="ttname"><a href="struct_shit_script_host_api.html#acd6bbfd3f8e8a87e0580fb6624055703">ShitScriptHostApi::structSize</a></div><div class="ttdeci">uint32_t structSize</div><div class="ttdoc">宿主构建本表时的 sizeof(ShitScriptHostApi)。</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:182</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_ad992ca039475cca87fc553824da160c8"><div class="ttname"><a href="struct_shit_script_host_api.html#ad992ca039475cca87fc553824da160c8">ShitScriptHostApi::void</a></div><div class="ttdeci">void(SHIT_SCRIPT_HOST_CALL *Host_DestroyInstance)(ShitScriptInstance script)</div><div class="ttdoc">销毁脚本实例（释放 GCHandle，调用 OnDestroy）。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_adbebf37b010626a3ca9268fb09748e27"><div class="ttname"><a href="struct_shit_script_host_api.html#adbebf37b010626a3ca9268fb09748e27">ShitScriptHostApi::text</a></div><div class="ttdeci">int32_t float uint64_t const char * text</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:289</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_ae23eb43ced9f1503816f02bbaaf52824"><div class="ttname"><a href="struct_shit_script_host_api.html#ae23eb43ced9f1503816f02bbaaf52824">ShitScriptHostApi::ShitBool</a></div><div class="ttdeci">ShitBool(SHIT_SCRIPT_HOST_CALL *Host_IsReady)(void)</div><div class="ttdoc">宿主是否已就绪（CLR 已起、脚本程序集已加载、类型表已建成）。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_aecd219d0b0e830a666b3341632569602"><div class="ttname"><a href="struct_shit_script_host_api.html#aecd219d0b0e830a666b3341632569602">ShitScriptHostApi::json</a></div><div class="ttdeci">const char const char * json</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:314</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_aed04854c3c3a7a99946b3d3da6fe28a1"><div class="ttname"><a href="struct_shit_script_host_api.html#aed04854c3c3a7a99946b3d3da6fe28a1">ShitScriptHostApi::memberName</a></div><div class="ttdeci">const char * memberName</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:302</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_afac50f370f1fda33e959aa6c5b10e6bd"><div class="ttname"><a href="struct_shit_script_host_api.html#afac50f370f1fda33e959aa6c5b10e6bd">ShitScriptHostApi::int32_t</a></div><div class="ttdeci">int32_t(SHIT_SCRIPT_HOST_CALL *Script_ReadField)(ShitScriptInstance script</div><div class="ttdoc">读一个 [Export] 成员的当前值（JSON，写入调用方缓冲区）。</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html_aff2566f4c366b48d73479bef43ee4d2e"><div class="ttname"><a href="struct_shit_script_host_api.html#aff2566f4c366b48d73479bef43ee4d2e">ShitScriptHostApi::buffer</a></div><div class="ttdeci">char * buffer</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:220</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_c76797f37f06329ec62c77a68991e14f.html">ShitEngine</a></li><li class="navelem"><a href="dir_0a1478bcc1c4719c0fbff74215aa72c9.html">CApi</a></li><li class="navelem"><a href="_shit_script_host_api_8h.html">ShitScriptHostApi.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

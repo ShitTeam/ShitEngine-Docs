@@ -1,0 +1,977 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: FieldValue结构体 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_shit_1_1_field_value.html','','struct_shit_1_1_field_value-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">FieldValue结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>字段值的中立载体（不依赖宿主对象的内存布局）  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_field_kind_8h_source.html">FieldKind.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a2e11ef3809765959451dc3e32314ffaf" id="r_a2e11ef3809765959451dc3e32314ffaf"><td class="memItemLeft">const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2e11ef3809765959451dc3e32314ffaf">member</a> (std::string_view name) const</td></tr>
+<tr class="memdesc:a2e11ef3809765959451dc3e32314ffaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">取名为 <span class="tt">name</span> 的结构体成员（找不到返回 nullptr） 定义在 <span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 之后（见文件末尾附近）——此处它还不完整。  <br /></td></tr>
+<tr class="memitem:a8b8f30560f6ec3e150062a39007d8367" id="r_a8b8f30560f6ec3e150062a39007d8367"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8b8f30560f6ec3e150062a39007d8367">isIntegral</a> () const</td></tr>
+<tr class="memitem:a5aa615ac3f7f9e93faa3006b0ce016cc" id="r_a5aa615ac3f7f9e93faa3006b0ce016cc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5aa615ac3f7f9e93faa3006b0ce016cc">isFloating</a> () const</td></tr>
+<tr class="memitem:a345b371a0aef782ab74b4a8aa0f5eff2" id="r_a345b371a0aef782ab74b4a8aa0f5eff2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a345b371a0aef782ab74b4a8aa0f5eff2">isNumeric</a> () const</td></tr>
+<tr class="memitem:ac93ba4a7307194c77a21e3e5e25d2d28" id="r_ac93ba4a7307194c77a21e3e5e25d2d28"><td class="memItemLeft">std::int64_t&#160;</td><td class="memItemRight"><a class="el" href="#ac93ba4a7307194c77a21e3e5e25d2d28">asInt64</a> () const</td></tr>
+<tr class="memdesc:ac93ba4a7307194c77a21e3e5e25d2d28"><td class="mdescLeft">&#160;</td><td class="mdescRight">取整数值（Bool 取 0/1；浮点截断；非数值返回 0）  <br /></td></tr>
+<tr class="memitem:a88b8ce44427932976d4a30a05bc5f95b" id="r_a88b8ce44427932976d4a30a05bc5f95b"><td class="memItemLeft">std::uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a88b8ce44427932976d4a30a05bc5f95b">asUInt64</a> () const</td></tr>
+<tr class="memitem:ac483232c52e23cedd51e35d4015fe627" id="r_ac483232c52e23cedd51e35d4015fe627"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ac483232c52e23cedd51e35d4015fe627">asDouble</a> () const</td></tr>
+<tr class="memdesc:ac483232c52e23cedd51e35d4015fe627"><td class="mdescLeft">&#160;</td><td class="mdescRight">取浮点值（整数值提升；非数值返回 0）  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:ae733ff01791b01ddd316fb32ca3459e3" id="r_ae733ff01791b01ddd316fb32ca3459e3"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae733ff01791b01ddd316fb32ca3459e3">MakeBool</a> (bool v)</td></tr>
+<tr class="memitem:a1401859eb74ec194adce70284ca5c62e" id="r_a1401859eb74ec194adce70284ca5c62e"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1401859eb74ec194adce70284ca5c62e">MakeInt32</a> (std::int32_t v)</td></tr>
+<tr class="memitem:a088c8a00be80c1bc185ab0b2d56c5d45" id="r_a088c8a00be80c1bc185ab0b2d56c5d45"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a088c8a00be80c1bc185ab0b2d56c5d45">MakeInt64</a> (std::int64_t v)</td></tr>
+<tr class="memitem:aa78b7d190bf90f4e2d885da08952fb5b" id="r_aa78b7d190bf90f4e2d885da08952fb5b"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa78b7d190bf90f4e2d885da08952fb5b">MakeUInt32</a> (std::uint32_t v)</td></tr>
+<tr class="memitem:a5f8188c2fdbd08a6d9bec9d9363eed6b" id="r_a5f8188c2fdbd08a6d9bec9d9363eed6b"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5f8188c2fdbd08a6d9bec9d9363eed6b">MakeUInt64</a> (std::uint64_t v)</td></tr>
+<tr class="memitem:a22a7a8bcd83e732e57b5b70c45260eb8" id="r_a22a7a8bcd83e732e57b5b70c45260eb8"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a22a7a8bcd83e732e57b5b70c45260eb8">MakeFloat</a> (float v)</td></tr>
+<tr class="memitem:a1f326b440a97d7208d980202f9e49750" id="r_a1f326b440a97d7208d980202f9e49750"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1f326b440a97d7208d980202f9e49750">MakeDouble</a> (double v)</td></tr>
+<tr class="memitem:a7b8246a99b28915845e4980cde590c99" id="r_a7b8246a99b28915845e4980cde590c99"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7b8246a99b28915845e4980cde590c99">MakeString</a> (std::string v)</td></tr>
+<tr class="memitem:a6f9b46491e0caa676e418109b2a305eb" id="r_a6f9b46491e0caa676e418109b2a305eb"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6f9b46491e0caa676e418109b2a305eb">MakeVector2</a> (<a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Vector2</a> v)</td></tr>
+<tr class="memitem:ac853ffefd65bd969195552b6567e69f7" id="r_ac853ffefd65bd969195552b6567e69f7"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac853ffefd65bd969195552b6567e69f7">MakeColor</a> (<a class="el" href="struct_shit_1_1_color.html">Color</a> v)</td></tr>
+<tr class="memitem:a59c6bebb0c29a993fb48574b9ba71b7d" id="r_a59c6bebb0c29a993fb48574b9ba71b7d"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a59c6bebb0c29a993fb48574b9ba71b7d">MakeRect</a> (<a class="el" href="struct_shit_1_1_rect.html">Rect</a> v)</td></tr>
+<tr class="memitem:a7d3d174667f615f2e6bd9f2915558a79" id="r_a7d3d174667f615f2e6bd9f2915558a79"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7d3d174667f615f2e6bd9f2915558a79">MakeEnum</a> (std::int64_t v)</td></tr>
+<tr class="memitem:a1d7c54e644fa50a0d665c5473e865233" id="r_a1d7c54e644fa50a0d665c5473e865233"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1d7c54e644fa50a0d665c5473e865233">MakeComponentRef</a> (std::uint64_t uuid)</td></tr>
+<tr class="memitem:a3ed0e6c1efc63bc5eb93da159515a3b2" id="r_a3ed0e6c1efc63bc5eb93da159515a3b2"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3ed0e6c1efc63bc5eb93da159515a3b2">MakeContainer</a> (std::vector&lt; <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &gt; items)</td></tr>
+<tr class="memitem:a8e9adafe570e8f03b7d98b31a3626aa6" id="r_a8e9adafe570e8f03b7d98b31a3626aa6"><td class="memItemLeft">static <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8e9adafe570e8f03b7d98b31a3626aa6">MakeStruct</a> (std::vector&lt; <a class="el" href="struct_shit_1_1_struct_field.html">StructField</a> &gt; fields)</td></tr>
+<tr class="memdesc:a8e9adafe570e8f03b7d98b31a3626aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造一个 <span class="tt">Struct</span> 值（定义在 <span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 之后，见文件末尾附近）  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:aed1e02b393ba1389dace7678736e198f" id="r_aed1e02b393ba1389dace7678736e198f"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#aed1e02b393ba1389dace7678736e198f">kind</a> = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td></tr>
+<tr class="memitem:a0e1796f93090a23d03395234544109ae" id="r_a0e1796f93090a23d03395234544109ae"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0e1796f93090a23d03395234544109ae">b</a> = false</td></tr>
+<tr class="memdesc:a0e1796f93090a23d03395234544109ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">kind == Bool  <br /></td></tr>
+<tr class="memitem:a053c5e7b2c5ab5389945e4429d20082b" id="r_a053c5e7b2c5ab5389945e4429d20082b"><td class="memItemLeft">std::int64_t&#160;</td><td class="memItemRight"><a class="el" href="#a053c5e7b2c5ab5389945e4429d20082b">i</a> = 0</td></tr>
+<tr class="memdesc:a053c5e7b2c5ab5389945e4429d20082b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Int32/Int64/Enum/ComponentRef（有符号）与 UInt32/UInt64（无符号，见 asUInt64）  <br /></td></tr>
+<tr class="memitem:a873684cefeb665f3d5e6b495de57fc0d" id="r_a873684cefeb665f3d5e6b495de57fc0d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a873684cefeb665f3d5e6b495de57fc0d">d</a> = 0.0</td></tr>
+<tr class="memdesc:a873684cefeb665f3d5e6b495de57fc0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Float / Double  <br /></td></tr>
+<tr class="memitem:a1289cac47a5b14e63d515c701f9242d5" id="r_a1289cac47a5b14e63d515c701f9242d5"><td class="memItemLeft"><a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Vector2</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1289cac47a5b14e63d515c701f9242d5">vec2</a> { 0.0f, 0.0f }</td></tr>
+<tr class="memdesc:a1289cac47a5b14e63d515c701f9242d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">kind == <a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Vector2</a>  <br /></td></tr>
+<tr class="memitem:aa5f4d1eda21c196bd8401ff73f105073" id="r_aa5f4d1eda21c196bd8401ff73f105073"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_color.html">Color</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa5f4d1eda21c196bd8401ff73f105073">color</a> {}</td></tr>
+<tr class="memdesc:aa5f4d1eda21c196bd8401ff73f105073"><td class="mdescLeft">&#160;</td><td class="mdescRight">kind == <a class="el" href="struct_shit_1_1_color.html" title="RGBA 颜色（每通道 8 位）">Color</a>  <br /></td></tr>
+<tr class="memitem:a2a955ddc316d002f566598f340eb2af9" id="r_a2a955ddc316d002f566598f340eb2af9"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_rect.html">Rect</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2a955ddc316d002f566598f340eb2af9">rect</a> {}</td></tr>
+<tr class="memdesc:a2a955ddc316d002f566598f340eb2af9"><td class="mdescLeft">&#160;</td><td class="mdescRight">kind == <a class="el" href="struct_shit_1_1_rect.html" title="Rectangle struct (float precision), with SDL_FRect conversion">Rect</a>  <br /></td></tr>
+<tr class="memitem:a5d55e2558544e2ad2ea0b54f8e3d41fc" id="r_a5d55e2558544e2ad2ea0b54f8e3d41fc"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a5d55e2558544e2ad2ea0b54f8e3d41fc">str</a></td></tr>
+<tr class="memdesc:a5d55e2558544e2ad2ea0b54f8e3d41fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">kind == String / AssetRef  <br /></td></tr>
+<tr class="memitem:ac1a15ac3cf3a67b56028a338d9ebe0d8" id="r_ac1a15ac3cf3a67b56028a338d9ebe0d8"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac1a15ac3cf3a67b56028a338d9ebe0d8">elements</a></td></tr>
+<tr class="memdesc:ac1a15ac3cf3a67b56028a338d9ebe0d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">kind == Container：元素列表（元素的 kind 各自独立，可嵌套 Container）  <br /></td></tr>
+<tr class="memitem:a29ccd3897a3890a8f0548c5bd5bd609b" id="r_a29ccd3897a3890a8f0548c5bd5bd609b"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_shit_1_1_struct_field.html">StructField</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a29ccd3897a3890a8f0548c5bd5bd609b">members</a></td></tr>
+<tr class="memdesc:a29ccd3897a3890a8f0548c5bd5bd609b"><td class="mdescLeft">&#160;</td><td class="mdescRight">kind == Struct：成员列表（有序，顺序 = <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html#a47ad6d79041d9e9286e6760690d83f70">TypeInfo::fields</a></span> 顺序）  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>字段值的中立载体（不依赖宿主对象的内存布局） </p>
+<p>为什么不是「传 <span class="tt">void*</span> + <span class="tt">size</span>」：托管字段的值根本不在 C++ 对象内存里—— 它在 CLR 堆上，由 <span class="tt">GCHandle</span> 持有。要让同一套序列化/检查器代码服务两边， 取值与写值必须经过一个**与布局无关**的中间表示。这就是它。</p>
+<p>数值统一走 64 位（<span class="tt"><a class="el" href="#a053c5e7b2c5ab5389945e4429d20082b" title="Int32/Int64/Enum/ComponentRef（有符号）与 UInt32/UInt64（无符号，见 asUInt64）">i</a></span> / <span class="tt"><a class="el" href="#a873684cefeb665f3d5e6b495de57fc0d" title="Float / Double">d</a></span>）：<span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span> 已经记录了真实宽度，访问器 （<span class="tt"><a class="el" href="struct_shit_1_1_field_info.html#a71b0729d1faa9a6c845193e29859d27f" title="取值委托；为空表示本字段不支持统一取值（回退到 offset + memcpy）">FieldInfo::read</a></span> / <span class="tt">write</span>）负责收窄，调用方不需要关心 <span class="tt">int</span> 还是 <span class="tt">long long</span>。这省掉了一个 union 和随之而来的一整套"读错成员"的纪律。 </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ac483232c52e23cedd51e35d4015fe627" name="ac483232c52e23cedd51e35d4015fe627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac483232c52e23cedd51e35d4015fe627">&#9670;&#160;</a></span>asDouble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double asDouble </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取浮点值（整数值提升；非数值返回 0） </p>
+
+</div>
+</div>
+<a id="ac93ba4a7307194c77a21e3e5e25d2d28" name="ac93ba4a7307194c77a21e3e5e25d2d28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac93ba4a7307194c77a21e3e5e25d2d28">&#9670;&#160;</a></span>asInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int64_t asInt64 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取整数值（Bool 取 0/1；浮点截断；非数值返回 0） </p>
+
+</div>
+</div>
+<a id="a88b8ce44427932976d4a30a05bc5f95b" name="a88b8ce44427932976d4a30a05bc5f95b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88b8ce44427932976d4a30a05bc5f95b">&#9670;&#160;</a></span>asUInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t asUInt64 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5aa615ac3f7f9e93faa3006b0ce016cc" name="a5aa615ac3f7f9e93faa3006b0ce016cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5aa615ac3f7f9e93faa3006b0ce016cc">&#9670;&#160;</a></span>isFloating()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isFloating </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8b8f30560f6ec3e150062a39007d8367" name="a8b8f30560f6ec3e150062a39007d8367"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b8f30560f6ec3e150062a39007d8367">&#9670;&#160;</a></span>isIntegral()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isIntegral </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a345b371a0aef782ab74b4a8aa0f5eff2" name="a345b371a0aef782ab74b4a8aa0f5eff2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a345b371a0aef782ab74b4a8aa0f5eff2">&#9670;&#160;</a></span>isNumeric()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isNumeric </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae733ff01791b01ddd316fb32ca3459e3" name="ae733ff01791b01ddd316fb32ca3459e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae733ff01791b01ddd316fb32ca3459e3">&#9670;&#160;</a></span>MakeBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeBool </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac853ffefd65bd969195552b6567e69f7" name="ac853ffefd65bd969195552b6567e69f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac853ffefd65bd969195552b6567e69f7">&#9670;&#160;</a></span>MakeColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeColor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_shit_1_1_color.html">Color</a></td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d7c54e644fa50a0d665c5473e865233" name="a1d7c54e644fa50a0d665c5473e865233"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d7c54e644fa50a0d665c5473e865233">&#9670;&#160;</a></span>MakeComponentRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeComponentRef </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>uuid</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3ed0e6c1efc63bc5eb93da159515a3b2" name="a3ed0e6c1efc63bc5eb93da159515a3b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ed0e6c1efc63bc5eb93da159515a3b2">&#9670;&#160;</a></span>MakeContainer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeContainer </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>items</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1f326b440a97d7208d980202f9e49750" name="a1f326b440a97d7208d980202f9e49750"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f326b440a97d7208d980202f9e49750">&#9670;&#160;</a></span>MakeDouble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeDouble </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7d3d174667f615f2e6bd9f2915558a79" name="a7d3d174667f615f2e6bd9f2915558a79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d3d174667f615f2e6bd9f2915558a79">&#9670;&#160;</a></span>MakeEnum()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeEnum </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a22a7a8bcd83e732e57b5b70c45260eb8" name="a22a7a8bcd83e732e57b5b70c45260eb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22a7a8bcd83e732e57b5b70c45260eb8">&#9670;&#160;</a></span>MakeFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeFloat </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1401859eb74ec194adce70284ca5c62e" name="a1401859eb74ec194adce70284ca5c62e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1401859eb74ec194adce70284ca5c62e">&#9670;&#160;</a></span>MakeInt32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeInt32 </td>
+          <td>(</td>
+          <td class="paramtype">std::int32_t</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a088c8a00be80c1bc185ab0b2d56c5d45" name="a088c8a00be80c1bc185ab0b2d56c5d45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a088c8a00be80c1bc185ab0b2d56c5d45">&#9670;&#160;</a></span>MakeInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeInt64 </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59c6bebb0c29a993fb48574b9ba71b7d" name="a59c6bebb0c29a993fb48574b9ba71b7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59c6bebb0c29a993fb48574b9ba71b7d">&#9670;&#160;</a></span>MakeRect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeRect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_shit_1_1_rect.html">Rect</a></td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7b8246a99b28915845e4980cde590c99" name="a7b8246a99b28915845e4980cde590c99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b8246a99b28915845e4980cde590c99">&#9670;&#160;</a></span>MakeString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeString </td>
+          <td>(</td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8e9adafe570e8f03b7d98b31a3626aa6" name="a8e9adafe570e8f03b7d98b31a3626aa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e9adafe570e8f03b7d98b31a3626aa6">&#9670;&#160;</a></span>MakeStruct()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeStruct </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="struct_shit_1_1_struct_field.html">StructField</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>fields</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造一个 <span class="tt">Struct</span> 值（定义在 <span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 之后，见文件末尾附近） </p>
+<p><span class="tt"><a class="el" href="#a8e9adafe570e8f03b7d98b31a3626aa6" title="构造一个 Struct 值（定义在 StructField 之后，见文件末尾附近）">FieldValue::MakeStruct</a></span> 的定义（此处 <span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 已完整） </p>
+
+</div>
+</div>
+<a id="aa78b7d190bf90f4e2d885da08952fb5b" name="aa78b7d190bf90f4e2d885da08952fb5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa78b7d190bf90f4e2d885da08952fb5b">&#9670;&#160;</a></span>MakeUInt32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeUInt32 </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5f8188c2fdbd08a6d9bec9d9363eed6b" name="a5f8188c2fdbd08a6d9bec9d9363eed6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f8188c2fdbd08a6d9bec9d9363eed6b">&#9670;&#160;</a></span>MakeUInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeUInt64 </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f9b46491e0caa676e418109b2a305eb" name="a6f9b46491e0caa676e418109b2a305eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f9b46491e0caa676e418109b2a305eb">&#9670;&#160;</a></span>MakeVector2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> MakeVector2 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Vector2</a></td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e11ef3809765959451dc3e32314ffaf" name="a2e11ef3809765959451dc3e32314ffaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e11ef3809765959451dc3e32314ffaf">&#9670;&#160;</a></span>member()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> * member </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取名为 <span class="tt">name</span> 的结构体成员（找不到返回 nullptr） 定义在 <span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 之后（见文件末尾附近）——此处它还不完整。 </p>
+<p><span class="tt"><a class="el" href="#a2e11ef3809765959451dc3e32314ffaf" title="取名为 name 的结构体成员（找不到返回 nullptr） 定义在 StructField 之后（见文件末尾附近）——此处它还不完整。">FieldValue::member</a></span> 的定义（此处 <span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 已完整） </p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+<a id="a0e1796f93090a23d03395234544109ae" name="a0e1796f93090a23d03395234544109ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e1796f93090a23d03395234544109ae">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool b = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>kind == Bool </p>
+
+</div>
+</div>
+<a id="aa5f4d1eda21c196bd8401ff73f105073" name="aa5f4d1eda21c196bd8401ff73f105073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5f4d1eda21c196bd8401ff73f105073">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_color.html">Color</a> color {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>kind == <a class="el" href="struct_shit_1_1_color.html" title="RGBA 颜色（每通道 8 位）">Color</a> </p>
+
+</div>
+</div>
+<a id="a873684cefeb665f3d5e6b495de57fc0d" name="a873684cefeb665f3d5e6b495de57fc0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a873684cefeb665f3d5e6b495de57fc0d">&#9670;&#160;</a></span>d</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double d = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Float / Double </p>
+
+</div>
+</div>
+<a id="ac1a15ac3cf3a67b56028a338d9ebe0d8" name="ac1a15ac3cf3a67b56028a338d9ebe0d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1a15ac3cf3a67b56028a338d9ebe0d8">&#9670;&#160;</a></span>elements</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&gt; elements</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>kind == Container：元素列表（元素的 kind 各自独立，可嵌套 Container） </p>
+<p>用 <span class="tt">std::vector&lt;<a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a>&gt;</span> 而不是"指向元素内存的指针"：容器元素的 真实类型只有 <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a></span> 知道，而 <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> 已经是布局无关的载体。 嵌套（<span class="tt">vector&lt;vector&lt;int&gt;&gt;</span>）由此天然成立——元素自己是 Container。 </p>
+
+</div>
+</div>
+<a id="a053c5e7b2c5ab5389945e4429d20082b" name="a053c5e7b2c5ab5389945e4429d20082b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a053c5e7b2c5ab5389945e4429d20082b">&#9670;&#160;</a></span>i</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int64_t i = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Int32/Int64/Enum/ComponentRef（有符号）与 UInt32/UInt64（无符号，见 asUInt64） </p>
+
+</div>
+</div>
+<a id="aed1e02b393ba1389dace7678736e198f" name="aed1e02b393ba1389dace7678736e198f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed1e02b393ba1389dace7678736e198f">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a29ccd3897a3890a8f0548c5bd5bd609b" name="a29ccd3897a3890a8f0548c5bd5bd609b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29ccd3897a3890a8f0548c5bd5bd609b">&#9670;&#160;</a></span>members</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="struct_shit_1_1_struct_field.html">StructField</a>&gt; members</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>kind == Struct：成员列表（有序，顺序 = <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html#a47ad6d79041d9e9286e6760690d83f70">TypeInfo::fields</a></span> 顺序） </p>
+<p>为什么要有它（容器元素是聚合体时必需）：<span class="tt">vector&lt;<a class="el" href="struct_shit_1_1_animator_state.html" title="状态机节点（可序列化）">AnimatorState</a>&gt;</span> 的每个 元素有多个不同类型的字段，<span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> 的固定成员装不下。此前这类数据 只能塞进 JSON 字符串载体（<span class="tt">m_animatorData</span>），正是 1.6 要消灭的东西。</p>
+<p><span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 在此处仍是不完整类型——C++17 起 <span class="tt">std::vector</span> 明确允许 不完整元素类型，而 <span class="tt"><a class="el" href="struct_shit_1_1_struct_field.html" title="FieldKind::Struct 的一个成员（名字 + 值）">StructField</a></span> 在 <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> 之后立刻定义， 因此在任何**使用**点（构造/遍历）它都已完整。 </p>
+
+</div>
+</div>
+<a id="a2a955ddc316d002f566598f340eb2af9" name="a2a955ddc316d002f566598f340eb2af9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a955ddc316d002f566598f340eb2af9">&#9670;&#160;</a></span>rect</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_rect.html">Rect</a> rect {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>kind == <a class="el" href="struct_shit_1_1_rect.html" title="Rectangle struct (float precision), with SDL_FRect conversion">Rect</a> </p>
+
+</div>
+</div>
+<a id="a5d55e2558544e2ad2ea0b54f8e3d41fc" name="a5d55e2558544e2ad2ea0b54f8e3d41fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d55e2558544e2ad2ea0b54f8e3d41fc">&#9670;&#160;</a></span>str</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string str</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>kind == String / AssetRef </p>
+
+</div>
+</div>
+<a id="a1289cac47a5b14e63d515c701f9242d5" name="a1289cac47a5b14e63d515c701f9242d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1289cac47a5b14e63d515c701f9242d5">&#9670;&#160;</a></span>vec2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Vector2</a> vec2 { 0.0f, 0.0f }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>kind == <a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Vector2</a> </p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>include/ShitEngine/Reflection/<a class="el" href="_field_kind_8h_source.html">FieldKind.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_shit.html">Shit</a></li><li class="navelem"><a href="struct_shit_1_1_field_value.html">FieldValue</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

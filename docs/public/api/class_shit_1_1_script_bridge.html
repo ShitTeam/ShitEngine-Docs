@@ -1,0 +1,544 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: ScriptBridge类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_shit_1_1_script_bridge.html','','class_shit_1_1_script_bridge-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ScriptBridge类 参考<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>托管脚本宿主接入点（进程级单例，跟随当前 <span class="tt"><a class="el" href="class_shit_1_1_engine_context.html" title="引擎上下文：持有全部子系统实例">EngineContext</a></span> 的 <span class="tt"><a class="el" href="class_shit_1_1_type_registry.html">TypeRegistry</a></span> 工作）  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_script_bridge_8h_source.html">ScriptBridge.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aabad42e48722dc3c4e7b140dad21b486" id="r_aabad42e48722dc3c4e7b140dad21b486"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aabad42e48722dc3c4e7b140dad21b486">Load</a> (const std::string &amp;hostDllPath, const std::string &amp;assemblyPath)</td></tr>
+<tr class="memdesc:aabad42e48722dc3c4e7b140dad21b486"><td class="mdescLeft">&#160;</td><td class="mdescRight">加载宿主 DLL 并注册全部托管脚本类型  <br /></td></tr>
+<tr class="memitem:a3b6de0309d755948fc19f38c1cda9524" id="r_a3b6de0309d755948fc19f38c1cda9524"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3b6de0309d755948fc19f38c1cda9524">Unload</a> ()</td></tr>
+<tr class="memdesc:a3b6de0309d755948fc19f38c1cda9524"><td class="mdescLeft">&#160;</td><td class="mdescRight">卸载宿主（先清类型、再释放 DLL）  <br /></td></tr>
+<tr class="memitem:a87138a8e87603bc28ef362d43b800701" id="r_a87138a8e87603bc28ef362d43b800701"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a87138a8e87603bc28ef362d43b800701">IsAvailable</a> () const</td></tr>
+<tr class="memdesc:a87138a8e87603bc28ef362d43b800701"><td class="mdescLeft">&#160;</td><td class="mdescRight">宿主是否已加载并就绪  <br /></td></tr>
+<tr class="memitem:af435c899e7e8e171d51bfb19c384bace" id="r_af435c899e7e8e171d51bfb19c384bace"><td class="memItemLeft">const <a class="el" href="struct_shit_script_host_api.html">ShitScriptHostApi</a> *&#160;</td><td class="memItemRight"><a class="el" href="#af435c899e7e8e171d51bfb19c384bace">Api</a> () const</td></tr>
+<tr class="memdesc:af435c899e7e8e171d51bfb19c384bace"><td class="mdescLeft">&#160;</td><td class="mdescRight">宿主函数表（未加载返回 nullptr）  <br /></td></tr>
+<tr class="memitem:a455b07fba56815843a074d0fe1487bfa" id="r_a455b07fba56815843a074d0fe1487bfa"><td class="memItemLeft"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a455b07fba56815843a074d0fe1487bfa">CreateComponent</a> (uint32_t scriptTypeId)</td></tr>
+<tr class="memdesc:a455b07fba56815843a074d0fe1487bfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">按脚本类型 ID 创建一个代理组件（注册时装进 factory 的入口）  <br /></td></tr>
+<tr class="memitem:a4077ca835eed5da67b0f59729c88b048" id="r_a4077ca835eed5da67b0f59729c88b048"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4077ca835eed5da67b0f59729c88b048">Reload</a> (const std::string &amp;newAssemblyPath)</td></tr>
+<tr class="memdesc:a4077ca835eed5da67b0f59729c88b048"><td class="mdescLeft">&#160;</td><td class="mdescRight">热重载：卸载屏障 → 卸载程序集 → 重载 → 重建类型表（阶段 3.5）  <br /></td></tr>
+<tr class="memitem:a958b5bd1efa11c34445b770f75405756" id="r_a958b5bd1efa11c34445b770f75405756"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a958b5bd1efa11c34445b770f75405756">ReloadWithSceneBarrier</a> (const std::string &amp;newAssemblyPath)</td></tr>
+<tr class="memdesc:a958b5bd1efa11c34445b770f75405756"><td class="mdescLeft">&#160;</td><td class="mdescRight">热重载的**场景侧**编排（引擎内唯一正确的顺序）  <br /></td></tr>
+<tr class="memitem:ad833319194023f352277baa39962aa10" id="r_ad833319194023f352277baa39962aa10"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad833319194023f352277baa39962aa10">GetLastHostError</a> () const</td></tr>
+<tr class="memdesc:ad833319194023f352277baa39962aa10"><td class="mdescLeft">&#160;</td><td class="mdescRight">最近一次失败的描述（空串 = 无失败）  <br /></td></tr>
+<tr class="memitem:aafba171630e49d5c09c587f1ac6949af" id="r_aafba171630e49d5c09c587f1ac6949af"><td class="memItemLeft">const std::vector&lt; std::string &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aafba171630e49d5c09c587f1ac6949af">GetRegisteredTypeNames</a> () const</td></tr>
+<tr class="memdesc:aafba171630e49d5c09c587f1ac6949af"><td class="mdescLeft">&#160;</td><td class="mdescRight">已注册的托管脚本类型名（诊断/日志用）  <br /></td></tr>
+<tr class="memitem:a6dcd05d1b677745a385f62c41bb0c2f3" id="r_a6dcd05d1b677745a385f62c41bb0c2f3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> (const ScriptBridge &amp;)=delete</td></tr>
+<tr class="memitem:aebb7540c748304c61d2f06004e99cace" id="r_aebb7540c748304c61d2f06004e99cace"><td class="memItemLeft"><a class="el" href="#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aebb7540c748304c61d2f06004e99cace">operator=</a> (const <a class="el" href="#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> &amp;)=delete</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a274f33bb5d94b931d23cac924848634c" id="r_a274f33bb5d94b931d23cac924848634c"><td class="memItemLeft">static <a class="el" href="#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a274f33bb5d94b931d23cac924848634c">Get</a> ()</td></tr>
+<tr class="memdesc:a274f33bb5d94b931d23cac924848634c"><td class="mdescLeft">&#160;</td><td class="mdescRight">进程级实例  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>托管脚本宿主接入点（进程级单例，跟随当前 <span class="tt"><a class="el" href="class_shit_1_1_engine_context.html" title="引擎上下文：持有全部子系统实例">EngineContext</a></span> 的 <span class="tt"><a class="el" href="class_shit_1_1_type_registry.html">TypeRegistry</a></span> 工作） </p>
+<p>生命周期： <span class="tt">Load(hostDllPath, assemblyPath)</span> → 注册类型 → 正常使用 <span class="tt"><a class="el" href="#a3b6de0309d755948fc19f38c1cda9524" title="卸载宿主（先清类型、再释放 DLL）">Unload()</a></span> 必须在**场景销毁之后**调用（否则场景里的 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 还在，而宿主的实例表已经没了） </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a6dcd05d1b677745a385f62c41bb0c2f3" name="a6dcd05d1b677745a385f62c41bb0c2f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dcd05d1b677745a385f62c41bb0c2f3">&#9670;&#160;</a></span>ScriptBridge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ScriptBridge </td>
+          <td>(</td>
+          <td class="paramtype">const ScriptBridge &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="af435c899e7e8e171d51bfb19c384bace" name="af435c899e7e8e171d51bfb19c384bace"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af435c899e7e8e171d51bfb19c384bace">&#9670;&#160;</a></span>Api()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_shit_script_host_api.html">ShitScriptHostApi</a> * Api </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>宿主函数表（未加载返回 nullptr） </p>
+
+</div>
+</div>
+<a id="a455b07fba56815843a074d0fe1487bfa" name="a455b07fba56815843a074d0fe1487bfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a455b07fba56815843a074d0fe1487bfa">&#9670;&#160;</a></span>CreateComponent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a> * CreateComponent </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>scriptTypeId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>按脚本类型 ID 创建一个代理组件（注册时装进 factory 的入口） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">scriptTypeId</td><td>脚本类型稳定 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>新组件（调用方接管所有权）；失败返回 nullptr </dd></dl>
+
+</div>
+</div>
+<a id="a274f33bb5d94b931d23cac924848634c" name="a274f33bb5d94b931d23cac924848634c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a274f33bb5d94b931d23cac924848634c">&#9670;&#160;</a></span>Get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> &amp; Get </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>进程级实例 </p>
+
+</div>
+</div>
+<a id="ad833319194023f352277baa39962aa10" name="ad833319194023f352277baa39962aa10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad833319194023f352277baa39962aa10">&#9670;&#160;</a></span>GetLastHostError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; GetLastHostError </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>最近一次失败的描述（空串 = 无失败） </p>
+
+</div>
+</div>
+<a id="aafba171630e49d5c09c587f1ac6949af" name="aafba171630e49d5c09c587f1ac6949af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafba171630e49d5c09c587f1ac6949af">&#9670;&#160;</a></span>GetRegisteredTypeNames()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; std::string &gt; &amp; GetRegisteredTypeNames </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>已注册的托管脚本类型名（诊断/日志用） </p>
+
+</div>
+</div>
+<a id="a87138a8e87603bc28ef362d43b800701" name="a87138a8e87603bc28ef362d43b800701"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87138a8e87603bc28ef362d43b800701">&#9670;&#160;</a></span>IsAvailable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IsAvailable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>宿主是否已加载并就绪 </p>
+
+</div>
+</div>
+<a id="aabad42e48722dc3c4e7b140dad21b486" name="aabad42e48722dc3c4e7b140dad21b486"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabad42e48722dc3c4e7b140dad21b486">&#9670;&#160;</a></span>Load()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Load </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>hostDllPath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>assemblyPath</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>加载宿主 DLL 并注册全部托管脚本类型 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hostDllPath</td><td><span class="tt">ShitScriptHost.dll</span> 路径（UTF-8） </td></tr>
+    <tr><td class="paramname">assemblyPath</td><td>脚本程序集路径（&lt;tt&gt;.dll，UTF-8）；空 = 让宿主自己找 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true；失败时 <span class="tt"><a class="el" href="#ad833319194023f352277baa39962aa10" title="最近一次失败的描述（空串 = 无失败）">GetLastHostError()</a></span> 说明原因</dd></dl>
+<p>失败是**可恢复的**：托管脚本不可用，但引擎与 C++ 插件照常工作。 这是刻意的容错（没有 .NET 的机器上不该整个引擎起不来）。 </p>
+
+</div>
+</div>
+<a id="aebb7540c748304c61d2f06004e99cace" name="aebb7540c748304c61d2f06004e99cace"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebb7540c748304c61d2f06004e99cace">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> &amp; operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4077ca835eed5da67b0f59729c88b048" name="a4077ca835eed5da67b0f59729c88b048"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4077ca835eed5da67b0f59729c88b048">&#9670;&#160;</a></span>Reload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Reload </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>newAssemblyPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>热重载：卸载屏障 → 卸载程序集 → 重载 → 重建类型表（阶段 3.5） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">newAssemblyPath</td><td>新程序集路径；空 = 原地重载 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true</dd></dl>
+<p>**调用前必须由调用方保证场景里已无 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span>**（或已全部 <span class="tt">releaseScriptForReload()</span>）。本函数不做这件事——它看不见场景， 而"遍历场景销毁组件"是 <span class="tt"><a class="el" href="class_shit_1_1_scene.html" title="场景类">Scene</a></span> 的职责。编辑器侧的 <span class="tt">preview.cpp</span> 是 这个顺序的唯一编排者。 </p>
+
+</div>
+</div>
+<a id="a958b5bd1efa11c34445b770f75405756" name="a958b5bd1efa11c34445b770f75405756"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a958b5bd1efa11c34445b770f75405756">&#9670;&#160;</a></span>ReloadWithSceneBarrier()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ReloadWithSceneBarrier </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>newAssemblyPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>热重载的**场景侧**编排（引擎内唯一正确的顺序） </p>
+<p>做三件事，顺序不可变：</p><ol type="1">
+<li>遍历当前场景，对每个 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 调 <span class="tt">releaseScriptForReload()</span></li>
+<li><span class="tt">Reload(assemblyPath)</span>（此时宿主可以安全卸载程序集）</li>
+<li>再次遍历，对每个 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 调 <span class="tt">rebuildScriptAfterReload()</span></li>
+</ol>
+<p>为什么要单独一个入口而不是让编辑器自己写这三步：这三步的顺序错了就是 UAF（旧程序集已卸载、组件还持有 GCHandle），而"记住三步顺序"不该是 调用方的负担。**字段值不在托管侧、<span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 快照恢复也由场景负责**， 所以重载后位置/已改字段天然不丢（见 <span class="tt">ARCHITECTURE_ROADMAP.md</span> 3.5 验收）。 </p>
+
+</div>
+</div>
+<a id="a3b6de0309d755948fc19f38c1cda9524" name="a3b6de0309d755948fc19f38c1cda9524"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b6de0309d755948fc19f38c1cda9524">&#9670;&#160;</a></span>Unload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Unload </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>卸载宿主（先清类型、再释放 DLL） </p>
+<p>顺序不可换：<span class="tt"><a class="el" href="class_shit_1_1_type_registry.html">TypeRegistry</a></span> 里的 <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a></span> 持有指向宿主代码的 <span class="tt">std::function</span>（factory / 字段访问器）。先 <span class="tt">FreeLibrary</span> 会让这些 委托悬垂 —— 与 <span class="tt"><a class="el" href="class_shit_1_1_plugin_manager.html#a6a065c6d6417fdad7decee84c778f86d" title="卸载所有插件（FreeLibrary / dlclose）。注意：必须先于引擎销毁执行。">PluginManager::UnloadAll</a></span> 的 <span class="tt">UnregisterTypesBySource</span> 是同一个道理。 </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>include/ShitEngine/Scripting/<a class="el" href="_script_bridge_8h_source.html">ScriptBridge.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_shit.html">Shit</a></li><li class="navelem"><a href="class_shit_1_1_script_bridge.html">ScriptBridge</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

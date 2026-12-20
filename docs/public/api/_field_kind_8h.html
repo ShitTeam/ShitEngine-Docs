@@ -1,0 +1,322 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: include/ShitEngine/Reflection/FieldKind.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_field_kind_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">FieldKind.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="_core_8h_source.html">ShitEngine/Core/Core.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_math_8h_source.html">ShitEngine/Math.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_component_ref_8h_source.html">ShitEngine/GameObject/ComponentRef.h</a>&quot;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+<code>#include &lt;typeindex&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div>
+<p><a href="_field_kind_8h_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:IsReflectedImpl_3C_20T_20_3E" id="r_IsReflectedImpl_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_is_reflected_impl.html">IsReflectedImpl&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 <span class="tt">T</span> 是否是「带反射注解的结构体」  <a href="struct_shit_1_1_is_reflected_impl.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:IsStdVector_3C_20T_20_3E" id="r_IsStdVector_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_is_std_vector.html">IsStdVector&lt; T &gt;</a></td></tr>
+<tr class="memitem:IsStdVector_3C_20std_3A_3Avector_3C_20T_2C_20A_20_3E_20_3E" id="r_IsStdVector_3C_20std_3A_3Avector_3C_20T_2C_20A_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_is_std_vector_3_01std_1_1vector_3_01_t_00_01_a_01_4_01_4.html">IsStdVector&lt; std::vector&lt; T, A &gt; &gt;</a></td></tr>
+<tr class="memitem:StdVectorElement_3C_20T_20_3E" id="r_StdVectorElement_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_std_vector_element.html">StdVectorElement&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">取 <span class="tt">std::vector&lt;T&gt;</span> 的元素类型（非 vector 时为 void）  <a href="struct_shit_1_1_std_vector_element.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:StdVectorElement_3C_20std_3A_3Avector_3C_20T_2C_20A_20_3E_20_3E" id="r_StdVectorElement_3C_20std_3A_3Avector_3C_20T_2C_20A_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_std_vector_element_3_01std_1_1vector_3_01_t_00_01_a_01_4_01_4.html">StdVectorElement&lt; std::vector&lt; T, A &gt; &gt;</a></td></tr>
+<tr class="memitem:FieldValue" id="r_FieldValue"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">字段值的中立载体（不依赖宿主对象的内存布局）  <a href="struct_shit_1_1_field_value.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:StructField" id="r_StructField"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_struct_field.html">StructField</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba886ef5dbd655a6c97726d7091c6b173e" title="可序列化聚合（FieldValue::members）；只作为容器元素出现">FieldKind::Struct</a></span> 的一个成员（名字 + 值）  <a href="struct_shit_1_1_struct_field.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:IsComponentRef_3C_20T_20_3E" id="r_IsComponentRef_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_is_component_ref.html">IsComponentRef&lt; T &gt;</a></td></tr>
+<tr class="memitem:IsComponentRef_3C_20ComponentRef_3C_20T_20_3E_20_3E" id="r_IsComponentRef_3C_20ComponentRef_3C_20T_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_1_1_is_component_ref_3_01_component_ref_3_01_t_01_4_01_4.html">IsComponentRef&lt; ComponentRef&lt; T &gt; &gt;</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:Shit" id="r_Shit"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html">Shit</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:a0191de5d2543fd9718693796bf22a71f" id="r_a0191de5d2543fd9718693796bf22a71f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a0191de5d2543fd9718693796bf22a71f">FieldReadFn</a> = std::function&lt;<a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>(const void*)&gt;</td></tr>
+<tr class="memdesc:a0191de5d2543fd9718693796bf22a71f"><td class="mdescLeft">&#160;</td><td class="mdescRight">字段读写委托（<span class="tt"><a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a></span> 用；托管字段由脚本宿主提供自己的实现）  <br /></td></tr>
+<tr class="memitem:a92f7dd536e5ed376936b8e16663994e4" id="r_a92f7dd536e5ed376936b8e16663994e4"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a92f7dd536e5ed376936b8e16663994e4">FieldWriteFn</a> = std::function&lt;bool(void*, const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&amp;)&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a18fb9f69320a58c56b512bb38ec0f4db" id="r_a18fb9f69320a58c56b512bb38ec0f4db"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 0
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbac26f15e86e3de4c398a8273272aba034">Bool</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbac06129f6e6e15c09328365e553f1dc31">Int32</a>
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbafbde23b11d7e59af7828e81144c8b487">Int64</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbae7956ed7be1c5025a27ed3cb42a396bd">UInt32</a>
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbaaf71234725f0470ccf993e263a8b820a">UInt64</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba22ae0e2b89e5e3d477f988cc36d3272b">Float</a>
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbad909d38d705ce75386dd86e611a82f5b">Double</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba27118326006d3829667a400ad23d5d98">String</a>
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba1bebc5ae2822f8e361fb0ce57b5e09e2">Vector2</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbacb5feb1b7314637725a2e73bdc9f7295">Color</a>
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba69ad58d91eec91b5c152d21ca117dc81">Rect</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dbacf20423ed48998082c20099488a0917c">Enum</a>
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba68f8dc32fd449ed533b533993022e427">ComponentRef</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba675714e2978e42bb70d853ddbd95fb9e">AssetRef</a>
+, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba0e7278cda02a9c0446dcc75a4df34eb2">Container</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba886ef5dbd655a6c97726d7091c6b173e">Struct</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a18fb9f69320a58c56b512bb38ec0f4db"><td class="mdescLeft">&#160;</td><td class="mdescRight">字段的**语义**类别（不是 C++ 类型）  <a href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">更多...</a><br /></td></tr>
+<tr class="memitem:ae8afa5f3ffaaea106d844bdbd3ac8416" id="r_ae8afa5f3ffaaea106d844bdbd3ac8416"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416">AssetType</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416a6adf97f83acf6453d4a6a4b1070f3754">None</a> = 0
+, <a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416aed36a1ef76a59ee3f15180e0441188ad">Any</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416aa3e8ae43188ae76d38f414b2bdb0077b">Texture</a>
+, <a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416ab22f0418e8ac915eb66f829d262d14a2">Audio</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416a194f5394ae2e9c74dc3c441b92862d1d">Font</a>
+, <a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416ad6b6b668dbca9d4fe774bb654226ebe3">Animation</a>
+, <br />
+&#160;&#160;<a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416a9ead0d38e06ec253ca0ecbf6ea56e59b">Scene</a>
+, <a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416afc149351d98dcbf17361c6a449e6355e">Prefab</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ae8afa5f3ffaaea106d844bdbd3ac8416"><td class="mdescLeft">&#160;</td><td class="mdescRight">资产类型（<span class="tt"><a class="el" href="struct_shit_1_1_field_meta.html#a18fa91dfff7eee69cbeb4ce44c0728e2" title="资产类型（Phase 1.7；None = 普通字符串字段）">FieldMeta::assetType</a></span>；<span class="tt">None</span> = 普通字符串字段）  <a href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a426a886e5e70365cb1a3077105ece655" id="r_a426a886e5e70365cb1a3077105ece655"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a426a886e5e70365cb1a3077105ece655">FieldKindName</a> (<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind)</td></tr>
+<tr class="memdesc:a426a886e5e70365cb1a3077105ece655"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span> 的可读名（日志 / 诊断用；不是序列化格式，改它不影响存档）  <br /></td></tr>
+<tr class="memitem:acacf68aeaade33422b3c798dd39694f5" id="r_acacf68aeaade33422b3c798dd39694f5"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#acacf68aeaade33422b3c798dd39694f5">AssetTypeName</a> (<a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416">AssetType</a> type)</td></tr>
+<tr class="memdesc:acacf68aeaade33422b3c798dd39694f5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416" title="资产类型（FieldMeta::assetType；None = 普通字符串字段）">AssetType</a></span> 的可读名  <br /></td></tr>
+<tr class="memitem:a7f07330cf75d2b768fec5a2dda09bc59" id="r_a7f07330cf75d2b768fec5a2dda09bc59"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a7f07330cf75d2b768fec5a2dda09bc59">AssetTypeSuffixes</a> (<a class="el" href="namespace_shit.html#ae8afa5f3ffaaea106d844bdbd3ac8416">AssetType</a> type)</td></tr>
+<tr class="memdesc:a7f07330cf75d2b768fec5a2dda09bc59"><td class="mdescLeft">&#160;</td><td class="mdescRight">资产类型的默认文件后缀（不含点；<span class="tt">None</span>/<span class="tt">Any</span> 返回空）  <br /></td></tr>
+<tr class="memitem:a33f8e6c01f5c209cb2bc6534b871ea76" id="r_a33f8e6c01f5c209cb2bc6534b871ea76"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a33f8e6c01f5c209cb2bc6534b871ea76 template"><td class="memItemLeft">constexpr <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a33f8e6c01f5c209cb2bc6534b871ea76">FieldKindOf</a> ()</td></tr>
+<tr class="memdesc:a33f8e6c01f5c209cb2bc6534b871ea76"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 C++ 成员类型推导 <span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span>  <br /></td></tr>
+<tr class="memitem:afa2d7162aea2f8aafb3c88f9f07f76bb" id="r_afa2d7162aea2f8aafb3c88f9f07f76bb"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#afa2d7162aea2f8aafb3c88f9f07f76bb">FieldKindSize</a> (<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind)</td></tr>
+<tr class="memdesc:afa2d7162aea2f8aafb3c88f9f07f76bb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span> 对应的 C++ 字节宽度（<span class="tt">Unknown</span> 返回 0）  <br /></td></tr>
+<tr class="memitem:a595237f0fc81a2da30ad9fe6fd592a40" id="r_a595237f0fc81a2da30ad9fe6fd592a40"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a595237f0fc81a2da30ad9fe6fd592a40">IsStringLikeKind</a> (<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind)</td></tr>
+<tr class="memdesc:a595237f0fc81a2da30ad9fe6fd592a40"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">kind</span> 是否是"字符串载荷"（<span class="tt">String</span> 与 <span class="tt">AssetRef</span>）  <br /></td></tr>
+<tr class="memitem:a89c9d48953787a718af9e05c8a5d3b26" id="r_a89c9d48953787a718af9e05c8a5d3b26"><td class="memTemplParams" colspan="2">template&lt;typename M&gt; </td></tr>
+<tr class="memitem:a89c9d48953787a718af9e05c8a5d3b26 template"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a89c9d48953787a718af9e05c8a5d3b26">FieldValueFromNative</a> (const M &amp;value)</td></tr>
+<tr class="memitem:a517f698c1a7aa5e287b29c78ff826010" id="r_a517f698c1a7aa5e287b29c78ff826010"><td class="memTemplParams" colspan="2">template&lt;typename M&gt; </td></tr>
+<tr class="memitem:a517f698c1a7aa5e287b29c78ff826010 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a517f698c1a7aa5e287b29c78ff826010">FieldValueToNative</a> (const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;v, M &amp;out)</td></tr>
+<tr class="memdesc:a517f698c1a7aa5e287b29c78ff826010"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> 写回原生成员  <br /></td></tr>
+<tr class="memitem:af09994022134020726a64a3ec0a02a5c" id="r_af09994022134020726a64a3ec0a02a5c"><td class="memTemplParams" colspan="2">template&lt;typename M&gt; </td></tr>
+<tr class="memitem:af09994022134020726a64a3ec0a02a5c template"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#af09994022134020726a64a3ec0a02a5c">ContainerFromNative</a> (const M &amp;value)</td></tr>
+<tr class="memitem:a5c0de0f2dae9202db06e2320fab96b4a" id="r_a5c0de0f2dae9202db06e2320fab96b4a"><td class="memTemplParams" colspan="2">template&lt;typename M&gt; </td></tr>
+<tr class="memitem:a5c0de0f2dae9202db06e2320fab96b4a template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a5c0de0f2dae9202db06e2320fab96b4a">ContainerToNative</a> (const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;v, M &amp;out)</td></tr>
+<tr class="memdesc:a5c0de0f2dae9202db06e2320fab96b4a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="struct_shit_1_1_field_value.html#ac1a15ac3cf3a67b56028a338d9ebe0d8" title="kind == Container：元素列表（元素的 kind 各自独立，可嵌套 Container）">FieldValue::elements</a></span> → 原生容器（**标量/嵌套**元素路径）  <br /></td></tr>
+<tr class="memitem:a941528c9e70a2f9b73cb192911f11ee3" id="r_a941528c9e70a2f9b73cb192911f11ee3"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; </td></tr>
+<tr class="memitem:a941528c9e70a2f9b73cb192911f11ee3 template"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a941528c9e70a2f9b73cb192911f11ee3">ContainerFromNative</a> (const U &amp;value)</td></tr>
+<tr class="memdesc:a941528c9e70a2f9b73cb192911f11ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">容器 ↔ <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html#ac1a15ac3cf3a67b56028a338d9ebe0d8" title="kind == Container：元素列表（元素的 kind 各自独立，可嵌套 Container）">FieldValue::elements</a></span>（**标量元素**路径）  <br /></td></tr>
+<tr class="memitem:a762d3e55f8a85025258ee5aa2591cb2c" id="r_a762d3e55f8a85025258ee5aa2591cb2c"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a762d3e55f8a85025258ee5aa2591cb2c">FieldKindFromTypeName</a> (std::string_view typeName, std::size_t size)</td></tr>
+<tr class="memdesc:a762d3e55f8a85025258ee5aa2591cb2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">从类型名拼写 + 实际字节数推导 <span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span>  <br /></td></tr>
+<tr class="memitem:abc88aff5d1802d254c800a8a3d0f31e0" id="r_abc88aff5d1802d254c800a8a3d0f31e0"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#abc88aff5d1802d254c800a8a3d0f31e0">PropertyKindFromTypeName</a> (std::string_view typeName)</td></tr>
+<tr class="memdesc:abc88aff5d1802d254c800a8a3d0f31e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">从类型名推导**属性**的 <span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span>（无 <span class="tt">size</span> 可用）  <br /></td></tr>
+<tr class="memitem:a3e8afa9ee8b2a46706c8a724ddc08875" id="r_a3e8afa9ee8b2a46706c8a724ddc08875"><td class="memItemLeft">std::pair&lt; <a class="el" href="namespace_shit.html#a0191de5d2543fd9718693796bf22a71f">FieldReadFn</a>, <a class="el" href="namespace_shit.html#a92f7dd536e5ed376936b8e16663994e4">FieldWriteFn</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a3e8afa9ee8b2a46706c8a724ddc08875">MakeRawFieldAccessors</a> (std::size_t offset, std::size_t size, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind)</td></tr>
+<tr class="memdesc:a3e8afa9ee8b2a46706c8a724ddc08875"><td class="mdescLeft">&#160;</td><td class="mdescRight">为 (offset, size, kind) 生成直接内存访问器  <br /></td></tr>
+<tr class="memitem:a50dde274e79834662807f9e40564104d" id="r_a50dde274e79834662807f9e40564104d"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a50dde274e79834662807f9e40564104d">ReadRawValue</a> (const void *p, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind)</td></tr>
+<tr class="memdesc:a50dde274e79834662807f9e40564104d"><td class="mdescLeft">&#160;</td><td class="mdescRight">从裸内存指针按 <span class="tt">kind</span> 取值（<span class="tt"><a class="el" href="struct_shit_1_1_property_info.html" title="属性信息（由 SHIT_PROPERTY 生成，getter/setter 对）">PropertyInfo</a></span> 的 getter 槽位用）  <br /></td></tr>
+<tr class="memitem:a095709a88cac6bb5fa88751eb582f032" id="r_a095709a88cac6bb5fa88751eb582f032"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a095709a88cac6bb5fa88751eb582f032">WriteRawValue</a> (void *p, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind, const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;v)</td></tr>
+<tr class="memdesc:a095709a88cac6bb5fa88751eb582f032"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 <span class="tt">kind</span> 把 <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> 写进裸内存  <br /></td></tr>
+<tr class="memitem:a2546009bccbf1467c31fda28dda46809" id="r_a2546009bccbf1467c31fda28dda46809"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a2546009bccbf1467c31fda28dda46809">WithRawValue</a> (<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind, const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;v, const std::function&lt; void(const void *)&gt; &amp;fn)</td></tr>
+<tr class="memdesc:a2546009bccbf1467c31fda28dda46809"><td class="mdescLeft">&#160;</td><td class="mdescRight">把 <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> 落成对应 C++ 类型的局部量并交给 <span class="tt">fn</span> 使用  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:aa40e332700071fbe5dcc433e47c015bc" id="r_aa40e332700071fbe5dcc433e47c015bc"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aa40e332700071fbe5dcc433e47c015bc template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#aa40e332700071fbe5dcc433e47c015bc">IsReflected</a></td></tr>
+<tr class="memdesc:aa40e332700071fbe5dcc433e47c015bc"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">T</span> 是否为反射类型（值语义：去掉 cv/ref）  <br /></td></tr>
+</table>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_c76797f37f06329ec62c77a68991e14f.html">ShitEngine</a></li><li class="navelem"><a href="dir_44f3ab71c93c73756abb7aac6a9dafbd.html">Reflection</a></li><li class="navelem"><a href="_field_kind_8h.html">FieldKind.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

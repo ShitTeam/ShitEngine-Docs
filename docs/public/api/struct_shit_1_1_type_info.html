@@ -170,11 +170,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_shit_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
+<tr class="memitem:abf806877dea76ae6eedf57fab3f70027" id="r_abf806877dea76ae6eedf57fab3f70027"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abf806877dea76ae6eedf57fab3f70027">hasTypeId</a> () const</td></tr>
+<tr class="memdesc:abf806877dea76ae6eedf57fab3f70027"><td class="mdescLeft">&#160;</td><td class="mdescRight">有效 ID（未分配时为 0，注册后必非 0）  <br /></td></tr>
 <tr class="memitem:a47297c01cebacf041817f7cd518bd228" id="r_a47297c01cebacf041817f7cd518bd228"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a47297c01cebacf041817f7cd518bd228">Create</a> (void *memory=nullptr) const</td></tr>
 <tr class="memdesc:a47297c01cebacf041817f7cd518bd228"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建类型实例。传入 nullptr 则堆分配（new），否则 placement new 到给定地址  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
+<tr class="memitem:a48ce364d8ddef6fd3a3e4f8062ee47bc" id="r_a48ce364d8ddef6fd3a3e4f8062ee47bc"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a48ce364d8ddef6fd3a3e4f8062ee47bc">typeId</a> = 0</td></tr>
+<tr class="memdesc:a48ce364d8ddef6fd3a3e4f8062ee47bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">稳定类型 ID（跨编译器、跨语言、可序列化；0 = 未分配/无效）  <br /></td></tr>
+<tr class="memitem:ae3b073d6fb7946c7b34818d9238c410d" id="r_ae3b073d6fb7946c7b34818d9238c410d"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ae3b073d6fb7946c7b34818d9238c410d">qualifiedName</a></td></tr>
+<tr class="memdesc:ae3b073d6fb7946c7b34818d9238c410d"><td class="mdescLeft">&#160;</td><td class="mdescRight">命名空间限定名（"Shit::TransformComponent" / "MyGame::Player"）  <br /></td></tr>
 <tr class="memitem:a9b45b3e13bd9167aab02e17e08916231" id="r_a9b45b3e13bd9167aab02e17e08916231"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a9b45b3e13bd9167aab02e17e08916231">name</a></td></tr>
 <tr class="memitem:a854352f53b148adc24983a58a1866d66" id="r_a854352f53b148adc24983a58a1866d66"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a854352f53b148adc24983a58a1866d66">size</a> = 0</td></tr>
 <tr class="memitem:aff89ef7dbe02b1d33c7fdd81bd9bc0f7" id="r_aff89ef7dbe02b1d33c7fdd81bd9bc0f7"><td class="memItemLeft">const <a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aff89ef7dbe02b1d33c7fdd81bd9bc0f7">baseType</a> = nullptr</td></tr>
@@ -217,6 +223,33 @@ Public 属性</h2></td></tr>
 </div><div class="memdoc">
 
 <p>创建类型实例。传入 nullptr 则堆分配（new），否则 placement new 到给定地址 </p>
+
+</div>
+</div>
+<a id="abf806877dea76ae6eedf57fab3f70027" name="abf806877dea76ae6eedf57fab3f70027"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf806877dea76ae6eedf57fab3f70027">&#9670;&#160;</a></span>hasTypeId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hasTypeId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>有效 ID（未分配时为 0，注册后必非 0） </p>
 
 </div>
 </div>
@@ -341,6 +374,23 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
+<a id="ae3b073d6fb7946c7b34818d9238c410d" name="ae3b073d6fb7946c7b34818d9238c410d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3b073d6fb7946c7b34818d9238c410d">&#9670;&#160;</a></span>qualifiedName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string qualifiedName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>命名空间限定名（"Shit::TransformComponent" / "MyGame::Player"） </p>
+<p>解决 AUDIT.md S5：注册键原先是裸类型名，不同命名空间的同名类会互相覆盖。 裸名 <span class="tt"><a class="el" href="#a9b45b3e13bd9167aab02e17e08916231">name</a></span> 保留，仅用于 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 向后兼容与编辑器显示。 </p>
+
+</div>
+</div>
 <a id="a854352f53b148adc24983a58a1866d66" name="a854352f53b148adc24983a58a1866d66"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a854352f53b148adc24983a58a1866d66">&#9670;&#160;</a></span>size</h2>
 
@@ -368,6 +418,27 @@ Public 属性</h2></td></tr>
 </div><div class="memdoc">
 
 <p>注册来源（空 = 引擎内置，否则为插件名，用于卸载时批量清理） </p>
+
+</div>
+</div>
+<a id="a48ce364d8ddef6fd3a3e4f8062ee47bc" name="a48ce364d8ddef6fd3a3e4f8062ee47bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48ce364d8ddef6fd3a3e4f8062ee47bc">&#9670;&#160;</a></span>typeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t typeId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>稳定类型 ID（跨编译器、跨语言、可序列化；0 = 未分配/无效） </p>
+<p>为什么需要它（Phase 1.1，见 ARCHITECTURE_ROADMAP.md §3.1）：</p><ul>
+<li><span class="tt">std::type_index</span> 是**进程内 RTTI 地址**，换编译器/换 DLL 就变，且 C# 侧 根本不存在对应物。要让 <span class="tt">Player.cs</span> 成为一个组件类型，身份必须与语言无关。</li>
+<li>注册时由 <a class="el" href="class_shit_1_1_type_registry.html">TypeRegistry</a> **单调分配、永不复用**，因此 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里可以写 <span class="tt"><a class="el" href="#a48ce364d8ddef6fd3a3e4f8062ee47bc" title="稳定类型 ID（跨编译器、跨语言、可序列化；0 = 未分配/无效）">typeId</a></span> 做「类型重命名迁移」的锚点（改名但 ID 不变 → 数据自动跟过去）。</li>
+<li>同一进程内同一类型重复注册（热重载/插件重载）**保持原 ID**，使已加载场景 的组件身份不失效。 </li>
+</ul>
 
 </div>
 </div>

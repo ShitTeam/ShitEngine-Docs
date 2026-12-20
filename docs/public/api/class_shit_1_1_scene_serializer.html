@@ -173,12 +173,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_shit_1_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:afcc082f1e228221150c12f05b477a4d6" id="r_afcc082f1e228221150c12f05b477a4d6"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#afcc082f1e228221150c12f05b477a4d6">checkVersion</a> (const nlohmann::json &amp;doc, std::string *error=nullptr)</td></tr>
+<tr class="memdesc:afcc082f1e228221150c12f05b477a4d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">校验文档版本是否可被本引擎加载  <br /></td></tr>
 <tr class="memitem:a18fc004d08115675b484ea894778c1bf" id="r_a18fc004d08115675b484ea894778c1bf"><td class="memItemLeft">static nlohmann::json&#160;</td><td class="memItemRight"><a class="el" href="#a18fc004d08115675b484ea894778c1bf">toJson</a> (<a class="el" href="class_shit_1_1_scene.html">Scene</a> *scene, const std::vector&lt; std::string &gt; &amp;excludeNames={})</td></tr>
 <tr class="memdesc:a18fc004d08115675b484ea894778c1bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列化整个场景（含层级）为 v2 JSON。被排除的对象（如编辑器相机）不落盘， 其子对象提升为根（parent=-1）。  <br /></td></tr>
 <tr class="memitem:a30718c9d48bff2ed652de6535d4cb826" id="r_a30718c9d48bff2ed652de6535d4cb826"><td class="memItemLeft">static nlohmann::json&#160;</td><td class="memItemRight"><a class="el" href="#a30718c9d48bff2ed652de6535d4cb826">toJson</a> (<a class="el" href="class_shit_1_1_game_object.html">Shit::GameObject</a> *root)</td></tr>
 <tr class="memdesc:a30718c9d48bff2ed652de6535d4cb826"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列化单个对象及其子树（父先于子，parent 为数组内下标；根对象 parent=-1）—— 编辑器「存为预置」的 .prefab 资产格式（与 .scene 同构，可直接 fromJson 实例化）。  <br /></td></tr>
 <tr class="memitem:a92d24a1b1e91ebe5c228b9eb5d879409" id="r_a92d24a1b1e91ebe5c228b9eb5d879409"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a92d24a1b1e91ebe5c228b9eb5d879409">fromJson</a> (const nlohmann::json &amp;doc, <a class="el" href="class_shit_1_1_scene.html">Scene</a> *scene)</td></tr>
 <tr class="memdesc:a92d24a1b1e91ebe5c228b9eb5d879409"><td class="mdescLeft">&#160;</td><td class="mdescRight">把 JSON 追加实例化进目标场景（对象 + 组件 + 层级 + 相机兜底）。 调用方负责前置清场（如编辑器"打开"先删旧对象）； 实例化失败仅跳过对应对象，不抛异常、不影响已加载部分。  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:ae3aa70d16399a7f89165e00d6e6b9e24" id="r_ae3aa70d16399a7f89165e00d6e6b9e24"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ae3aa70d16399a7f89165e00d6e6b9e24">kVersion</a> = 2</td></tr>
+<tr class="memdesc:ae3aa70d16399a7f89165e00d6e6b9e24"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前 .scene 格式版本（写入 toJson，读取时校验）  <br /></td></tr>
+<tr class="memitem:ad559aa507620f3d7ffec55fa48168c0d" id="r_ad559aa507620f3d7ffec55fa48168c0d"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ad559aa507620f3d7ffec55fa48168c0d">kMinSupportedVersion</a> = 1</td></tr>
+<tr class="memdesc:ad559aa507620f3d7ffec55fa48168c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">永远可读的最低版本（v1 无 version 字段 / 无 parent 字段 → 按根对象加载）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>全场景序列化器 —— .scene 文件的事实标准（v2） </p>
@@ -197,6 +206,50 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_shit_1_1
 <li>相机兜底：加载后场景内无已启用相机则自动补 <span class="tt">game_camera</span> </li>
 </ul>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="afcc082f1e228221150c12f05b477a4d6" name="afcc082f1e228221150c12f05b477a4d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcc082f1e228221150c12f05b477a4d6">&#9670;&#160;</a></span>checkVersion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool checkVersion </td>
+          <td>(</td>
+          <td class="paramtype">const nlohmann::json &amp;</td>          <td class="paramname"><span class="paramname"><em>doc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *</td>          <td class="paramname"><span class="paramname"><em>error</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>校验文档版本是否可被本引擎加载 </p>
+<p>规则：</p><ul>
+<li>无 <span class="tt">version</span> 字段 → 视为 v1（历史文件），可读；</li>
+<li><span class="tt">version</span> 非整数 → 拒绝（结构已损坏，继续解析只会静默误读）；</li>
+<li>版本 &gt; kVersion → 拒绝，**明确报错而不是静默误解析**—— 旧引擎加载新版本文件时字段语义可能已变（例如容器编码）， 静默部分解析会把"看不懂的字段"当默认值写回，造成用户数据丢失；</li>
+<li>版本 &lt; kMinSupportedVersion → 拒绝。</li>
+</ul>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">doc</td><td>已解析的 .scene / .prefab JSON </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">error</td><td>失败原因（可传 nullptr） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a92d24a1b1e91ebe5c228b9eb5d879409" name="a92d24a1b1e91ebe5c228b9eb5d879409"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a92d24a1b1e91ebe5c228b9eb5d879409">&#9670;&#160;</a></span>fromJson()</h2>
 
@@ -225,6 +278,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_shit_1_1
 </div><div class="memdoc">
 
 <p>把 JSON 追加实例化进目标场景（对象 + 组件 + 层级 + 相机兜底）。 调用方负责前置清场（如编辑器"打开"先删旧对象）； 实例化失败仅跳过对应对象，不抛异常、不影响已加载部分。 </p>
+<dl class="section note"><dt>注解</dt><dd>版本不兼容时（见 checkVersion）**直接返回、场景保持原样**， 避免"删了旧对象又没载入新对象"的半毁状态。 </dd></dl>
 
 </div>
 </div>
@@ -283,6 +337,55 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_shit_1_1
 </div><div class="memdoc">
 
 <p>序列化单个对象及其子树（父先于子，parent 为数组内下标；根对象 parent=-1）—— 编辑器「存为预置」的 .prefab 资产格式（与 .scene 同构，可直接 fromJson 实例化）。 </p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+<a id="ad559aa507620f3d7ffec55fa48168c0d" name="ad559aa507620f3d7ffec55fa48168c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad559aa507620f3d7ffec55fa48168c0d">&#9670;&#160;</a></span>kMinSupportedVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int kMinSupportedVersion = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>永远可读的最低版本（v1 无 version 字段 / 无 parent 字段 → 按根对象加载） </p>
+
+</div>
+</div>
+<a id="ae3aa70d16399a7f89165e00d6e6b9e24" name="ae3aa70d16399a7f89165e00d6e6b9e24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3aa70d16399a7f89165e00d6e6b9e24">&#9670;&#160;</a></span>kVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int kVersion = 2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>当前 .scene 格式版本（写入 toJson，读取时校验） </p>
 
 </div>
 </div>

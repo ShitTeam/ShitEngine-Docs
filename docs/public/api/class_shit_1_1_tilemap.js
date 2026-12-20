@@ -4,7 +4,6 @@ var class_shit_1_1_tilemap =
     [ "~Tilemap", "class_shit_1_1_tilemap.html#aa43f556320fb0169abd4dbf9d814b5a6", null ],
     [ "clear", "class_shit_1_1_tilemap.html#ac8bb3912a3ce86b15842e79d0b421204", null ],
     [ "getGlobalBounds", "class_shit_1_1_tilemap.html#a010f0a0f9ea578d4dce68159ac086233", null ],
-    [ "getGridData", "class_shit_1_1_tilemap.html#a472338b43b7000e614c5af16f15a1adb", null ],
     [ "getGridHeight", "class_shit_1_1_tilemap.html#ab0fd53254581bcb0929a4bdfc2a6067d", null ],
     [ "getGridWidth", "class_shit_1_1_tilemap.html#a6898ef28c25c68f6d573d07859791b6b", null ],
     [ "getTexturePath", "class_shit_1_1_tilemap.html#ab666c41ebea083a5c6604ce593b59e17", null ],
@@ -17,11 +16,12 @@ var class_shit_1_1_tilemap =
     [ "onAfterDeserialize", "class_shit_1_1_tilemap.html#a9270529a4341cf8bf3f6a29a56556366", null ],
     [ "onFieldChanged", "class_shit_1_1_tilemap.html#aadba02841897aadd2819172be6c50058", null ],
     [ "onRender", "class_shit_1_1_tilemap.html#ad5954d600e7e4fc3341ad4a15cda63ba", null ],
-    [ "setGridData", "class_shit_1_1_tilemap.html#ae99f1c800f9574e5ee610c7bb9531723", null ],
     [ "setGridSize", "class_shit_1_1_tilemap.html#a3ebb70b99f18aff9c9e5a542f11ced17", null ],
     [ "setTexturePath", "class_shit_1_1_tilemap.html#acfbdcc1fd9b9ef8824f929fd09aa380e", null ],
     [ "setTile", "class_shit_1_1_tilemap.html#a8e7037193f766137bf37e68680b1b5fc", null ],
+    [ "setTiles", "class_shit_1_1_tilemap.html#a2b2c01a43a9e087fff48e1ced7715172", null ],
     [ "setTileSize", "class_shit_1_1_tilemap.html#a3926b8339e0f76d9552733e2f8e110ca", null ],
     [ "setTileWorldSize", "class_shit_1_1_tilemap.html#a6845f381adfe28772605d1305438307a", null ],
+    [ "tiles", "class_shit_1_1_tilemap.html#a048b8dff13f74c222498749da0d0b4bd", null ],
     [ "TilemapDrawTool", "class_shit_1_1_tilemap.html#a8dd1a328ce56825c80a7137cc17d2032", null ]
 ];

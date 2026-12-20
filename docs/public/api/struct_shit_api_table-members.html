@@ -1,0 +1,306 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: 成员列表</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_shit_api_table.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ShitApiTable 成员列表</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>成员的完整列表，这些成员属于 <a class="el" href="struct_shit_api_table.html">ShitApiTable</a>,包括所有继承而来的类成员</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a3c025bf742d5d5297483b9c134263eda">abiVersion</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#add7b3d4241bc732cd2be86624b52b154">active</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a6bfcdf1829919fafdf844328ee652154">bodyType</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#abd91b1aab0a10c5027ca2eb5577f759f">buffer</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a0b36358b1f7058dd8fac2804cc84b95f">buffer</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#acb082d90fc354fc7b432d1dc8df8e2b0">buffer</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a68821e929c51bc5932b46c41e4fd99a3">capacity</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a68821e929c51bc5932b46c41e4fd99a3">capacity</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#af99b510946e3d1d2e1f1680e5b965aee">capacity</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a754656b7290426b2fca6a47ef6dd6721">capacity</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a99d817470e9063f458d39529c7c1724b">damping</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#aa6a11f8f07bde2d8bb6416cf51199a20">degrees</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ab8d3d0368f420cfdffdc4095ace08342">double</a>(SHIT_CALL *Time_GetTotalTime)(void)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#af72648907fee36c6918e82cbfcce71a1">fixed</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#adebd13977d7d09bf236984385205a51b">flipped</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a>(SHIT_CALL *Time_GetDeltaTime)(void)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a3b52b55138490f99fe4722a677c948b0">float</a>(SHIT_CALL *Input_GetAxis)(const char *axis)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a18a86d8e918dbcb87d2ddc9ea4452de7">float</a>(SHIT_CALL *Transform_GetRotation)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a5c7dc30b0eb83c2cda5d893b931d750b">float</a>(SHIT_CALL *AudioSource_GetVolume)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#afeb353b622703ffbdbe23ed2bf323860">float</a>(SHIT_CALL *RigidBody_GetGravityScale)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aeeca2b11cf9793285b4f9a6aecc22d04">float</a>(SHIT_CALL *RigidBody_GetLinearDamping)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a2729ac2307038302628fdf6e588ed412">force</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ac094f1c069976b35d8cb1584286d48e2">impulse</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a>(SHIT_CALL *Time_GetTargetFps)(void)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a6af6baae7f94463b92f45a6d78e70d49">int32_t</a>(SHIT_CALL *Scene_GetName)(char *buffer</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a79fe38b440488fdfb86b3ee46e72acad">int32_t</a>(SHIT_CALL *Scene_GetGameObjects)(ShitGameObject *buffer</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4ccd3c043bdcebe5be6ba476719d5408">int32_t</a>(SHIT_CALL *Scene_GetSystemCount)(void)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a7ea83cb4da3f3a21c37b76f070abf20c">int32_t</a>(SHIT_CALL *Scene_GetSystemNameAt)(int32_t index</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#af5c5f6cdc70cbaef75e0256d02e76814">int32_t</a>(SHIT_CALL *GameObject_GetName)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a5e71efd781e07443251dbf9023db86d9">int32_t</a>(SHIT_CALL *GameObject_GetTag)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a796d982b6c8f349d77d3b97a2440eef1">int32_t</a>(SHIT_CALL *GameObject_GetChildren)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a2aa7f52a3d0246ae1b6533a19061b2c3">int32_t</a>(SHIT_CALL *GameObject_GetComponents)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a791e678cda4410cc3e6690131258fcfc">int32_t</a>(SHIT_CALL *Component_GetTypeName)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a657205dd403c0e559a392fa978808201">int32_t</a>(SHIT_CALL *Renderer_GetZIndex)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aedad4267df1a7959224f355d4278ec79">int32_t</a>(SHIT_CALL *Sprite_GetTexturePath)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a6a8127e7fedd25037b473e7943cdaec1">int32_t</a>(SHIT_CALL *AudioSource_GetAudioPath)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a7a453d4c2d10ba70c921e45851be944c">int32_t</a>(SHIT_CALL *RigidBody_GetBodyType)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a877744d4f7806713364f43861b34c137">int32_t</a>(SHIT_CALL *Resource_GetAssetRoot)(char *buffer</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4ef7465c492fb488a80253ba3c36aeda">int32_t</a>(SHIT_CALL *Resource_ResolvePath)(const char *utf8Path</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a05fdba71ce4086fe6d0c695d318c897c">loop</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ad97c0200e4582e5bb270c0953759bf52">parent</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#af803810a9e0b0e030ad992bf2bbd0b38">position</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a41b7c4ba47c44a632d5903b1f1338ad0">priority</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a18598f7bcf81008b2d6497a3c375f588">rotationDegrees</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a92ad29e268fe3f79f3519ebceb553129">scale</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a1d28dec57cce925ad92342891bd71e7c">scale</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a390e0d3618ff57072eceb08d31430e24">ShitBool</a>(SHIT_CALL *Input_IsKeyDown)(int32_t keyCode)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a343d416fb8c1b3baa11947d56b18450a">ShitBool</a>(SHIT_CALL *Input_IsKeyPressed)(int32_t keyCode)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ac768bfcad0e745ef0b53f66ee0c0e310">ShitBool</a>(SHIT_CALL *Input_IsKeyReleased)(int32_t keyCode)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#ae1eb7ee255ba4a3ea23a823f686b4edb">ShitBool</a>(SHIT_CALL *Input_IsMouseButtonDown)(int32_t mouseButton)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a1b141d5f1a00160308cce9b54be1e0db">ShitBool</a>(SHIT_CALL *Input_IsMouseButtonPressed)(int32_t mouseButton)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#aaaaa647fac796b01e43c080222e19e9c">ShitBool</a>(SHIT_CALL *Input_IsMouseButtonReleased)(int32_t mouseButton)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ae3e9c5c4c0a36f27434b48a4fd6b0496">ShitBool</a>(SHIT_CALL *Input_IsActionDown)(const char *action)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a3ae3dd013d5232e88158773b1b4dc4cf">ShitBool</a>(SHIT_CALL *Input_IsActionPressed)(const char *action)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aafd30b17ddfe828b08c5c65403a40d70">ShitBool</a>(SHIT_CALL *Input_IsActionReleased)(const char *action)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a3d0aa1228ffbb0489be69e15ca47fb56">ShitBool</a>(SHIT_CALL *Scene_LoadFromFile)(const char *utf8Path)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aae89ecb8502e68bfbf36bba07eda90dd">ShitBool</a>(SHIT_CALL *Scene_RegisterSystem)(const char *typeName)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#aa0c831f4d6c3e028d29c74533e3ed662">ShitBool</a>(SHIT_CALL *GameObject_IsAlive)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a717281b1ae8e6f08fdec09abd7f42db3">ShitBool</a>(SHIT_CALL *GameObject_IsActive)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#ade4b01db3275d2f7fdd7aca05b5dda07">ShitBool</a>(SHIT_CALL *GameObject_IsActiveInHierarchy)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a9c9c16e7d0523c16a5acacf0a21e5ebc">ShitBool</a>(SHIT_CALL *GameObject_RemoveComponent)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a44344eb8b30996516d653cfd7d59064f">ShitBool</a>(SHIT_CALL *GameObject_HasComponent)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a6be4a5089ad79b09afe674bf59014540">ShitBool</a>(SHIT_CALL *Component_IsAlive)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a13702c5f0b3b0f6ed111c657dee78b31">ShitBool</a>(SHIT_CALL *Renderer_IsVisible)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a36bcb46faee37ad276096f88a8ec8941">ShitBool</a>(SHIT_CALL *Sprite_IsFlipped)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#aab7fed625fbaa8a72989b2e305be048f">ShitBool</a>(SHIT_CALL *AudioSource_IsLoop)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aff7f79c69f1d502b68bb48e8abfa6962">ShitBool</a>(SHIT_CALL *RigidBody_HasValidBody)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#ac543b20677569d1290162b3053dfeea4">ShitBool</a>(SHIT_CALL *RigidBody_IsFixedRotation)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#af0cefb32af957e5ba056fa1dc1ce5b03">ShitComponent</a>(SHIT_CALL *GameObject_GetComponent)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a98944c3eea726f11abb37c8444546cce">ShitComponent</a>(SHIT_CALL *GameObject_AddComponent)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a21e4643641fe8a1ef40fcd08cce86915">ShitGameObject</a>(SHIT_CALL *Scene_FindGameObject)(const char *name)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a021260d7230fb40249e751f5149bf4ac">ShitGameObject</a>(SHIT_CALL *Scene_CreateGameObject)(const char *name)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#abf9c85b27b7871a312b54e581b49e1a8">ShitGameObject</a>(SHIT_CALL *GameObject_GetParent)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a85685bae998ea2e17dd3fcac2595cba8">ShitGameObject</a>(SHIT_CALL *Component_GetOwner)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ad7d91924f865aa4d7fe3378037f19a6e">ShitVector2</a>(SHIT_CALL *Input_GetMousePosition)(void)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#addb4d48f5ee817b2376fb693c9bddfc6">ShitVector2</a>(SHIT_CALL *Input_GetMouseScroll)(void)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#af6388713451378bc7ba04c85d1cb3fd9">ShitVector2</a>(SHIT_CALL *Transform_GetPosition)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a3b0b1b0557bc61c4786b82940da745b5">ShitVector2</a>(SHIT_CALL *Transform_GetScale)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a5cc7bb7872c0fa4f4c4ec6c78a1532ee">ShitVector2</a>(SHIT_CALL *RigidBody_GetLinearVelocity)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#acd6bbfd3f8e8a87e0580fb6624055703">structSize</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ae1dbea83c95c23afa50bd0624023342a">typeName</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a75e672bb4e6b7301afd955986feb877c">uint32_t</a>(SHIT_CALL *Component_GetTypeId)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a9d72fda808ae9b4ab1724f5d542895fb">uint64_t</a>(SHIT_CALL *Scene_GetGeneration)(void)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a0950c650a85618da2d4db27ed8962f4f">utf8Message</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aa586f47f7e556ba22b9b3bd0feb08999">utf8Name</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#adb73c95e1e038bd6d752fd13ce5103a6">utf8Path</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a0574e8567ec5fdfa0e329766bb908bc3">utf8Tag</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a5896c32b18f28b7e5b1d06caa23c4d15">velocity</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4299ef554592f1728a247a561b846948">visible</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#aaa4a2f042fc400d650eb1964f38f5f71">void</a>(SHIT_CALL *Log_Write)(int32_t level</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a3b7abb09b64e1d02dddc93987c44f921">void</a>(SHIT_CALL *Time_SetTargetFps)(int32_t fps)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a43efd8df6f3b8e1151b2240f721b8b20">void</a>(SHIT_CALL *Scene_UnregisterSystem)(const char *typeName)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4cc6bd63dbbd6353f6a36a43cc3fea4f">void</a>(SHIT_CALL *Scene_SetSystemPriority)(const char *typeName</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4276da9681744e60cffa0d407d174a90">void</a>(SHIT_CALL *GameObject_SetName)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#afbaa0b70c41108b6c5c6b05685333e24">void</a>(SHIT_CALL *GameObject_SetTag)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4f924fae6f6a4ccdca6b9af27c9cf220">void</a>(SHIT_CALL *GameObject_SetActive)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a254ae007279ec307e25bce435065b751">void</a>(SHIT_CALL *GameObject_Destroy)(ShitGameObject self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a87b056a2fc767c445a57cdef040131e8">void</a>(SHIT_CALL *GameObject_SetParent)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a44f2a49c9d0b5371435bc1a18c9f4fdd">void</a>(SHIT_CALL *Transform_SetPosition)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a45a7145ae0936220ff0d8a5ccbb1abaf">void</a>(SHIT_CALL *Transform_SetScale)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#acae6d673720e146ee4122e4c1b58b859">void</a>(SHIT_CALL *Transform_SetRotation)(ShitGameObject self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a20602403e48f87ad7e5afa674f128552">void</a>(SHIT_CALL *Renderer_SetZIndex)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a95ff60594198bab61c01244f048c49dc">void</a>(SHIT_CALL *Renderer_SetVisible)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a610e139524be1e0916249678b5b45a72">void</a>(SHIT_CALL *Sprite_SetTexturePath)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aa591dd5a5b40bcae555c3fc60999e391">void</a>(SHIT_CALL *Sprite_SetFlipped)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#aec4a1ea220cf58e82ef2d265d5495034">void</a>(SHIT_CALL *AudioSource_SetAudioPath)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ad353948b92c88d2a55411057d6ac3661">void</a>(SHIT_CALL *AudioSource_Play)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#af2eda22931574b3ace724e9cb9507b8a">void</a>(SHIT_CALL *AudioSource_Stop)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ab1ab97a3faa57e18c8899a444b839c00">void</a>(SHIT_CALL *AudioSource_Pause)(ShitComponent self)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#afc639c8fa57329e2b4e40c551d6e8813">void</a>(SHIT_CALL *AudioSource_SetVolume)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a47d14e9b60e5db5a58d688ef076b559d">void</a>(SHIT_CALL *AudioSource_SetLoop)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a22a22b4c02373ba149a10cc284c2ac66">void</a>(SHIT_CALL *RigidBody_SetBodyType)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ab9602f2b065b2aaec1e660210fa22378">void</a>(SHIT_CALL *RigidBody_SetGravityScale)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a5a2acaabbf14a4223980f392a2089de7">void</a>(SHIT_CALL *RigidBody_SetLinearDamping)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a7025b4c09f0f1538c921b13a2b056bff">void</a>(SHIT_CALL *RigidBody_SetFixedRotation)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#ae77d018b815810526f7980b200d20ba3">void</a>(SHIT_CALL *RigidBody_SetLinearVelocity)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aba15820690b54c82ab5ca7767701e5d9">void</a>(SHIT_CALL *RigidBody_ApplyForce)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a4f05dcdae7e1dc241d9be393164e284c">void</a>(SHIT_CALL *RigidBody_ApplyForceToCenter)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#aa3bf47b9db594ef1e3e50ef88473234d">void</a>(SHIT_CALL *RigidBody_ApplyImpulse)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a6bfeae8fdf607a6726484fb626760407">void</a>(SHIT_CALL *RigidBody_SetTransform)(ShitComponent self</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#ad349f28313722950dfc8ae0dadfe26a6">void</a>(SHIT_CALL *Resource_SetAssetRoot)(const char *utf8Root)</td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a016abda2855c77dcc1630f9d2f9f8d18">volume</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_shit_api_table.html#a713acfeaae873d53bab3732c08363f31">wake</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_shit_api_table.html#a627e527d3d551a14247ef265750462e7">zIndex</a></td><td class="entry"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td><td class="entry"></td></tr>
+</table></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

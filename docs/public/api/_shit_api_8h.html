@@ -1,0 +1,586 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: include/ShitEngine/CApi/ShitApi.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_shit_api_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ShitApi.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+</div>
+<p><a href="_shit_api_8h_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:ShitVector2" id="r_ShitVector2"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_vector2.html">ShitVector2</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">二维向量。布局对齐 <span class="tt"><a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Shit::Vector2</a></span> = <span class="tt">glm::vec2</span>：两个 float，共 8 字节。  <a href="struct_shit_vector2.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:ShitColor" id="r_ShitColor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_color.html">ShitColor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RGBA 颜色。布局对齐 <span class="tt"><a class="el" href="struct_shit_1_1_color.html" title="RGBA 颜色（每通道 8 位）">Shit::Color</a></span>：4 个 uint8，共 4 字节。  <a href="struct_shit_color.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:ShitRect" id="r_ShitRect"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_rect.html">ShitRect</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩形。布局对齐 <span class="tt"><a class="el" href="struct_shit_1_1_rect.html" title="Rectangle struct (float precision), with SDL_FRect conversion">Shit::Rect</a></span>：x/y/w/h 四个 float，共 16 字节。  <a href="struct_shit_rect.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:ShitApiTable" id="r_ShitApiTable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_shit_api_table.html">ShitApiTable</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">引擎函数表。  <a href="struct_shit_api_table.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:a688f6e50182d13070aa91fc6cf08393c" id="r_a688f6e50182d13070aa91fc6cf08393c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a688f6e50182d13070aa91fc6cf08393c">SHIT_CAPI</a></td></tr>
+<tr class="memitem:a4900a1c0dd0191eb03a032e37a2bbf10" id="r_a4900a1c0dd0191eb03a032e37a2bbf10"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a></td></tr>
+<tr class="memitem:ad3102a0490c5f0020568576fa6a8ae7d" id="r_ad3102a0490c5f0020568576fa6a8ae7d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad3102a0490c5f0020568576fa6a8ae7d">SHIT_CAPI_ABI_VERSION</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:af1c9c8c457b95c042d020c411423515f" id="r_af1c9c8c457b95c042d020c411423515f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af1c9c8c457b95c042d020c411423515f">SHIT_TRUE</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:a798ddf094772a7e500ba886ce4d9bade" id="r_a798ddf094772a7e500ba886ce4d9bade"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a798ddf094772a7e500ba886ce4d9bade">SHIT_FALSE</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:aa8cc1bba0555e4c01a5210eb7b977d45" id="r_aa8cc1bba0555e4c01a5210eb7b977d45"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa8cc1bba0555e4c01a5210eb7b977d45">SHIT_INVALID_HANDLE</a>&#160;&#160;&#160;((uint64_t)0)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:a2c8b995a76233f16e1de7e120ae7ff7f" id="r_a2c8b995a76233f16e1de7e120ae7ff7f"><td class="memItemLeft">typedef int32_t&#160;</td><td class="memItemRight"><a class="el" href="#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a></td></tr>
+<tr class="memitem:a0143ca54b22b369a1a9b9911397d61da" id="r_a0143ca54b22b369a1a9b9911397d61da"><td class="memItemLeft">typedef uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a></td></tr>
+<tr class="memitem:a42801de63b328702c754784e580c0504" id="r_a42801de63b328702c754784e580c0504"><td class="memItemLeft">typedef uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a42801de63b328702c754784e580c0504">ShitComponent</a></td></tr>
+<tr class="memitem:ad8c59851c18ba602fa15c8ff3cfd45ef" id="r_ad8c59851c18ba602fa15c8ff3cfd45ef"><td class="memItemLeft">typedef struct ShitVector2&#160;</td><td class="memItemRight"><a class="el" href="#ad8c59851c18ba602fa15c8ff3cfd45ef">ShitVector2</a></td></tr>
+<tr class="memdesc:ad8c59851c18ba602fa15c8ff3cfd45ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">二维向量。布局对齐 <span class="tt"><a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Shit::Vector2</a></span> = <span class="tt">glm::vec2</span>：两个 float，共 8 字节。  <br /></td></tr>
+<tr class="memitem:ac9d3b7935fd5ac01b05d7c4e4ef02b52" id="r_ac9d3b7935fd5ac01b05d7c4e4ef02b52"><td class="memItemLeft">typedef struct ShitColor&#160;</td><td class="memItemRight"><a class="el" href="#ac9d3b7935fd5ac01b05d7c4e4ef02b52">ShitColor</a></td></tr>
+<tr class="memdesc:ac9d3b7935fd5ac01b05d7c4e4ef02b52"><td class="mdescLeft">&#160;</td><td class="mdescRight">RGBA 颜色。布局对齐 <span class="tt"><a class="el" href="struct_shit_1_1_color.html" title="RGBA 颜色（每通道 8 位）">Shit::Color</a></span>：4 个 uint8，共 4 字节。  <br /></td></tr>
+<tr class="memitem:ae1cb77176d5610322bb734fbea1194b9" id="r_ae1cb77176d5610322bb734fbea1194b9"><td class="memItemLeft">typedef struct ShitRect&#160;</td><td class="memItemRight"><a class="el" href="#ae1cb77176d5610322bb734fbea1194b9">ShitRect</a></td></tr>
+<tr class="memdesc:ae1cb77176d5610322bb734fbea1194b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">矩形。布局对齐 <span class="tt"><a class="el" href="struct_shit_1_1_rect.html" title="Rectangle struct (float precision), with SDL_FRect conversion">Shit::Rect</a></span>：x/y/w/h 四个 float，共 16 字节。  <br /></td></tr>
+<tr class="memitem:ab3c2fcee10dd85ff2fe9e99c417fc71f" id="r_ab3c2fcee10dd85ff2fe9e99c417fc71f"><td class="memItemLeft">typedef enum <a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14">ShitLogLevel</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab3c2fcee10dd85ff2fe9e99c417fc71f">ShitLogLevel</a></td></tr>
+<tr class="memdesc:ab3c2fcee10dd85ff2fe9e99c417fc71f"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志等级。数值必须与 spdlog 等级、托管侧 <span class="tt">ScriptLogLevel</span> 完全一致： <span class="tt">Trace=0 … Critical=5</span>。改动这里的数字等于让脚本日志整体错档。  <br /></td></tr>
+<tr class="memitem:abe8859e38aadfe6a78f02b00da25339d" id="r_abe8859e38aadfe6a78f02b00da25339d"><td class="memItemLeft">typedef enum <a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62">ShitBodyType2D</a>&#160;</td><td class="memItemRight"><a class="el" href="#abe8859e38aadfe6a78f02b00da25339d">ShitBodyType2D</a></td></tr>
+<tr class="memdesc:abe8859e38aadfe6a78f02b00da25339d"><td class="mdescLeft">&#160;</td><td class="mdescRight">刚体类型。数值对齐 <span class="tt"><a class="el" href="class_shit_1_1_rigid_body2_d.html#a1d1cfd8ffb84e947f82999c682b666a7">Shit::RigidBody2D::Type</a></span>。  <br /></td></tr>
+<tr class="memitem:a360f1ba4b5b1d24096557ab78e4a3ed5" id="r_a360f1ba4b5b1d24096557ab78e4a3ed5"><td class="memItemLeft">typedef struct ShitApiTable&#160;</td><td class="memItemRight"><a class="el" href="#a360f1ba4b5b1d24096557ab78e4a3ed5">ShitApiTable</a></td></tr>
+<tr class="memdesc:a360f1ba4b5b1d24096557ab78e4a3ed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">引擎函数表。  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:aa9e850e0311638daf10841bd9d9d4d14" id="r_aa9e850e0311638daf10841bd9d9d4d14"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14">ShitLogLevel</a> { <br />
+&#160;&#160;<a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14a19be4607d0f7f0a2cd200c9ed2633017">SHIT_LOG_LEVEL_TRACE</a> = 0
+, <a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14a7fa4fc39e891977f667b86526d975362">SHIT_LOG_LEVEL_DEBUG</a> = 1
+, <br />
+&#160;&#160;<a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14ace88c9d3024c72d54b09bbe9d238f394">SHIT_LOG_LEVEL_INFO</a> = 2
+, <a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14a225b050c5edcb5808070232ef246ce98">SHIT_LOG_LEVEL_WARN</a> = 3
+, <br />
+&#160;&#160;<a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14a57124817d7550ba0c1a49496c68f7f4b">SHIT_LOG_LEVEL_ERROR</a> = 4
+, <a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14a7ded33d3b291b80eb2c73a7c10ea0860">SHIT_LOG_LEVEL_CRITICAL</a> = 5
+<br />
+ }</td></tr>
+<tr class="memdesc:aa9e850e0311638daf10841bd9d9d4d14"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志等级。数值必须与 spdlog 等级、托管侧 <span class="tt">ScriptLogLevel</span> 完全一致： <span class="tt">Trace=0 … Critical=5</span>。改动这里的数字等于让脚本日志整体错档。  <a href="#aa9e850e0311638daf10841bd9d9d4d14">更多...</a><br /></td></tr>
+<tr class="memitem:af8d3342cf23ec0fba9937c94c8d13e62" id="r_af8d3342cf23ec0fba9937c94c8d13e62"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62">ShitBodyType2D</a> { <br />
+&#160;&#160;<a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62a0419bbb026552ff146b6fcb58e13b16c">SHIT_BODY_TYPE_STATIC</a> = 0
+, <a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62a9b924f82de4c5bfb65c17a7d9239e248">SHIT_BODY_TYPE_KINEMATIC</a> = 1
+, <br />
+&#160;&#160;<a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62a42537a21e2f17a7d4476a654066eb339">SHIT_BODY_TYPE_DYNAMIC</a> = 2
+<br />
+ }</td></tr>
+<tr class="memdesc:af8d3342cf23ec0fba9937c94c8d13e62"><td class="mdescLeft">&#160;</td><td class="mdescRight">刚体类型。数值对齐 <span class="tt"><a class="el" href="class_shit_1_1_rigid_body2_d.html#a1d1cfd8ffb84e947f82999c682b666a7">Shit::RigidBody2D::Type</a></span>。  <a href="#af8d3342cf23ec0fba9937c94c8d13e62">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a17c38f2b731e09dc6b3392f90a29c9e8" id="r_a17c38f2b731e09dc6b3392f90a29c9e8"><td class="memItemLeft"><a class="el" href="#a688f6e50182d13070aa91fc6cf08393c">SHIT_CAPI</a> const <a class="el" href="struct_shit_api_table.html">ShitApiTable</a> *<a class="el" href="#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a>&#160;</td><td class="memItemRight"><a class="el" href="#a17c38f2b731e09dc6b3392f90a29c9e8">Shit_GetApi</a> (uint32_t requestedAbiVersion)</td></tr>
+<tr class="memdesc:a17c38f2b731e09dc6b3392f90a29c9e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">取函数表。  <br /></td></tr>
+<tr class="memitem:a88b4073fce2197bbcefaf332e839fb43" id="r_a88b4073fce2197bbcefaf332e839fb43"><td class="memItemLeft"><a class="el" href="#a688f6e50182d13070aa91fc6cf08393c">SHIT_CAPI</a> void <a class="el" href="#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a>&#160;</td><td class="memItemRight"><a class="el" href="#a88b4073fce2197bbcefaf332e839fb43">Shit_InitReflectionTypes</a> (void)</td></tr>
+<tr class="memdesc:a88b4073fce2197bbcefaf332e839fb43"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化反射类型表（内置标量类型 + 全部 <span class="tt"><a class="el" href="_macros_8h.html#a87a97ecacfee8e95dc16f195eb87a4f4">SHIT_REFLECT</a></span> 引擎类型）。  <br /></td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">宏定义说明</h2>
+<a id="a4900a1c0dd0191eb03a032e37a2bbf10" name="a4900a1c0dd0191eb03a032e37a2bbf10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4900a1c0dd0191eb03a032e37a2bbf10">&#9670;&#160;</a></span>SHIT_CALL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SHIT_CALL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a688f6e50182d13070aa91fc6cf08393c" name="a688f6e50182d13070aa91fc6cf08393c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a688f6e50182d13070aa91fc6cf08393c">&#9670;&#160;</a></span>SHIT_CAPI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SHIT_CAPI</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad3102a0490c5f0020568576fa6a8ae7d" name="ad3102a0490c5f0020568576fa6a8ae7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3102a0490c5f0020568576fa6a8ae7d">&#9670;&#160;</a></span>SHIT_CAPI_ABI_VERSION</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SHIT_CAPI_ABI_VERSION&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a798ddf094772a7e500ba886ce4d9bade" name="a798ddf094772a7e500ba886ce4d9bade"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a798ddf094772a7e500ba886ce4d9bade">&#9670;&#160;</a></span>SHIT_FALSE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SHIT_FALSE&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa8cc1bba0555e4c01a5210eb7b977d45" name="aa8cc1bba0555e4c01a5210eb7b977d45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8cc1bba0555e4c01a5210eb7b977d45">&#9670;&#160;</a></span>SHIT_INVALID_HANDLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SHIT_INVALID_HANDLE&#160;&#160;&#160;((uint64_t)0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af1c9c8c457b95c042d020c411423515f" name="af1c9c8c457b95c042d020c411423515f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1c9c8c457b95c042d020c411423515f">&#9670;&#160;</a></span>SHIT_TRUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SHIT_TRUE&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">类型定义说明</h2>
+<a id="a360f1ba4b5b1d24096557ab78e4a3ed5" name="a360f1ba4b5b1d24096557ab78e4a3ed5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a360f1ba4b5b1d24096557ab78e4a3ed5">&#9670;&#160;</a></span>ShitApiTable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct ShitApiTable ShitApiTable</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>引擎函数表。 </p>
+<p>成员命名规则：<span class="tt">&lt;组&gt;_&lt;动作&gt;</span>，组名与引擎里的类/概念同名。调用方写法： </p><pre class="fragment">ShitVector2 p = api-&gt;Transform_GetPosition(go);
+</pre><p>**所有成员都非 NULL**（引擎保证填满自己声明的那一份 structSize）。 调用方仍应按 <span class="tt">structSize</span> 判断成员是否存在——那是给"旧调用方 + 新引擎" 和"新调用方 + 旧引擎"两个方向的兼容用的。 </p>
+
+</div>
+</div>
+<a id="abe8859e38aadfe6a78f02b00da25339d" name="abe8859e38aadfe6a78f02b00da25339d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe8859e38aadfe6a78f02b00da25339d">&#9670;&#160;</a></span>ShitBodyType2D</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62">ShitBodyType2D</a> <a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62">ShitBodyType2D</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>刚体类型。数值对齐 <span class="tt"><a class="el" href="class_shit_1_1_rigid_body2_d.html#a1d1cfd8ffb84e947f82999c682b666a7">Shit::RigidBody2D::Type</a></span>。 </p>
+
+</div>
+</div>
+<a id="a2c8b995a76233f16e1de7e120ae7ff7f" name="a2c8b995a76233f16e1de7e120ae7ff7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c8b995a76233f16e1de7e120ae7ff7f">&#9670;&#160;</a></span>ShitBool</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int32_t <a class="el" href="#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac9d3b7935fd5ac01b05d7c4e4ef02b52" name="ac9d3b7935fd5ac01b05d7c4e4ef02b52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9d3b7935fd5ac01b05d7c4e4ef02b52">&#9670;&#160;</a></span>ShitColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct ShitColor ShitColor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>RGBA 颜色。布局对齐 <span class="tt"><a class="el" href="struct_shit_1_1_color.html" title="RGBA 颜色（每通道 8 位）">Shit::Color</a></span>：4 个 uint8，共 4 字节。 </p>
+<p><b>注意不是</b> <span class="tt">glm::vec4</span>（16 字节浮点）。这是本项目最容易搞错的一处： 引擎的 <span class="tt">Color</span> 是给 UI 着色用的 8 位通道结构。 </p>
+
+</div>
+</div>
+<a id="a42801de63b328702c754784e580c0504" name="a42801de63b328702c754784e580c0504"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42801de63b328702c754784e580c0504">&#9670;&#160;</a></span>ShitComponent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint64_t <a class="el" href="#a42801de63b328702c754784e580c0504">ShitComponent</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0143ca54b22b369a1a9b9911397d61da" name="a0143ca54b22b369a1a9b9911397d61da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0143ca54b22b369a1a9b9911397d61da">&#9670;&#160;</a></span>ShitGameObject</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint64_t <a class="el" href="#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab3c2fcee10dd85ff2fe9e99c417fc71f" name="ab3c2fcee10dd85ff2fe9e99c417fc71f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3c2fcee10dd85ff2fe9e99c417fc71f">&#9670;&#160;</a></span>ShitLogLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef enum <a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14">ShitLogLevel</a> <a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14">ShitLogLevel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>日志等级。数值必须与 spdlog 等级、托管侧 <span class="tt">ScriptLogLevel</span> 完全一致： <span class="tt">Trace=0 … Critical=5</span>。改动这里的数字等于让脚本日志整体错档。 </p>
+
+</div>
+</div>
+<a id="ae1cb77176d5610322bb734fbea1194b9" name="ae1cb77176d5610322bb734fbea1194b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1cb77176d5610322bb734fbea1194b9">&#9670;&#160;</a></span>ShitRect</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct ShitRect ShitRect</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>矩形。布局对齐 <span class="tt"><a class="el" href="struct_shit_1_1_rect.html" title="Rectangle struct (float precision), with SDL_FRect conversion">Shit::Rect</a></span>：x/y/w/h 四个 float，共 16 字节。 </p>
+
+</div>
+</div>
+<a id="ad8c59851c18ba602fa15c8ff3cfd45ef" name="ad8c59851c18ba602fa15c8ff3cfd45ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8c59851c18ba602fa15c8ff3cfd45ef">&#9670;&#160;</a></span>ShitVector2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct ShitVector2 ShitVector2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>二维向量。布局对齐 <span class="tt"><a class="el" href="namespace_shit.html#ab13fcf529046c79a4544246bf8e28741">Shit::Vector2</a></span> = <span class="tt">glm::vec2</span>：两个 float，共 8 字节。 </p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="af8d3342cf23ec0fba9937c94c8d13e62" name="af8d3342cf23ec0fba9937c94c8d13e62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8d3342cf23ec0fba9937c94c8d13e62">&#9670;&#160;</a></span>ShitBodyType2D</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#af8d3342cf23ec0fba9937c94c8d13e62">ShitBodyType2D</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>刚体类型。数值对齐 <span class="tt"><a class="el" href="class_shit_1_1_rigid_body2_d.html#a1d1cfd8ffb84e947f82999c682b666a7">Shit::RigidBody2D::Type</a></span>。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="af8d3342cf23ec0fba9937c94c8d13e62a0419bbb026552ff146b6fcb58e13b16c" name="af8d3342cf23ec0fba9937c94c8d13e62a0419bbb026552ff146b6fcb58e13b16c"></a>SHIT_BODY_TYPE_STATIC&#160;</td><td class="fielddoc"><p>不受力、不可移动（默认） </p>
+</td></tr>
+<tr><td class="fieldname"><a id="af8d3342cf23ec0fba9937c94c8d13e62a9b924f82de4c5bfb65c17a7d9239e248" name="af8d3342cf23ec0fba9937c94c8d13e62a9b924f82de4c5bfb65c17a7d9239e248"></a>SHIT_BODY_TYPE_KINEMATIC&#160;</td><td class="fielddoc"><p>用户控制位置，可与 Dynamic 碰撞 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="af8d3342cf23ec0fba9937c94c8d13e62a42537a21e2f17a7d4476a654066eb339" name="af8d3342cf23ec0fba9937c94c8d13e62a42537a21e2f17a7d4476a654066eb339"></a>SHIT_BODY_TYPE_DYNAMIC&#160;</td><td class="fielddoc"><p>受重力/力/碰撞影响 </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="aa9e850e0311638daf10841bd9d9d4d14" name="aa9e850e0311638daf10841bd9d9d4d14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9e850e0311638daf10841bd9d9d4d14">&#9670;&#160;</a></span>ShitLogLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#aa9e850e0311638daf10841bd9d9d4d14">ShitLogLevel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>日志等级。数值必须与 spdlog 等级、托管侧 <span class="tt">ScriptLogLevel</span> 完全一致： <span class="tt">Trace=0 … Critical=5</span>。改动这里的数字等于让脚本日志整体错档。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="aa9e850e0311638daf10841bd9d9d4d14a19be4607d0f7f0a2cd200c9ed2633017" name="aa9e850e0311638daf10841bd9d9d4d14a19be4607d0f7f0a2cd200c9ed2633017"></a>SHIT_LOG_LEVEL_TRACE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa9e850e0311638daf10841bd9d9d4d14a7fa4fc39e891977f667b86526d975362" name="aa9e850e0311638daf10841bd9d9d4d14a7fa4fc39e891977f667b86526d975362"></a>SHIT_LOG_LEVEL_DEBUG&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa9e850e0311638daf10841bd9d9d4d14ace88c9d3024c72d54b09bbe9d238f394" name="aa9e850e0311638daf10841bd9d9d4d14ace88c9d3024c72d54b09bbe9d238f394"></a>SHIT_LOG_LEVEL_INFO&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa9e850e0311638daf10841bd9d9d4d14a225b050c5edcb5808070232ef246ce98" name="aa9e850e0311638daf10841bd9d9d4d14a225b050c5edcb5808070232ef246ce98"></a>SHIT_LOG_LEVEL_WARN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa9e850e0311638daf10841bd9d9d4d14a57124817d7550ba0c1a49496c68f7f4b" name="aa9e850e0311638daf10841bd9d9d4d14a57124817d7550ba0c1a49496c68f7f4b"></a>SHIT_LOG_LEVEL_ERROR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa9e850e0311638daf10841bd9d9d4d14a7ded33d3b291b80eb2c73a7c10ea0860" name="aa9e850e0311638daf10841bd9d9d4d14a7ded33d3b291b80eb2c73a7c10ea0860"></a>SHIT_LOG_LEVEL_CRITICAL&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="a17c38f2b731e09dc6b3392f90a29c9e8" name="a17c38f2b731e09dc6b3392f90a29c9e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17c38f2b731e09dc6b3392f90a29c9e8">&#9670;&#160;</a></span>Shit_GetApi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a688f6e50182d13070aa91fc6cf08393c">SHIT_CAPI</a> const <a class="el" href="struct_shit_api_table.html">ShitApiTable</a> *<a class="el" href="#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> Shit_GetApi </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>requestedAbiVersion</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取函数表。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">requestedAbiVersion</td><td>调用方编译时用的 <span class="tt"><a class="el" href="#ad3102a0490c5f0020568576fa6a8ae7d">SHIT_CAPI_ABI_VERSION</a></span>。 引擎只做**记录性**校验（版本不同并不拒绝，因为只追加的改动是兼容的）， 版本不符时会打一条 INFO 说明双方版本，便于定位"某个函数指针是空的" 这类问题。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>指向进程级静态表的指针（**永不释放、永不失效**）；引擎不可用时返回 NULL。</dd></dl>
+<p>永远不要缓存返回值的成员到调用方自己的全局变量里再跨版本使用—— 表本身不变，但调用方的结构体定义可能变。 </p>
+
+</div>
+</div>
+<a id="a88b4073fce2197bbcefaf332e839fb43" name="a88b4073fce2197bbcefaf332e839fb43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88b4073fce2197bbcefaf332e839fb43">&#9670;&#160;</a></span>Shit_InitReflectionTypes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a688f6e50182d13070aa91fc6cf08393c">SHIT_CAPI</a> void <a class="el" href="#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> Shit_InitReflectionTypes </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>初始化反射类型表（内置标量类型 + 全部 <span class="tt"><a class="el" href="_macros_8h.html#a87a97ecacfee8e95dc16f195eb87a4f4">SHIT_REFLECT</a></span> 引擎类型）。 </p>
+<p>**幂等**，可重复调用。仅在"宿主没有走 `Shit::Game::Init()`"时需要显式调用 （纯 C 宿主、单元测试）；正常 Runtime/编辑器流程里 <span class="tt">Game::Init()</span> 已经做了。</p>
+<p>不调用它的后果是**静默的**：按类型名加组件会全部返回 0、&lt;tt&gt;.scene 里的 组件一个都恢复不出来——因为 <span class="tt">TypeRegistry::Get</span> 查不到东西。</p>
+<p>刻意不包含 <span class="tt">SDL_Init</span> / 建窗口：那会让 headless 环境（CI、纯服务端） 无法使用引擎的对象模型，而这个能力恰恰是最该能脱离图形栈测试的部分。 </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_c76797f37f06329ec62c77a68991e14f.html">ShitEngine</a></li><li class="navelem"><a href="dir_0a1478bcc1c4719c0fbff74215aa72c9.html">CApi</a></li><li class="navelem"><a href="_shit_api_8h.html">ShitApi.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

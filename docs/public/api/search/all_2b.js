@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['资源_0',['资源',['../group__resource.html',1,'']]]
+  ['行为脚本_0',['行为脚本',['../group__behavior.html',1,'']]]
 ];

@@ -219,7 +219,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a3acf7ab0117736406848e70a3d720d2e" id="r_a3acf7ab0117736406848e70a3d720d2e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3acf7ab0117736406848e70a3d720d2e">defaultClipIndex</a> () const</td></tr>
 <tr class="memdesc:a3acf7ab0117736406848e70a3d720d2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">取默认剪辑索引；无则 -1  <br /></td></tr>
 <tr class="memitem:a6db30044801064b05dd2ea3b15320586" id="r_a6db30044801064b05dd2ea3b15320586"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6db30044801064b05dd2ea3b15320586">syncClipsData</a> ()</td></tr>
-<tr class="memdesc:a6db30044801064b05dd2ea3b15320586"><td class="mdescLeft">&#160;</td><td class="mdescRight">把当前 m_clips 同步到 m_clipsData（JSON 载体）——编辑器/脚本修改后调用  <br /></td></tr>
+<tr class="memdesc:a6db30044801064b05dd2ea3b15320586"><td class="mdescLeft">&#160;</td><td class="mdescRight">编辑/脚本修改剪辑后调用：以 m_clips 重建运行时 <a class="el" href="class_shit_1_1_animation.html" title="逐帧动画数据">Animation</a> 列表 （Phase 1.6 起不再需要"反向同步到序列化载体"——m_clips 本身就是真值）  <br /></td></tr>
 <tr class="memitem:a389ad71786b00ae81f69060f153509d2" id="r_a389ad71786b00ae81f69060f153509d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a389ad71786b00ae81f69060f153509d2">isPlaying</a> () const</td></tr>
 <tr class="memitem:a48ffb22c4b73bf70c93e036abeab81f2" id="r_a48ffb22c4b73bf70c93e036abeab81f2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a48ffb22c4b73bf70c93e036abeab81f2">isPaused</a> () const</td></tr>
 <tr class="memitem:a1ac952e9527ddb8dfa0f379c5a3a26d5" id="r_a1ac952e9527ddb8dfa0f379c5a3a26d5"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1ac952e9527ddb8dfa0f379c5a3a26d5">getCurrentAnimationName</a> () const</td></tr>
@@ -250,6 +250,10 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a34f2dae077ca6d1b6e3a39201c79c796 pub_methods_class_shit_1_1_component" id="r_a34f2dae077ca6d1b6e3a39201c79c796"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a34f2dae077ca6d1b6e3a39201c79c796">operator=</a> (<a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&amp;)=delete</td></tr>
 <tr class="memitem:a9b36b6de005b18dd7c77687d8621774a pub_methods_class_shit_1_1_component" id="r_a9b36b6de005b18dd7c77687d8621774a"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a9b36b6de005b18dd7c77687d8621774a">getOwner</a> () const</td></tr>
 <tr class="memitem:ab3318796ce9f4c658aa5cd5b65719246 pub_methods_class_shit_1_1_component" id="r_ab3318796ce9f4c658aa5cd5b65719246"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ab3318796ce9f4c658aa5cd5b65719246">isRegistered</a> () const</td></tr>
+<tr class="memitem:ad5d345753c4f2d2eb0b9d2dd92510fef pub_methods_class_shit_1_1_component" id="r_ad5d345753c4f2d2eb0b9d2dd92510fef"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ad5d345753c4f2d2eb0b9d2dd92510fef">getTypeId</a> () const</td></tr>
+<tr class="memdesc:ad5d345753c4f2d2eb0b9d2dd92510fef pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件的稳定类型 ID（Phase 1.2：跨语言身份，C# 组件同样适用）  <br /></td></tr>
+<tr class="memitem:a067a4596a9821e5d96777ab3f0498b93 pub_methods_class_shit_1_1_component" id="r_a067a4596a9821e5d96777ab3f0498b93"><td class="memItemLeft">virtual const <a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a067a4596a9821e5d96777ab3f0498b93">getTypeInfo</a> () const</td></tr>
+<tr class="memdesc:a067a4596a9821e5d96777ab3f0498b93 pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件在反射表里的类型身份（阶段 3.2）  <br /></td></tr>
 <tr class="memitem:a97e301e58185f753feb7a36d6f936393 pub_methods_class_shit_1_1_component" id="r_a97e301e58185f753feb7a36d6f936393"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a97e301e58185f753feb7a36d6f936393">getUuid</a> () const</td></tr>
 <tr class="memdesc:a97e301e58185f753feb7a36d6f936393 pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件持久 ID（随 .scene 序列化，是 <a class="el" href="class_shit_1_1_component_ref.html" title="可序列化的组件引用（存 UUID，懒解析，自动失效）">ComponentRef&lt;T&gt;</a> 引用字段的寻址依据）  <br /></td></tr>
 <tr class="memitem:abab895b8aff7bde6865ec1a74624b0e9 pub_methods_class_shit_1_1_component" id="r_abab895b8aff7bde6865ec1a74624b0e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#abab895b8aff7bde6865ec1a74624b0e9">setUuid</a> (uint64_t uuid)</td></tr>
@@ -266,11 +270,15 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ae8fd281c96362b5079bc11b6ae10007a pro_attribs_class_shit_1_1_component" id="r_ae8fd281c96362b5079bc11b6ae10007a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ae8fd281c96362b5079bc11b6ae10007a">m_isRegistered</a> = false</td></tr>
 <tr class="memitem:a3d8f7ab3c5e355a10d043dc922da7706 pro_attribs_class_shit_1_1_component" id="r_a3d8f7ab3c5e355a10d043dc922da7706"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a3d8f7ab3c5e355a10d043dc922da7706">m_uuid</a> = 0</td></tr>
 <tr class="memdesc:a3d8f7ab3c5e355a10d043dc922da7706 pro_attribs_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">持久 ID（构造时随机分配；0 仅在序列化前尚未赋值时短暂存在）  <br /></td></tr>
+<tr class="memitem:adbaaf1a35fdfbbde70f5673bf0f1b7ba pro_attribs_class_shit_1_1_component" id="r_adbaaf1a35fdfbbde70f5673bf0f1b7ba"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#adbaaf1a35fdfbbde70f5673bf0f1b7ba">m_typeId</a> = 0</td></tr>
+<tr class="memdesc:adbaaf1a35fdfbbde70f5673bf0f1b7ba pro_attribs_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">稳定类型 ID（挂载时由 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a> 写入；见 TypeRegistry::typeIdOf）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>动画组件 / Animator（可序列化多剪辑版本） </p>
 <p>继承 Behavior，由 <a class="el" href="class_shit_1_1_behavior_system.html" title="Behavior 驱动系统">BehaviorSystem</a> 每帧调用 onUpdate 推进当前动画时间， 并把当前帧的源矩形 (SDL_FRect) 回写到同 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a> 上的 SpriteRenderer。</p>
-<p>P28：可序列化的动画剪辑管理。动画剪辑（AnimationClip，独立于 <a class="el" href="_animation_clip_8h.html">Animation/AnimationClip.h</a>） 以反射字符串载体 m_clipsData（JSON）持久化，onAfterDeserialize / onFieldChanged 把其解析 到内部 <a class="el" href="class_shit_1_1_animation.html" title="逐帧动画数据">Animation</a> 列表；onStart 自动播放默认剪辑。编辑器通过 addClip / setClip / removeClip / setDefaultClip 等 API 修改并反向同步 m_clipsData。</p>
+<p>P28：可序列化的动画剪辑管理。动画剪辑列表以反射容器字段 m_clips （<span class="tt">std::vector&lt;<a class="el" href="struct_shit_1_1_animation_clip.html" title="动画剪辑（可序列化数据，P28）">AnimationClip</a>&gt;</span>）直接持久化（Phase 1.6：<span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba0e7278cda02a9c0446dcc75a4df34eb2" title="std::vector&lt;T&gt;，值 = 元素列表（FieldValue::elements），见下">FieldKind::Container</a></span></p><ul>
+<li>反射聚合元素）。此前用「string 载体 m_clipsData（JSON）+ 手写 parseClipsData/syncClipsData」——那套东西已删除，序列化层直接往返容器。 onStart 自动播放默认剪辑。</li>
+</ul>
 <p>运行时也可用原有 API 动态播放： anim-&gt;play("walk", sheet, {0,1,2,3,4,5}, 0.1f, true); // 全局帧索引数组</p>
 <p>注：如需参数驱动的状态机（状态/转换/参数），请用 <a class="el" href="_animator_8h.html">Animation/Animator.h</a>。 </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
@@ -876,7 +884,7 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>把当前 m_clips 同步到 m_clipsData（JSON 载体）——编辑器/脚本修改后调用 </p>
+<p>编辑/脚本修改剪辑后调用：以 m_clips 重建运行时 <a class="el" href="class_shit_1_1_animation.html" title="逐帧动画数据">Animation</a> 列表 （Phase 1.6 起不再需要"反向同步到序列化载体"——m_clips 本身就是真值） </p>
 
 </div>
 </div>

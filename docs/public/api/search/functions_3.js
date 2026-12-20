@@ -8,7 +8,8 @@ var searchData=
   ['destroy_5',['destroy',['../class_shit_1_1_game_object.html#a3a80b6032f86a56bec74609034b3246f',1,'Shit::GameObject::destroy()'],['../class_shit_1_1_physics_system2_d.html#ae1cf30cae681d95a94934492ae7ea627',1,'Shit::PhysicsSystem2D::destroy()'],['../class_shit_1_1_render_system.html#ae1cf30cae681d95a94934492ae7ea627',1,'Shit::RenderSystem::destroy()'],['../class_shit_1_1_scene.html#a3a80b6032f86a56bec74609034b3246f',1,'Shit::Scene::destroy()'],['../class_shit_1_1_behavior_system.html#ae1cf30cae681d95a94934492ae7ea627',1,'Shit::BehaviorSystem::destroy()'],['../class_shit_1_1_system.html#af79997318d96497d77015571261ec88b',1,'Shit::System::destroy()'],['../class_shit_1_1_u_i_render_system.html#ae1cf30cae681d95a94934492ae7ea627',1,'Shit::UIRenderSystem::destroy()']]],
   ['destroyjoint_6',['destroyJoint',['../class_shit_1_1_physics_system2_d.html#a1ad8064bed4e7d92818e3fd553bdb1ce',1,'Shit::PhysicsSystem2D']]],
   ['destroyrigidbody_7',['destroyRigidBody',['../class_shit_1_1_physics_system2_d.html#a2cf41b6f810cd96209e298cd79d5edcd',1,'Shit::PhysicsSystem2D']]],
-  ['drawsprite_8',['DrawSprite',['../class_shit_1_1_renderer.html#a4fdb65e37b1d8c3a170fab28fe818fe0',1,'Shit::Renderer']]],
-  ['drawtexture_9',['DrawTexture',['../class_shit_1_1_renderer.html#a8a4709d0c3fd54a97b962e0ddb6a43b8',1,'Shit::Renderer']]],
-  ['drawtexturerotated_10',['DrawTextureRotated',['../class_shit_1_1_renderer.html#a3e26375150450d206d32ae6c690b5fba',1,'Shit::Renderer']]]
+  ['double_8',['double',['../struct_shit_api_table.html#ab8d3d0368f420cfdffdc4095ace08342',1,'ShitApiTable']]],
+  ['drawsprite_9',['DrawSprite',['../class_shit_1_1_renderer.html#a4fdb65e37b1d8c3a170fab28fe818fe0',1,'Shit::Renderer']]],
+  ['drawtexture_10',['DrawTexture',['../class_shit_1_1_renderer.html#a8a4709d0c3fd54a97b962e0ddb6a43b8',1,'Shit::Renderer']]],
+  ['drawtexturerotated_11',['DrawTextureRotated',['../class_shit_1_1_renderer.html#a3e26375150450d206d32ae6c690b5fba',1,'Shit::Renderer']]]
 ];

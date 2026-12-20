@@ -1,0 +1,960 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: ManagedComponent类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_shit_1_1_managed_component.html','','class_shit_1_1_managed_component-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ManagedComponent类 参考<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_managed_component_8h_source.html">ManagedComponent.h</a>&gt;</code></p>
+<div class="dynheader">
+类 ManagedComponent 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_shit_1_1_managed_component.png" usemap="#ManagedComponent_map" alt=""/>
+  <map id="ManagedComponent_map" name="ManagedComponent_map">
+<area href="class_shit_1_1_behavior.html" title="行为基类 —— 用于编写自定义游戏逻辑" alt="Behavior" shape="rect" coords="0,56,128,80"/>
+<area href="class_shit_1_1_component.html" title="组件基类" alt="Component" shape="rect" coords="0,0,128,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a1c69f1ff095b20229d8030cf766ec145" id="r_a1c69f1ff095b20229d8030cf766ec145"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1c69f1ff095b20229d8030cf766ec145">ManagedComponent</a> (uint32_t scriptTypeId)</td></tr>
+<tr class="memdesc:a1c69f1ff095b20229d8030cf766ec145"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造一个绑定到指定脚本类型的代理  <br /></td></tr>
+<tr class="memitem:af1b0a30c5d1d3593eae5cc002477da34" id="r_af1b0a30c5d1d3593eae5cc002477da34"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af1b0a30c5d1d3593eae5cc002477da34">~ManagedComponent</a> () override</td></tr>
+<tr class="memitem:ad4881e08c025f3860fe32e4251146656" id="r_ad4881e08c025f3860fe32e4251146656"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad4881e08c025f3860fe32e4251146656">ManagedComponent</a> (const ManagedComponent &amp;)=delete</td></tr>
+<tr class="memitem:a859cbff77cdb55a3118afd14a013cf41" id="r_a859cbff77cdb55a3118afd14a013cf41"><td class="memItemLeft"><a class="el" href="#a1c69f1ff095b20229d8030cf766ec145">ManagedComponent</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a859cbff77cdb55a3118afd14a013cf41">operator=</a> (const <a class="el" href="#a1c69f1ff095b20229d8030cf766ec145">ManagedComponent</a> &amp;)=delete</td></tr>
+<tr class="memitem:a93346ab7ff317209d37b936a3bf1a2d1" id="r_a93346ab7ff317209d37b936a3bf1a2d1"><td class="memItemLeft">const <a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a93346ab7ff317209d37b936a3bf1a2d1">getTypeInfo</a> () const override</td></tr>
+<tr class="memdesc:a93346ab7ff317209d37b936a3bf1a2d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件在反射表里的类型身份（阶段 3.2）  <br /></td></tr>
+<tr class="memitem:a8e5f13aa4d2f23042fa0f26d31b45e59" id="r_a8e5f13aa4d2f23042fa0f26d31b45e59"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a8e5f13aa4d2f23042fa0f26d31b45e59">getScriptTypeId</a> () const</td></tr>
+<tr class="memdesc:a8e5f13aa4d2f23042fa0f26d31b45e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">脚本类型的稳定 ID  <br /></td></tr>
+<tr class="memitem:a7ce24c3c72433d2544cef0ce06c9ce2d" id="r_a7ce24c3c72433d2544cef0ce06c9ce2d"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a7ce24c3c72433d2544cef0ce06c9ce2d">getScriptTypeName</a> () const</td></tr>
+<tr class="memdesc:a7ce24c3c72433d2544cef0ce06c9ce2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">脚本类型名（裸名；调试与日志用）  <br /></td></tr>
+<tr class="memitem:ae40d4b246e2d1c6446070ef26096e84c" id="r_ae40d4b246e2d1c6446070ef26096e84c"><td class="memItemLeft"><a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae40d4b246e2d1c6446070ef26096e84c">getScriptInstance</a> () const</td></tr>
+<tr class="memdesc:ae40d4b246e2d1c6446070ef26096e84c"><td class="mdescLeft">&#160;</td><td class="mdescRight">宿主侧脚本实例句柄（0 = 未创建/已销毁；诊断用）  <br /></td></tr>
+<tr class="memitem:a956bd8b15f983032bdd64de27eb7106b" id="r_a956bd8b15f983032bdd64de27eb7106b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a956bd8b15f983032bdd64de27eb7106b">ensureScriptInstance</a> ()</td></tr>
+<tr class="memdesc:a956bd8b15f983032bdd64de27eb7106b"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建托管实例（引擎在组件挂载后调用一次）  <br /></td></tr>
+<tr class="memitem:ad560442ae92d487adbad5374e8af1e98" id="r_ad560442ae92d487adbad5374e8af1e98"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad560442ae92d487adbad5374e8af1e98">queuePendingFieldWrite</a> (std::string fieldName, std::string jsonValue)</td></tr>
+<tr class="memdesc:ad560442ae92d487adbad5374e8af1e98"><td class="mdescLeft">&#160;</td><td class="mdescRight">实例未就绪时暂存一次字段写入（供实例建成后重放）  <br /></td></tr>
+<tr class="memitem:ab2a8d904ddcc93c9af17c7d1203d930c" id="r_ab2a8d904ddcc93c9af17c7d1203d930c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab2a8d904ddcc93c9af17c7d1203d930c">hasPendingFieldWrites</a> () const</td></tr>
+<tr class="memdesc:ab2a8d904ddcc93c9af17c7d1203d930c"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否有待重放的字段写入（诊断/测试用）  <br /></td></tr>
+<tr class="memitem:acbe76e0ea44ef342a8c85726573860d4" id="r_acbe76e0ea44ef342a8c85726573860d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acbe76e0ea44ef342a8c85726573860d4">onCreate</a> () override</td></tr>
+<tr class="memitem:acbef2688cd43fd22241759f89fe12d28" id="r_acbef2688cd43fd22241759f89fe12d28"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acbef2688cd43fd22241759f89fe12d28">onAttach</a> () override</td></tr>
+<tr class="memitem:a14127bfdcd55437a44ca5a76b916d899" id="r_a14127bfdcd55437a44ca5a76b916d899"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a14127bfdcd55437a44ca5a76b916d899">onStart</a> () override</td></tr>
+<tr class="memdesc:a14127bfdcd55437a44ca5a76b916d899"><td class="mdescLeft">&#160;</td><td class="mdescRight">首次 update 前执行一次  <br /></td></tr>
+<tr class="memitem:a01685936d3f6560c6707a2ebc70520a4" id="r_a01685936d3f6560c6707a2ebc70520a4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01685936d3f6560c6707a2ebc70520a4">onFixedUpdate</a> (float fixedDt) override</td></tr>
+<tr class="memdesc:a01685936d3f6560c6707a2ebc70520a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">固定步长执行（与物理同拍；Scene 固定步循环驱动）  <br /></td></tr>
+<tr class="memitem:ae15f5dc3626bedd435b05d234dabcb85" id="r_ae15f5dc3626bedd435b05d234dabcb85"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae15f5dc3626bedd435b05d234dabcb85">onUpdate</a> () override</td></tr>
+<tr class="memdesc:ae15f5dc3626bedd435b05d234dabcb85"><td class="mdescLeft">&#160;</td><td class="mdescRight">每帧执行  <br /></td></tr>
+<tr class="memitem:a67c14598fab3acc5a27d5ccc3c293a0e" id="r_a67c14598fab3acc5a27d5ccc3c293a0e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67c14598fab3acc5a27d5ccc3c293a0e">onCollisionEnter</a> (<a class="el" href="class_shit_1_1_behavior.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *other) override</td></tr>
+<tr class="memdesc:a67c14598fab3acc5a27d5ccc3c293a0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">与 other 开始接触（每对象对一次）  <br /></td></tr>
+<tr class="memitem:aaa391de4335e066f7abd8c69d3179ada" id="r_aaa391de4335e066f7abd8c69d3179ada"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaa391de4335e066f7abd8c69d3179ada">onCollisionStay</a> (<a class="el" href="class_shit_1_1_behavior.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *other) override</td></tr>
+<tr class="memdesc:aaa391de4335e066f7abd8c69d3179ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">与 other 持续接触（每帧一次）  <br /></td></tr>
+<tr class="memitem:aa253ecb79b70c12b4747294ae23f1c92" id="r_aa253ecb79b70c12b4747294ae23f1c92"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa253ecb79b70c12b4747294ae23f1c92">onCollisionExit</a> (<a class="el" href="class_shit_1_1_behavior.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *other) override</td></tr>
+<tr class="memdesc:aa253ecb79b70c12b4747294ae23f1c92"><td class="mdescLeft">&#160;</td><td class="mdescRight">与 other 结束接触  <br /></td></tr>
+<tr class="memitem:ad43b1fbcd8f355c3f312fa47fb3be914" id="r_ad43b1fbcd8f355c3f312fa47fb3be914"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad43b1fbcd8f355c3f312fa47fb3be914">onDetach</a> () override</td></tr>
+<tr class="memitem:aee7be93617a6078496df31830d454990" id="r_aee7be93617a6078496df31830d454990"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee7be93617a6078496df31830d454990">onDestroy</a> () override</td></tr>
+<tr class="memitem:a9270529a4341cf8bf3f6a29a56556366" id="r_a9270529a4341cf8bf3f6a29a56556366"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9270529a4341cf8bf3f6a29a56556366">onAfterDeserialize</a> () override</td></tr>
+<tr class="memdesc:a9270529a4341cf8bf3f6a29a56556366"><td class="mdescLeft">&#160;</td><td class="mdescRight">反序列化完成后回调（Prefab::apply 逐组件调用一次，字段已写入）。 用于重建"直写字段绕过了 setter、无法自动触发的引擎状态"（如精灵纹理加载）。  <br /></td></tr>
+<tr class="memitem:aadba02841897aadd2819172be6c50058" id="r_aadba02841897aadd2819172be6c50058"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aadba02841897aadd2819172be6c50058">onFieldChanged</a> (const std::string &amp;fieldName) override</td></tr>
+<tr class="memdesc:aadba02841897aadd2819172be6c50058"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查器直接写反射字段后回调（字段名）。用于绕过 setter 的直写完成后 重新同步引擎状态（如 Box2D 刚体/形状）。默认无操作。  <br /></td></tr>
+<tr class="memitem:a3cd979378274e75df9b172c3816fd354" id="r_a3cd979378274e75df9b172c3816fd354"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3cd979378274e75df9b172c3816fd354">releaseScriptForReload</a> ()</td></tr>
+<tr class="memdesc:a3cd979378274e75df9b172c3816fd354"><td class="mdescLeft">&#160;</td><td class="mdescRight">热重载前的卸载屏障（阶段 3.5）  <br /></td></tr>
+<tr class="memitem:a73d76f7f94f50962b8afa00e9bd2ee50" id="r_a73d76f7f94f50962b8afa00e9bd2ee50"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a73d76f7f94f50962b8afa00e9bd2ee50">rebuildScriptAfterReload</a> ()</td></tr>
+<tr class="memdesc:a73d76f7f94f50962b8afa00e9bd2ee50"><td class="mdescLeft">&#160;</td><td class="mdescRight">热重载后重建托管实例（钩子已重置为未启动）  <br /></td></tr>
+<tr class="inherit_header pub_methods_class_shit_1_1_behavior"><td colspan="2">Public 成员函数 继承自 <a class="el" href="class_shit_1_1_behavior.html">Behavior</a></td></tr>
+<tr class="memitem:a4f24a7153019bf68d0ec7f99428db90e pub_methods_class_shit_1_1_behavior" id="r_a4f24a7153019bf68d0ec7f99428db90e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_behavior.html#a4f24a7153019bf68d0ec7f99428db90e">Behavior</a> ()=default</td></tr>
+<tr class="memitem:a505b38eb8ed0bab19cf378f5e35854d9 pub_methods_class_shit_1_1_behavior" id="r_a505b38eb8ed0bab19cf378f5e35854d9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_behavior.html#a505b38eb8ed0bab19cf378f5e35854d9">~Behavior</a> () override=default</td></tr>
+<tr class="memitem:ac1991ea0e286fbb461b60c8c9299d781 pub_methods_class_shit_1_1_behavior" id="r_ac1991ea0e286fbb461b60c8c9299d781"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_behavior.html#ac1991ea0e286fbb461b60c8c9299d781">isStarted</a> () const</td></tr>
+<tr class="memdesc:ac1991ea0e286fbb461b60c8c9299d781 pub_methods_class_shit_1_1_behavior"><td class="mdescLeft">&#160;</td><td class="mdescRight">onStart 是否已执行过  <br /></td></tr>
+<tr class="memitem:aa28282f574997057b62d336af9198bb2 pub_methods_class_shit_1_1_behavior" id="r_aa28282f574997057b62d336af9198bb2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_behavior.html#aa28282f574997057b62d336af9198bb2">setStarted</a> (bool isStarted)</td></tr>
+<tr class="inherit_header pub_methods_class_shit_1_1_component"><td colspan="2">Public 成员函数 继承自 <a class="el" href="class_shit_1_1_component.html">Component</a></td></tr>
+<tr class="memitem:a0171e1571f18dc6a27c8b041de55feec pub_methods_class_shit_1_1_component" id="r_a0171e1571f18dc6a27c8b041de55feec"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> ()</td></tr>
+<tr class="memitem:ab8905908be361c6fce216879f4739d98 pub_methods_class_shit_1_1_component" id="r_ab8905908be361c6fce216879f4739d98"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ab8905908be361c6fce216879f4739d98">~Component</a> ()=default</td></tr>
+<tr class="memitem:a7a86c1a5c9cb8bc0be998d276c438054 pub_methods_class_shit_1_1_component" id="r_a7a86c1a5c9cb8bc0be998d276c438054"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a7a86c1a5c9cb8bc0be998d276c438054">Component</a> (const Component &amp;)=delete</td></tr>
+<tr class="memitem:ace504c89f605c2e53f2450021ebca56e pub_methods_class_shit_1_1_component" id="r_ace504c89f605c2e53f2450021ebca56e"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ace504c89f605c2e53f2450021ebca56e">operator=</a> (const <a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;)=delete</td></tr>
+<tr class="memitem:aa85c694df3855843a20a64cb0fc17233 pub_methods_class_shit_1_1_component" id="r_aa85c694df3855843a20a64cb0fc17233"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#aa85c694df3855843a20a64cb0fc17233">Component</a> (Component &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a34f2dae077ca6d1b6e3a39201c79c796 pub_methods_class_shit_1_1_component" id="r_a34f2dae077ca6d1b6e3a39201c79c796"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a34f2dae077ca6d1b6e3a39201c79c796">operator=</a> (<a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a9b36b6de005b18dd7c77687d8621774a pub_methods_class_shit_1_1_component" id="r_a9b36b6de005b18dd7c77687d8621774a"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a9b36b6de005b18dd7c77687d8621774a">getOwner</a> () const</td></tr>
+<tr class="memitem:ab3318796ce9f4c658aa5cd5b65719246 pub_methods_class_shit_1_1_component" id="r_ab3318796ce9f4c658aa5cd5b65719246"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ab3318796ce9f4c658aa5cd5b65719246">isRegistered</a> () const</td></tr>
+<tr class="memitem:ad5d345753c4f2d2eb0b9d2dd92510fef pub_methods_class_shit_1_1_component" id="r_ad5d345753c4f2d2eb0b9d2dd92510fef"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ad5d345753c4f2d2eb0b9d2dd92510fef">getTypeId</a> () const</td></tr>
+<tr class="memdesc:ad5d345753c4f2d2eb0b9d2dd92510fef pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件的稳定类型 ID（Phase 1.2：跨语言身份，C# 组件同样适用）  <br /></td></tr>
+<tr class="memitem:a97e301e58185f753feb7a36d6f936393 pub_methods_class_shit_1_1_component" id="r_a97e301e58185f753feb7a36d6f936393"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a97e301e58185f753feb7a36d6f936393">getUuid</a> () const</td></tr>
+<tr class="memdesc:a97e301e58185f753feb7a36d6f936393 pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件持久 ID（随 .scene 序列化，是 <a class="el" href="class_shit_1_1_component_ref.html" title="可序列化的组件引用（存 UUID，懒解析，自动失效）">ComponentRef&lt;T&gt;</a> 引用字段的寻址依据）  <br /></td></tr>
+<tr class="memitem:abab895b8aff7bde6865ec1a74624b0e9 pub_methods_class_shit_1_1_component" id="r_abab895b8aff7bde6865ec1a74624b0e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#abab895b8aff7bde6865ec1a74624b0e9">setUuid</a> (uint64_t uuid)</td></tr>
+<tr class="memdesc:abab895b8aff7bde6865ec1a74624b0e9 pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">直接设置组件 ID（仅引擎反序列化/索引维护使用；正常流程由构造函数随机分配）  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+额外继承的成员函数</h2></td></tr>
+<tr class="inherit_header pro_methods_class_shit_1_1_component"><td colspan="2">Protected 成员函数 继承自 <a class="el" href="class_shit_1_1_component.html">Component</a></td></tr>
+<tr class="memitem:a215419d22c35be7dec54fc538c1050fd pro_methods_class_shit_1_1_component" id="r_a215419d22c35be7dec54fc538c1050fd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a215419d22c35be7dec54fc538c1050fd">setRegistered</a> (bool registered)</td></tr>
+<tr class="inherit_header pro_attribs_class_shit_1_1_behavior"><td colspan="2">Protected 属性 继承自 <a class="el" href="class_shit_1_1_behavior.html">Behavior</a></td></tr>
+<tr class="memitem:a04b5b6d3587350e5f8834fedeb9cab9e pro_attribs_class_shit_1_1_behavior" id="r_a04b5b6d3587350e5f8834fedeb9cab9e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_behavior.html#a04b5b6d3587350e5f8834fedeb9cab9e">m_isStarted</a> = false</td></tr>
+<tr class="inherit_header pro_attribs_class_shit_1_1_component"><td colspan="2">Protected 属性 继承自 <a class="el" href="class_shit_1_1_component.html">Component</a></td></tr>
+<tr class="memitem:aa1aee3acda958839f017f93f6ed1bbb3 pro_attribs_class_shit_1_1_component" id="r_aa1aee3acda958839f017f93f6ed1bbb3"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#aa1aee3acda958839f017f93f6ed1bbb3">m_owner</a> = nullptr</td></tr>
+<tr class="memitem:ae8fd281c96362b5079bc11b6ae10007a pro_attribs_class_shit_1_1_component" id="r_ae8fd281c96362b5079bc11b6ae10007a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ae8fd281c96362b5079bc11b6ae10007a">m_isRegistered</a> = false</td></tr>
+<tr class="memitem:a3d8f7ab3c5e355a10d043dc922da7706 pro_attribs_class_shit_1_1_component" id="r_a3d8f7ab3c5e355a10d043dc922da7706"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a3d8f7ab3c5e355a10d043dc922da7706">m_uuid</a> = 0</td></tr>
+<tr class="memdesc:a3d8f7ab3c5e355a10d043dc922da7706 pro_attribs_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">持久 ID（构造时随机分配；0 仅在序列化前尚未赋值时短暂存在）  <br /></td></tr>
+<tr class="memitem:adbaaf1a35fdfbbde70f5673bf0f1b7ba pro_attribs_class_shit_1_1_component" id="r_adbaaf1a35fdfbbde70f5673bf0f1b7ba"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#adbaaf1a35fdfbbde70f5673bf0f1b7ba">m_typeId</a> = 0</td></tr>
+<tr class="memdesc:adbaaf1a35fdfbbde70f5673bf0f1b7ba pro_attribs_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">稳定类型 ID（挂载时由 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a> 写入；见 TypeRegistry::typeIdOf）  <br /></td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a1c69f1ff095b20229d8030cf766ec145" name="a1c69f1ff095b20229d8030cf766ec145"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c69f1ff095b20229d8030cf766ec145">&#9670;&#160;</a></span>ManagedComponent() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ManagedComponent </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>scriptTypeId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造一个绑定到指定脚本类型的代理 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">scriptTypeId</td><td>脚本类型在反射表里的稳定 ID（<span class="tt"><a class="el" href="struct_shit_1_1_type_info.html#a48ce364d8ddef6fd3a3e4f8062ee47bc" title="稳定类型 ID（跨编译器、跨语言、可序列化；0 = 未分配/无效）">TypeInfo::typeId</a></span>）</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>为什么传 **typeId 而不是 <span class="tt">TypeInfo*</span>**：热重载会注销旧类型并注册新的 <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a></span>，旧指针会变成悬垂。typeId 是一条**永不清理**的账本 （<span class="tt">TypeRegistry::m_stableIdsByName</span>），跨重载稳定。 </p>
+
+</div>
+</div>
+<a id="af1b0a30c5d1d3593eae5cc002477da34" name="af1b0a30c5d1d3593eae5cc002477da34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1b0a30c5d1d3593eae5cc002477da34">&#9670;&#160;</a></span>~ManagedComponent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">~<a class="el" href="#a1c69f1ff095b20229d8030cf766ec145">ManagedComponent</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad4881e08c025f3860fe32e4251146656" name="ad4881e08c025f3860fe32e4251146656"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4881e08c025f3860fe32e4251146656">&#9670;&#160;</a></span>ManagedComponent() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ManagedComponent </td>
+          <td>(</td>
+          <td class="paramtype">const ManagedComponent &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a956bd8b15f983032bdd64de27eb7106b" name="a956bd8b15f983032bdd64de27eb7106b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a956bd8b15f983032bdd64de27eb7106b">&#9670;&#160;</a></span>ensureScriptInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ensureScriptInstance </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建托管实例（引擎在组件挂载后调用一次） </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true</dd></dl>
+<p>**必须在 owner 与 uuid 都就绪之后**：托管侧 <span class="tt">Component.Owner</span> / <span class="tt">Uuid</span> 直接读这两个值。<span class="tt"><a class="el" href="#acbe76e0ea44ef342a8c85726573860d4">onCreate</a></span> 里引擎还没把本组件写进场景 uuid 索引， 因此那一刻托管侧 <span class="tt">IsValid</span> 为假 —— 这是刻意的顺序（见 <span class="tt"><a class="el" href="_shit_script_host_api_8h.html">ShitScriptHostApi.h</a></span> 的 <span class="tt">Host_CreateInstance</span> 说明）。</p>
+<p>实例建成后会把**挂载前暂存的字段写入重放一遍**（见 <span class="tt"><a class="el" href="#ad560442ae92d487adbad5374e8af1e98" title="实例未就绪时暂存一次字段写入（供实例建成后重放）">queuePendingFieldWrite</a></span> 的说明）—— 这是 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 字段能活过 "先写字段、后挂载"这个顺序的唯一原因。 </p>
+
+</div>
+</div>
+<a id="ae40d4b246e2d1c6446070ef26096e84c" name="ae40d4b246e2d1c6446070ef26096e84c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae40d4b246e2d1c6446070ef26096e84c">&#9670;&#160;</a></span>getScriptInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a> getScriptInstance </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>宿主侧脚本实例句柄（0 = 未创建/已销毁；诊断用） </p>
+
+</div>
+</div>
+<a id="a8e5f13aa4d2f23042fa0f26d31b45e59" name="a8e5f13aa4d2f23042fa0f26d31b45e59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e5f13aa4d2f23042fa0f26d31b45e59">&#9670;&#160;</a></span>getScriptTypeId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t getScriptTypeId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>脚本类型的稳定 ID </p>
+
+</div>
+</div>
+<a id="a7ce24c3c72433d2544cef0ce06c9ce2d" name="a7ce24c3c72433d2544cef0ce06c9ce2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ce24c3c72433d2544cef0ce06c9ce2d">&#9670;&#160;</a></span>getScriptTypeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string getScriptTypeName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>脚本类型名（裸名；调试与日志用） </p>
+
+</div>
+</div>
+<a id="a93346ab7ff317209d37b936a3bf1a2d1" name="a93346ab7ff317209d37b936a3bf1a2d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93346ab7ff317209d37b936a3bf1a2d1">&#9670;&#160;</a></span>getTypeInfo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> * getTypeInfo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>组件在反射表里的类型身份（阶段 3.2） </p>
+<p>**这是「这个组件是什么类型」的唯一正确答案**，序列化 / 检查器 / 预制体 捕获 / 稳定 typeId 分配都必须走它，**不要再用 <span class="tt">typeid(*component)</span>**。</p>
+<p>为什么（托管组件的出现让它从"能省一步"变成了"不改就错"）： 原生组件的类型身份可以由 RTTI 得到——<span class="tt">typeid(*comp)</span> 就是它的真实类。 但 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 是**一个 C++ 类服务 N 个托管脚本类型**（<span class="tt">Player</span> / <span class="tt">Enemy</span> / <span class="tt">Bullet</span>… 在 C++ 侧全是同一个 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span>）。 若下游仍用 <span class="tt">typeid(*comp)</span>：</p><ul>
+<li>所有托管脚本会拿到同一个 typeId → <span class="tt"><a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a></span> 的组件键塌进一个桶， 同一个对象上挂两个不同脚本时后者被静默丢弃；</li>
+<li><span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里托管组件的 <span class="tt">type</span> 会写成 <span class="tt">"<a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a>"</span>， 丢失真正的脚本类型 → 重开场景后脚本全部变成基类，字段全丢；</li>
+<li>检查器会按 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 的字段集渲染，而不是脚本自己的 <span class="tt">[Export]</span>。</li>
+</ul>
+<p>默认实现返回 <span class="tt">TypeRegistry::Get(typeid(*this))</span>（对派生类自动正确， 因为 <span class="tt">typeid(*this)</span> 在虚函数里取的是动态类型）；<span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 覆写它返回脚本自己的 <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a></span>。**下游代码完全看不出差别**—— 与 <span class="tt"><a class="el" href="struct_shit_1_1_field_info.html#a71b0729d1faa9a6c845193e29859d27f" title="取值委托；为空表示本字段不支持统一取值（回退到 offset + memcpy）">FieldInfo::read</a>/write</span> 访问器消掉"原生/托管"差异是同一个手法。 </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_component.html#a067a4596a9821e5d96777ab3f0498b93">Component</a> .</p>
+
+</div>
+</div>
+<a id="ab2a8d904ddcc93c9af17c7d1203d930c" name="ab2a8d904ddcc93c9af17c7d1203d930c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2a8d904ddcc93c9af17c7d1203d930c">&#9670;&#160;</a></span>hasPendingFieldWrites()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hasPendingFieldWrites </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否有待重放的字段写入（诊断/测试用） </p>
+
+</div>
+</div>
+<a id="a9270529a4341cf8bf3f6a29a56556366" name="a9270529a4341cf8bf3f6a29a56556366"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9270529a4341cf8bf3f6a29a56556366">&#9670;&#160;</a></span>onAfterDeserialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onAfterDeserialize </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>反序列化完成后回调（Prefab::apply 逐组件调用一次，字段已写入）。 用于重建"直写字段绕过了 setter、无法自动触发的引擎状态"（如精灵纹理加载）。 </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_component.html#ae4c3a7f8b6190c245e7b62b07b4afc66">Component</a> .</p>
+
+</div>
+</div>
+<a id="acbef2688cd43fd22241759f89fe12d28" name="acbef2688cd43fd22241759f89fe12d28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbef2688cd43fd22241759f89fe12d28">&#9670;&#160;</a></span>onAttach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onAttach </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#acbef2688cd43fd22241759f89fe12d28">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="a67c14598fab3acc5a27d5ccc3c293a0e" name="a67c14598fab3acc5a27d5ccc3c293a0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67c14598fab3acc5a27d5ccc3c293a0e">&#9670;&#160;</a></span>onCollisionEnter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onCollisionEnter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_shit_1_1_behavior.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>与 other 开始接触（每对象对一次） </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#a062926a9c57f956ba91179747e7b10c5">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="aa253ecb79b70c12b4747294ae23f1c92" name="aa253ecb79b70c12b4747294ae23f1c92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa253ecb79b70c12b4747294ae23f1c92">&#9670;&#160;</a></span>onCollisionExit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onCollisionExit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_shit_1_1_behavior.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>与 other 结束接触 </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#af3224a9dc03556a67ec0b4d3353ccd41">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="aaa391de4335e066f7abd8c69d3179ada" name="aaa391de4335e066f7abd8c69d3179ada"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa391de4335e066f7abd8c69d3179ada">&#9670;&#160;</a></span>onCollisionStay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onCollisionStay </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_shit_1_1_behavior.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>与 other 持续接触（每帧一次） </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#a3e2b33c4605829c74852add5113d445b">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="acbe76e0ea44ef342a8c85726573860d4" name="acbe76e0ea44ef342a8c85726573860d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbe76e0ea44ef342a8c85726573860d4">&#9670;&#160;</a></span>onCreate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onCreate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#acbe76e0ea44ef342a8c85726573860d4">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="aee7be93617a6078496df31830d454990" name="aee7be93617a6078496df31830d454990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee7be93617a6078496df31830d454990">&#9670;&#160;</a></span>onDestroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onDestroy </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#aee7be93617a6078496df31830d454990">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="ad43b1fbcd8f355c3f312fa47fb3be914" name="ad43b1fbcd8f355c3f312fa47fb3be914"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad43b1fbcd8f355c3f312fa47fb3be914">&#9670;&#160;</a></span>onDetach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onDetach </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#ad43b1fbcd8f355c3f312fa47fb3be914">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="aadba02841897aadd2819172be6c50058" name="aadba02841897aadd2819172be6c50058"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadba02841897aadd2819172be6c50058">&#9670;&#160;</a></span>onFieldChanged()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onFieldChanged </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>fieldName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查器直接写反射字段后回调（字段名）。用于绕过 setter 的直写完成后 重新同步引擎状态（如 Box2D 刚体/形状）。默认无操作。 </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_component.html#a408a2dbeb7e4a239670553c2c6c3f3e3">Component</a> .</p>
+
+</div>
+</div>
+<a id="a01685936d3f6560c6707a2ebc70520a4" name="a01685936d3f6560c6707a2ebc70520a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01685936d3f6560c6707a2ebc70520a4">&#9670;&#160;</a></span>onFixedUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onFixedUpdate </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>fixedDt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>固定步长执行（与物理同拍；Scene 固定步循环驱动） </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#abb45fe0a32ea82e62b1f35fe80764cab">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="a14127bfdcd55437a44ca5a76b916d899" name="a14127bfdcd55437a44ca5a76b916d899"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14127bfdcd55437a44ca5a76b916d899">&#9670;&#160;</a></span>onStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onStart </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>首次 update 前执行一次 </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#a62c5b2c91580204a54e2d32e9594e6e9">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="ae15f5dc3626bedd435b05d234dabcb85" name="ae15f5dc3626bedd435b05d234dabcb85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae15f5dc3626bedd435b05d234dabcb85">&#9670;&#160;</a></span>onUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void onUpdate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>每帧执行 </p>
+
+<p>重载 <a class="el" href="class_shit_1_1_behavior.html#ac521702842354e4c4c71d4cf28b1db0b">Behavior</a> .</p>
+
+</div>
+</div>
+<a id="a859cbff77cdb55a3118afd14a013cf41" name="a859cbff77cdb55a3118afd14a013cf41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a859cbff77cdb55a3118afd14a013cf41">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a1c69f1ff095b20229d8030cf766ec145">ManagedComponent</a> &amp; operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a1c69f1ff095b20229d8030cf766ec145">ManagedComponent</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad560442ae92d487adbad5374e8af1e98" name="ad560442ae92d487adbad5374e8af1e98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad560442ae92d487adbad5374e8af1e98">&#9670;&#160;</a></span>queuePendingFieldWrite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void queuePendingFieldWrite </td>
+          <td>(</td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>fieldName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>jsonValue</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>实例未就绪时暂存一次字段写入（供实例建成后重放） </p>
+<p>── 为什么需要它（真实缺陷，非防御性代码）──────────────────────────── <span class="tt">Prefab::applyInternal</span> 的顺序是：**先**用工厂建组件 → <b>再**把 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里的字段逐个 <span class="tt"><a class="el" href="namespace_shit_1_1_field_codec.html#a97a3277a2118f6dbafb418e147de183d" title="JSON → FieldValue（按 kind 校验形状）">FieldCodec::FromJson</a></span> 写进去 → **最后</b> <span class="tt">addComponentInstance</span> 挂载。而托管实例只在挂载后 （<span class="tt"><a class="el" href="#acbef2688cd43fd22241759f89fe12d28">ManagedComponent::onAttach</a></span>）才创建 —— 于是字段写入的那一刻 <span class="tt">m_script == 0</span>，写访问器找不到实例，返回 false， <span class="tt"><a class="el" href="class_shit_1_1_prefab.html" title="预制体，可重复生成相同配置的 GameObject">Prefab</a></span> 打一条「字段 X 无法从 JSON 恢复」的 WARN，**值直接丢失**。</p>
+<p>症状是"保存场景时字段是对的，重新打开就变回 C# 里写的默认值"， 而且每个字段都刷一条 WARN —— 看起来像序列化格式坏了，实际是 时序问题。原生组件没有这个矛盾（字段就在 C++ 对象内存里，随对象 一起存在），只有托管组件才有"字段在别处"这个第二层。</p>
+<p>所以这里把值先存下来，等 <span class="tt"><a class="el" href="#a956bd8b15f983032bdd64de27eb7106b" title="创建托管实例（引擎在组件挂载后调用一次）">ensureScriptInstance()</a></span> 成功后按原顺序 重放。重放走**与写入完全相同的路径**（<span class="tt">Script_WriteField</span>）， 不另造一套编码。</p>
+<p>只在实例未就绪时才走这条路；实例已存在时写入是即时的（正常编辑）。 </p>
+
+</div>
+</div>
+<a id="a73d76f7f94f50962b8afa00e9bd2ee50" name="a73d76f7f94f50962b8afa00e9bd2ee50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73d76f7f94f50962b8afa00e9bd2ee50">&#9670;&#160;</a></span>rebuildScriptAfterReload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rebuildScriptAfterReload </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>热重载后重建托管实例（钩子已重置为未启动） </p>
+
+</div>
+</div>
+<a id="a3cd979378274e75df9b172c3816fd354" name="a3cd979378274e75df9b172c3816fd354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cd979378274e75df9b172c3816fd354">&#9670;&#160;</a></span>releaseScriptForReload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void releaseScriptForReload </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>热重载前的卸载屏障（阶段 3.5） </p>
+<p>顺序硬约束：**先**让本组件释放托管实例（<span class="tt">Host_DestroyInstance</span> 释放 <span class="tt">GCHandle</span>），**再**卸载程序集。反过来就是 UAF——旧程序集 已解除映射，而组件还持有它的 <span class="tt">GCHandle</span>。</p>
+<p>与 <span class="tt"><a class="el" href="#aee7be93617a6078496df31830d454990">onDestroy</a></span> 的区别：这里**不**调 <span class="tt">OnDestroy</span> 钩子（脚本代码 即将被卸载，让它在卸载前再跑一遍没有意义且可能触碰已失效状态）， 只是释放引用。且不清 <span class="tt">m_scriptTypeId</span> —— 重载后同名类型拿回同一个 typeId（<span class="tt"><a class="el" href="class_shit_1_1_type_registry.html">TypeRegistry</a></span> 的永久账本），代理可以直接重连。 </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>include/ShitEngine/Scripting/<a class="el" href="_managed_component_8h_source.html">ManagedComponent.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_shit.html">Shit</a></li><li class="navelem"><a href="class_shit_1_1_managed_component.html">ManagedComponent</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

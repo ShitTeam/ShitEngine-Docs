@@ -2,6 +2,7 @@ var class_shit_1_1_sprite_renderer =
 [
     [ "SpriteRenderer", "class_shit_1_1_sprite_renderer.html#a5bc9172f1df492499a3bd7c52ea7046b", null ],
     [ "~SpriteRenderer", "class_shit_1_1_sprite_renderer.html#aa9b9843877412513a915bb01789a5cad", null ],
+    [ "getConfiguredTexturePath", "class_shit_1_1_sprite_renderer.html#ac23f090965ecd109987759b2c324380d", null ],
     [ "getGlobalBounds", "class_shit_1_1_sprite_renderer.html#a010f0a0f9ea578d4dce68159ac086233", null ],
     [ "getSourceRect", "class_shit_1_1_sprite_renderer.html#aef5b33231fc9f50bd6370b75de05ef7b", null ],
     [ "getSourceRectH", "class_shit_1_1_sprite_renderer.html#ae8ea9d32902dde5eedc0a744176b95ce", null ],

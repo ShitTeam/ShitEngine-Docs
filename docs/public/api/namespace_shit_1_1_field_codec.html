@@ -1,0 +1,425 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: Shit::FieldCodec 命名空间参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('namespace_shit_1_1_field_codec.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Shit::FieldCodec 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>反射字段 ↔ JSON 的唯一编解码入口  
+<a href="#details">更多...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a6ec62b921db91020fffc3ed014a35f03" id="r_a6ec62b921db91020fffc3ed014a35f03"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#a6ec62b921db91020fffc3ed014a35f03">NormalizeTypeName</a> (std::string_view type)</td></tr>
+<tr class="memdesc:a6ec62b921db91020fffc3ed014a35f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">去掉类型名的命名空间前缀（引擎头内为 "Vector2"，插件/脚本为 "Shit::Vector2"）  <br /></td></tr>
+<tr class="memitem:a008b4f45d623c38da59808cfe6ecb53e" id="r_a008b4f45d623c38da59808cfe6ecb53e"><td class="memItemLeft">nlohmann::json&#160;</td><td class="memItemRight"><a class="el" href="#a008b4f45d623c38da59808cfe6ecb53e">ToJson</a> (const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;value)</td></tr>
+<tr class="memdesc:a008b4f45d623c38da59808cfe6ecb53e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> → JSON  <br /></td></tr>
+<tr class="memitem:a97a3277a2118f6dbafb418e147de183d" id="r_a97a3277a2118f6dbafb418e147de183d"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a97a3277a2118f6dbafb418e147de183d">FromJson</a> (<a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind, const nlohmann::json &amp;j)</td></tr>
+<tr class="memdesc:a97a3277a2118f6dbafb418e147de183d"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON → <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span>（按 <span class="tt">kind</span> 校验形状）  <br /></td></tr>
+<tr class="memitem:a6e68d14cb18d0682b20df1030a8cf773" id="r_a6e68d14cb18d0682b20df1030a8cf773"><td class="memItemLeft">nlohmann::json&#160;</td><td class="memItemRight"><a class="el" href="#a6e68d14cb18d0682b20df1030a8cf773">ToJson</a> (const <a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp;field, const void *obj)</td></tr>
+<tr class="memdesc:a6e68d14cb18d0682b20df1030a8cf773"><td class="mdescLeft">&#160;</td><td class="mdescRight">字段值 → JSON  <br /></td></tr>
+<tr class="memitem:a251fbded87bf9bc252b3f05068553832" id="r_a251fbded87bf9bc252b3f05068553832"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a251fbded87bf9bc252b3f05068553832">FromJson</a> (const <a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp;field, void *obj, const nlohmann::json &amp;j)</td></tr>
+<tr class="memdesc:a251fbded87bf9bc252b3f05068553832"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON → 字段值（就地写入）  <br /></td></tr>
+<tr class="memitem:a92fd3d6987753f75dbc0b43f1bd60fd1" id="r_a92fd3d6987753f75dbc0b43f1bd60fd1"><td class="memItemLeft">nlohmann::json&#160;</td><td class="memItemRight"><a class="el" href="#a92fd3d6987753f75dbc0b43f1bd60fd1">ToJson</a> (const <a class="el" href="struct_shit_1_1_property_info.html">PropertyInfo</a> &amp;prop, void *obj)</td></tr>
+<tr class="memdesc:a92fd3d6987753f75dbc0b43f1bd60fd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">属性值 → JSON（经 getter 取线程局部槽位）  <br /></td></tr>
+<tr class="memitem:a0d5f9e61320d64eaf57b33f68cc622c0" id="r_a0d5f9e61320d64eaf57b33f68cc622c0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0d5f9e61320d64eaf57b33f68cc622c0">FromJson</a> (const <a class="el" href="struct_shit_1_1_property_info.html">PropertyInfo</a> &amp;prop, void *obj, const nlohmann::json &amp;j)</td></tr>
+<tr class="memdesc:a0d5f9e61320d64eaf57b33f68cc622c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON → 属性值（经 setter 写回）  <br /></td></tr>
+<tr class="memitem:a2517470025c936e27a6fdc0453132d00" id="r_a2517470025c936e27a6fdc0453132d00"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2517470025c936e27a6fdc0453132d00">ShouldSerialize</a> (const <a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp;field)</td></tr>
+<tr class="memdesc:a2517470025c936e27a6fdc0453132d00"><td class="mdescLeft">&#160;</td><td class="mdescRight">该字段是否应写入存档  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>反射字段 ↔ JSON 的唯一编解码入口 </p>
+<p>背景（为什么必须只有一份）：此前「字段类型 → JSON」的白名单被复制了两遍——</p><ul>
+<li><span class="tt">GameObject/Prefab.cpp</span> 的 <span class="tt">fieldToJson</span> / <span class="tt">fieldFromJson</span>（逐分支 size 守卫）</li>
+<li><span class="tt">Scene/SceneSerializer.cpp</span> 的 <span class="tt">serializeFieldValue</span> / <span class="tt">deserializeFieldValue</span> （同样的白名单，但用 try/catch 兜底） 两份的容错策略已经不一致（前者返回 false 跳过，后者吞异常返回 null）， 新增一个字段类型时极易只改一处，导致「组件能存、系统不能存」这类静默丢数据。</li>
+</ul>
+<p>本模块把类型分派收敛到一处，并统一三条硬约束：</p><ol type="1">
+<li>**宽度守卫**：标称类型与实际字节数不符时一律不读写。libclang 解析失败的 模板字段（std::vector 等）会退化成 typeName="int" 但 size=24，按 4 字节 读写会直接损坏堆（审计 S3）。</li>
+<li>**异常不外泄**：JSON 类型不匹配时返回 false / null，绝不抛 nlohmann 异常 ——&lt;tt&gt;.scene</li>
+</ol>
+<p>头注释承诺「仅跳过对应对象，不抛异常」，异常穿透会让编辑器 std::terminate（审计 S8）。</p><ol type="1">
+<li>**读写严格对称**：任何 read 能产出的形状，write 都能吃回去；反之亦然。</li>
+</ol>
+<p>── Phase 1.4 之后的分层 ──</p>
+<p>类型分派从「比 typeName 字符串」改成了「查 <span class="tt"><a class="el" href="struct_shit_1_1_field_info.html#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">FieldInfo::kind</a></span>」： </p><pre class="fragment">字段/属性 ──(read/write 访问器)──&gt; FieldValue ──(FieldCodec)──&gt; JSON
+</pre><p><span class="tt">kind</span> 在 C++ 侧由编译器从成员类型推导（<span class="tt"><a class="el" href="namespace_shit.html#a33f8e6c01f5c209cb2bc6534b871ea76" title="从 C++ 成员类型推导 FieldKind">FieldKindOf</a>&lt;T&gt;()</span>，零字符串）， 在 C# 侧由 <span class="tt">[Export]</span> 的 CLR 类型映射到同一枚举。于是本模块**完全不需要 知道字段是原生还是托管**——这就是 Phase 3 的 C# 字段无需改动序列化层的原因。</p>
+<p>旧的 <span class="tt">ToJson(field, obj)</span> / <span class="tt">FromJson(field, obj, j)</span> 签名保留不变， 内部改为 <span class="tt">field.ReadValue(obj)</span> → <span class="tt">ToJson(FieldValue)</span>，因此调用方零改动。 </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="a251fbded87bf9bc252b3f05068553832" name="a251fbded87bf9bc252b3f05068553832"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a251fbded87bf9bc252b3f05068553832">&#9670;&#160;</a></span>FromJson() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FromJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>obj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const nlohmann::json &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>JSON → 字段值（就地写入） </p>
+<dl class="section return"><dt>返回</dt><dd>类型不匹配 / 不支持时返回 false（调用方据此告警并跳过该字段） ——字段内容保持不变 </dd></dl>
+
+</div>
+</div>
+<a id="a0d5f9e61320d64eaf57b33f68cc622c0" name="a0d5f9e61320d64eaf57b33f68cc622c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d5f9e61320d64eaf57b33f68cc622c0">&#9670;&#160;</a></span>FromJson() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FromJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_shit_1_1_property_info.html">PropertyInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>prop</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>obj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const nlohmann::json &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>JSON → 属性值（经 setter 写回） </p>
+<dl class="section return"><dt>返回</dt><dd>无 setter / 类型不匹配时返回 false </dd></dl>
+
+</div>
+</div>
+<a id="a97a3277a2118f6dbafb418e147de183d" name="a97a3277a2118f6dbafb418e147de183d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97a3277a2118f6dbafb418e147de183d">&#9670;&#160;</a></span>FromJson() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> FromJson </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const nlohmann::json &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>JSON → <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span>（按 <span class="tt">kind</span> 校验形状） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>目标字段的语义类别 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>形状不匹配时返回 <span class="tt">Unknown</span> 的 <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span>（调用方据此拒绝写入）</dd></dl>
+<p>不抛 nlohmann 异常：<span class="tt">j.get&lt;T&gt;()</span> 在类型不符时会抛，这里全部先用 <span class="tt">is_number()</span> / <span class="tt">is_string()</span> 判定。 </p>
+
+</div>
+</div>
+<a id="a6ec62b921db91020fffc3ed014a35f03" name="a6ec62b921db91020fffc3ed014a35f03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ec62b921db91020fffc3ed014a35f03">&#9670;&#160;</a></span>NormalizeTypeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view NormalizeTypeName </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>去掉类型名的命名空间前缀（引擎头内为 "Vector2"，插件/脚本为 "Shit::Vector2"） </p>
+
+</div>
+</div>
+<a id="a2517470025c936e27a6fdc0453132d00" name="a2517470025c936e27a6fdc0453132d00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2517470025c936e27a6fdc0453132d00">&#9670;&#160;</a></span>ShouldSerialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ShouldSerialize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>该字段是否应写入存档 </p>
+<p><span class="tt">readOnly</span> 的语义只是「编辑器不可编辑」，**不决定是否落盘**； 序列化载体字段（Tilemap::m_gridData 等）需同时带 <span class="tt"><a class="el" href="_macros_8h.html#abda51617d4152febb4da2bb01b57703b">SHIT_META</a>(({.readOnly = true, .serializeAlways = true}))</span>。 </p>
+
+</div>
+</div>
+<a id="a6e68d14cb18d0682b20df1030a8cf773" name="a6e68d14cb18d0682b20df1030a8cf773"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e68d14cb18d0682b20df1030a8cf773">&#9670;&#160;</a></span>ToJson() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">nlohmann::json ToJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>obj</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>字段值 → JSON </p>
+<dl class="section return"><dt>返回</dt><dd>无法表示时返回 null（调用方据此跳过该字段） </dd></dl>
+
+</div>
+</div>
+<a id="a008b4f45d623c38da59808cfe6ecb53e" name="a008b4f45d623c38da59808cfe6ecb53e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a008b4f45d623c38da59808cfe6ecb53e">&#9670;&#160;</a></span>ToJson() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">nlohmann::json ToJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> → JSON </p>
+<dl class="section return"><dt>返回</dt><dd>无法表示时返回 null（<span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e" title="不可编解码（指针 / 不透明结构体 / 托管侧未声明）——一律跳过，不冒险读写">FieldKind::Unknown</a></span> 恒为 null） </dd></dl>
+
+</div>
+</div>
+<a id="a92fd3d6987753f75dbc0b43f1bd60fd1" name="a92fd3d6987753f75dbc0b43f1bd60fd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92fd3d6987753f75dbc0b43f1bd60fd1">&#9670;&#160;</a></span>ToJson() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">nlohmann::json ToJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_shit_1_1_property_info.html">PropertyInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>prop</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>obj</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>属性值 → JSON（经 getter 取线程局部槽位） </p>
+<dl class="section return"><dt>返回</dt><dd>只读/无 getter/类型不支持时返回 null</dd></dl>
+<p>只读属性（无 setter）返回 null：值无法在加载时恢复，写进存档只会 造成「看起来存了但读不回来」的假象。这与 Phase 1.4 之前一致。 </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_shit.html">Shit</a></li><li class="navelem"><a href="namespace_shit_1_1_field_codec.html">FieldCodec</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

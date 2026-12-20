@@ -1,0 +1,2485 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: ShitApiTable结构体 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_shit_api_table.html','','struct_shit_api_table-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ShitApiTable结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>引擎函数表。  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_shit_api_8h_source.html">ShitApi.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aaa4a2f042fc400d650eb1964f38f5f71" id="r_aaa4a2f042fc400d650eb1964f38f5f71"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Log_Write)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> level</td></tr>
+<tr class="memdesc:aaa4a2f042fc400d650eb1964f38f5f71"><td class="mdescLeft">&#160;</td><td class="mdescRight">写一条日志。<span class="tt"><a class="el" href="#a0950c650a85618da2d4db27ed8962f4f">utf8Message</a></span> 为 NUL 结尾 UTF-8；<span class="tt">level</span> 越界按 INFO 处理。  <br /></td></tr>
+<tr class="memitem:a4bb9c0d1a4b8255f96af9fdd2a17bd3a" id="r_a4bb9c0d1a4b8255f96af9fdd2a17bd3a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Time_GetDeltaTime)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
+<tr class="memdesc:a4bb9c0d1a4b8255f96af9fdd2a17bd3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">上一帧耗时（秒）。语义与 C++ <span class="tt">Time::GetDeltaTime()</span> 一致（已钳制在 0.1s 内）。  <br /></td></tr>
+<tr class="memitem:ab8d3d0368f420cfdffdc4095ace08342" id="r_ab8d3d0368f420cfdffdc4095ace08342"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab8d3d0368f420cfdffdc4095ace08342">double</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Time_GetTotalTime)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
+<tr class="memdesc:ab8d3d0368f420cfdffdc4095ace08342"><td class="mdescLeft">&#160;</td><td class="mdescRight">引擎启动至今的总时长（秒）。  <br /></td></tr>
+<tr class="memitem:aab8f002fe4921ffe280c5e41ce5360ee" id="r_aab8f002fe4921ffe280c5e41ce5360ee"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Time_GetTargetFps)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
+<tr class="memdesc:aab8f002fe4921ffe280c5e41ce5360ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">目标帧率上限（0 = 不限）。  <br /></td></tr>
+<tr class="memitem:a3b7abb09b64e1d02dddc93987c44f921" id="r_a3b7abb09b64e1d02dddc93987c44f921"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3b7abb09b64e1d02dddc93987c44f921">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Time_SetTargetFps)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> fps)</td></tr>
+<tr class="memdesc:a3b7abb09b64e1d02dddc93987c44f921"><td class="mdescLeft">&#160;</td><td class="mdescRight">设帧率上限（0 = 不限）。  <br /></td></tr>
+<tr class="memitem:a390e0d3618ff57072eceb08d31430e24" id="r_a390e0d3618ff57072eceb08d31430e24"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a390e0d3618ff57072eceb08d31430e24">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsKeyDown)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> keyCode)</td></tr>
+<tr class="memitem:a343d416fb8c1b3baa11947d56b18450a" id="r_a343d416fb8c1b3baa11947d56b18450a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a343d416fb8c1b3baa11947d56b18450a">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsKeyPressed)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> keyCode)</td></tr>
+<tr class="memitem:ac768bfcad0e745ef0b53f66ee0c0e310" id="r_ac768bfcad0e745ef0b53f66ee0c0e310"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac768bfcad0e745ef0b53f66ee0c0e310">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsKeyReleased)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> keyCode)</td></tr>
+<tr class="memitem:ae1eb7ee255ba4a3ea23a823f686b4edb" id="r_ae1eb7ee255ba4a3ea23a823f686b4edb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae1eb7ee255ba4a3ea23a823f686b4edb">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsMouseButtonDown)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> mouseButton)</td></tr>
+<tr class="memitem:a1b141d5f1a00160308cce9b54be1e0db" id="r_a1b141d5f1a00160308cce9b54be1e0db"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1b141d5f1a00160308cce9b54be1e0db">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsMouseButtonPressed)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> mouseButton)</td></tr>
+<tr class="memitem:aaaaa647fac796b01e43c080222e19e9c" id="r_aaaaa647fac796b01e43c080222e19e9c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaaaa647fac796b01e43c080222e19e9c">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsMouseButtonReleased)(<a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> mouseButton)</td></tr>
+<tr class="memitem:ad7d91924f865aa4d7fe3378037f19a6e" id="r_ad7d91924f865aa4d7fe3378037f19a6e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad7d91924f865aa4d7fe3378037f19a6e">ShitVector2</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_GetMousePosition)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
+<tr class="memdesc:ad7d91924f865aa4d7fe3378037f19a6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标位置（逻辑坐标，已按 letterbox 从窗口坐标换算）。  <br /></td></tr>
+<tr class="memitem:addb4d48f5ee817b2376fb693c9bddfc6" id="r_addb4d48f5ee817b2376fb693c9bddfc6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#addb4d48f5ee817b2376fb693c9bddfc6">ShitVector2</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_GetMouseScroll)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
+<tr class="memdesc:addb4d48f5ee817b2376fb693c9bddfc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">本帧滚轮增量。  <br /></td></tr>
+<tr class="memitem:ae3e9c5c4c0a36f27434b48a4fd6b0496" id="r_ae3e9c5c4c0a36f27434b48a4fd6b0496"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae3e9c5c4c0a36f27434b48a4fd6b0496">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsActionDown)(const char *action)</td></tr>
+<tr class="memitem:a3ae3dd013d5232e88158773b1b4dc4cf" id="r_a3ae3dd013d5232e88158773b1b4dc4cf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3ae3dd013d5232e88158773b1b4dc4cf">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsActionPressed)(const char *action)</td></tr>
+<tr class="memitem:aafd30b17ddfe828b08c5c65403a40d70" id="r_aafd30b17ddfe828b08c5c65403a40d70"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aafd30b17ddfe828b08c5c65403a40d70">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_IsActionReleased)(const char *action)</td></tr>
+<tr class="memitem:a3b52b55138490f99fe4722a677c948b0" id="r_a3b52b55138490f99fe4722a677c948b0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3b52b55138490f99fe4722a677c948b0">float</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Input_GetAxis)(const char *axis)</td></tr>
+<tr class="memdesc:a3b52b55138490f99fe4722a677c948b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">轴值（-1 / 0 / 1）。轴名未配置返回 0。  <br /></td></tr>
+<tr class="memitem:a6af6baae7f94463b92f45a6d78e70d49" id="r_a6af6baae7f94463b92f45a6d78e70d49"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6af6baae7f94463b92f45a6d78e70d49">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_GetName)(char *<a class="el" href="#abd91b1aab0a10c5027ca2eb5577f759f">buffer</a></td></tr>
+<tr class="memdesc:a6af6baae7f94463b92f45a6d78e70d49"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前场景名（写入调用方缓冲区，返回完整长度）。  <br /></td></tr>
+<tr class="memitem:a9d72fda808ae9b4ab1724f5d542895fb" id="r_a9d72fda808ae9b4ab1724f5d542895fb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9d72fda808ae9b4ab1724f5d542895fb">uint64_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_GetGeneration)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
+<tr class="memdesc:a9d72fda808ae9b4ab1724f5d542895fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">场景结构代数：任何对象/组件增删、改名、改父、改启用态都会递增。  <br /></td></tr>
+<tr class="memitem:a79fe38b440488fdfb86b3ee46e72acad" id="r_a79fe38b440488fdfb86b3ee46e72acad"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a79fe38b440488fdfb86b3ee46e72acad">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_GetGameObjects)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> *<a class="el" href="#abd91b1aab0a10c5027ca2eb5577f759f">buffer</a></td></tr>
+<tr class="memdesc:a79fe38b440488fdfb86b3ee46e72acad"><td class="mdescLeft">&#160;</td><td class="mdescRight">枚举当前场景的全部对象句柄（含"运行态已创建但本帧尚未并入正式容器"的延迟对象）。  <br /></td></tr>
+<tr class="memitem:a21e4643641fe8a1ef40fcd08cce86915" id="r_a21e4643641fe8a1ef40fcd08cce86915"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a21e4643641fe8a1ef40fcd08cce86915">ShitGameObject</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_FindGameObject)(const char *name)</td></tr>
+<tr class="memdesc:a21e4643641fe8a1ef40fcd08cce86915"><td class="mdescLeft">&#160;</td><td class="mdescRight">按名查找对象；找不到返回 0。同名多个时返回**创建最早**的那个。  <br /></td></tr>
+<tr class="memitem:a021260d7230fb40249e751f5149bf4ac" id="r_a021260d7230fb40249e751f5149bf4ac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a021260d7230fb40249e751f5149bf4ac">ShitGameObject</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_CreateGameObject)(const char *name)</td></tr>
+<tr class="memdesc:a021260d7230fb40249e751f5149bf4ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建对象；失败返回 0。运行态走延迟添加（帧末才进正式容器）。  <br /></td></tr>
+<tr class="memitem:a3d0aa1228ffbb0489be69e15ca47fb56" id="r_a3d0aa1228ffbb0489be69e15ca47fb56"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3d0aa1228ffbb0489be69e15ca47fb56">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_LoadFromFile)(const char *<a class="el" href="#adb73c95e1e038bd6d752fd13ce5103a6">utf8Path</a>)</td></tr>
+<tr class="memdesc:a3d0aa1228ffbb0489be69e15ca47fb56"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 文件加载并替换当前场景。成功返回非 0。  <br /></td></tr>
+<tr class="memitem:a4ccd3c043bdcebe5be6ba476719d5408" id="r_a4ccd3c043bdcebe5be6ba476719d5408"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4ccd3c043bdcebe5be6ba476719d5408">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_GetSystemCount)(<a class="el" href="#aaa4a2f042fc400d650eb1964f38f5f71">void</a>)</td></tr>
+<tr class="memdesc:a4ccd3c043bdcebe5be6ba476719d5408"><td class="mdescLeft">&#160;</td><td class="mdescRight">枚举已注册系统的类型名（顺序 = 优先级顺序，即执行顺序）。  <br /></td></tr>
+<tr class="memitem:a7ea83cb4da3f3a21c37b76f070abf20c" id="r_a7ea83cb4da3f3a21c37b76f070abf20c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7ea83cb4da3f3a21c37b76f070abf20c">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_GetSystemNameAt)(int32_t index</td></tr>
+<tr class="memdesc:a7ea83cb4da3f3a21c37b76f070abf20c"><td class="mdescLeft">&#160;</td><td class="mdescRight">第 index 个系统的类型名；越界或查询失败返回 0。  <br /></td></tr>
+<tr class="memitem:aae89ecb8502e68bfbf36bba07eda90dd" id="r_aae89ecb8502e68bfbf36bba07eda90dd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aae89ecb8502e68bfbf36bba07eda90dd">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_RegisterSystem)(const char *<a class="el" href="#ae1dbea83c95c23afa50bd0624023342a">typeName</a>)</td></tr>
+<tr class="memdesc:aae89ecb8502e68bfbf36bba07eda90dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">按类型名注册系统（幂等）。成功返回非 0。  <br /></td></tr>
+<tr class="memitem:a43efd8df6f3b8e1151b2240f721b8b20" id="r_a43efd8df6f3b8e1151b2240f721b8b20"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a43efd8df6f3b8e1151b2240f721b8b20">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_UnregisterSystem)(const char *<a class="el" href="#ae1dbea83c95c23afa50bd0624023342a">typeName</a>)</td></tr>
+<tr class="memdesc:a43efd8df6f3b8e1151b2240f721b8b20"><td class="mdescLeft">&#160;</td><td class="mdescRight">按类型名延迟移除系统。  <br /></td></tr>
+<tr class="memitem:a4cc6bd63dbbd6353f6a36a43cc3fea4f" id="r_a4cc6bd63dbbd6353f6a36a43cc3fea4f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4cc6bd63dbbd6353f6a36a43cc3fea4f">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Scene_SetSystemPriority)(const char *<a class="el" href="#ae1dbea83c95c23afa50bd0624023342a">typeName</a></td></tr>
+<tr class="memdesc:a4cc6bd63dbbd6353f6a36a43cc3fea4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">调整系统优先级（下一帧生效）。  <br /></td></tr>
+<tr class="memitem:aa0c831f4d6c3e028d29c74533e3ed662" id="r_aa0c831f4d6c3e028d29c74533e3ed662"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa0c831f4d6c3e028d29c74533e3ed662">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_IsAlive)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memdesc:aa0c831f4d6c3e028d29c74533e3ed662"><td class="mdescLeft">&#160;</td><td class="mdescRight">对象是否仍然存活。已标记销毁但引擎尚未清理时**仍返回真**（与 C++ 语义一致）。  <br /></td></tr>
+<tr class="memitem:af5c5f6cdc70cbaef75e0256d02e76814" id="r_af5c5f6cdc70cbaef75e0256d02e76814"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af5c5f6cdc70cbaef75e0256d02e76814">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_GetName)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:a4276da9681744e60cffa0d407d174a90" id="r_a4276da9681744e60cffa0d407d174a90"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4276da9681744e60cffa0d407d174a90">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_SetName)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:a5e71efd781e07443251dbf9023db86d9" id="r_a5e71efd781e07443251dbf9023db86d9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5e71efd781e07443251dbf9023db86d9">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_GetTag)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:afbaa0b70c41108b6c5c6b05685333e24" id="r_afbaa0b70c41108b6c5c6b05685333e24"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afbaa0b70c41108b6c5c6b05685333e24">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_SetTag)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:a717281b1ae8e6f08fdec09abd7f42db3" id="r_a717281b1ae8e6f08fdec09abd7f42db3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a717281b1ae8e6f08fdec09abd7f42db3">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_IsActive)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memdesc:a717281b1ae8e6f08fdec09abd7f42db3"><td class="mdescLeft">&#160;</td><td class="mdescRight">自身启用标志（不含父链）。  <br /></td></tr>
+<tr class="memitem:a4f924fae6f6a4ccdca6b9af27c9cf220" id="r_a4f924fae6f6a4ccdca6b9af27c9cf220"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4f924fae6f6a4ccdca6b9af27c9cf220">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_SetActive)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memdesc:a4f924fae6f6a4ccdca6b9af27c9cf220"><td class="mdescLeft">&#160;</td><td class="mdescRight">设自身启用标志（Unity 语义：父失活子随失活）。  <br /></td></tr>
+<tr class="memitem:ade4b01db3275d2f7fdd7aca05b5dda07" id="r_ade4b01db3275d2f7fdd7aca05b5dda07"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ade4b01db3275d2f7fdd7aca05b5dda07">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_IsActiveInHierarchy)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memdesc:ade4b01db3275d2f7fdd7aca05b5dda07"><td class="mdescLeft">&#160;</td><td class="mdescRight">层级生效状态（自身与所有祖先都启用）。  <br /></td></tr>
+<tr class="memitem:a254ae007279ec307e25bce435065b751" id="r_a254ae007279ec307e25bce435065b751"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a254ae007279ec307e25bce435065b751">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_Destroy)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memdesc:a254ae007279ec307e25bce435065b751"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记销毁（帧末由引擎统一清理）。级联标记所有子物体。  <br /></td></tr>
+<tr class="memitem:abf9c85b27b7871a312b54e581b49e1a8" id="r_abf9c85b27b7871a312b54e581b49e1a8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abf9c85b27b7871a312b54e581b49e1a8">ShitGameObject</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_GetParent)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memitem:a87b056a2fc767c445a57cdef040131e8" id="r_a87b056a2fc767c445a57cdef040131e8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a87b056a2fc767c445a57cdef040131e8">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_SetParent)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memdesc:a87b056a2fc767c445a57cdef040131e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">设父物体（0 = 解除父子关系）。跨场景/成环会被拒绝并打 WARN。  <br /></td></tr>
+<tr class="memitem:a796d982b6c8f349d77d3b97a2440eef1" id="r_a796d982b6c8f349d77d3b97a2440eef1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a796d982b6c8f349d77d3b97a2440eef1">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_GetChildren)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memdesc:a796d982b6c8f349d77d3b97a2440eef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">枚举子物体句柄（两趟协议，同 <span class="tt">Scene_GetGameObjects</span>：查询总数 / 填缓冲区，返回总数）。  <br /></td></tr>
+<tr class="memitem:af0cefb32af957e5ba056fa1dc1ce5b03" id="r_af0cefb32af957e5ba056fa1dc1ce5b03"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af0cefb32af957e5ba056fa1dc1ce5b03">ShitComponent</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_GetComponent)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memdesc:af0cefb32af957e5ba056fa1dc1ce5b03"><td class="mdescLeft">&#160;</td><td class="mdescRight">取组件句柄；不存在返回 0。  <br /></td></tr>
+<tr class="memitem:a98944c3eea726f11abb37c8444546cce" id="r_a98944c3eea726f11abb37c8444546cce"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a98944c3eea726f11abb37c8444546cce">ShitComponent</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_AddComponent)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memdesc:a98944c3eea726f11abb37c8444546cce"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加组件并返回句柄；已存在同类型时返回已有的；失败（类型未注册/抽象）返回 0。  <br /></td></tr>
+<tr class="memitem:a9c9c16e7d0523c16a5acacf0a21e5ebc" id="r_a9c9c16e7d0523c16a5acacf0a21e5ebc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9c9c16e7d0523c16a5acacf0a21e5ebc">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_RemoveComponent)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memdesc:a9c9c16e7d0523c16a5acacf0a21e5ebc"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除组件。成功返回非 0。  <br /></td></tr>
+<tr class="memitem:a44344eb8b30996516d653cfd7d59064f" id="r_a44344eb8b30996516d653cfd7d59064f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a44344eb8b30996516d653cfd7d59064f">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_HasComponent)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:a2aa7f52a3d0246ae1b6533a19061b2c3" id="r_a2aa7f52a3d0246ae1b6533a19061b2c3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2aa7f52a3d0246ae1b6533a19061b2c3">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *GameObject_GetComponents)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memdesc:a2aa7f52a3d0246ae1b6533a19061b2c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">枚举对象上的全部组件句柄（两趟协议，同 <span class="tt">Scene_GetGameObjects</span>）。  <br /></td></tr>
+<tr class="memitem:a6be4a5089ad79b09afe674bf59014540" id="r_a6be4a5089ad79b09afe674bf59014540"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6be4a5089ad79b09afe674bf59014540">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Component_IsAlive)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memdesc:a6be4a5089ad79b09afe674bf59014540"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件是否存活（所属对象未销毁、组件未被移除）。  <br /></td></tr>
+<tr class="memitem:a791e678cda4410cc3e6690131258fcfc" id="r_a791e678cda4410cc3e6690131258fcfc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a791e678cda4410cc3e6690131258fcfc">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Component_GetTypeName)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memdesc:a791e678cda4410cc3e6690131258fcfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件类型名（写入调用方缓冲区）。  <br /></td></tr>
+<tr class="memitem:a75e672bb4e6b7301afd955986feb877c" id="r_a75e672bb4e6b7301afd955986feb877c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Component_GetTypeId)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memdesc:a75e672bb4e6b7301afd955986feb877c"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件稳定类型 ID（跨语言身份，<span class="tt">0</span> = 未挂载）。  <br /></td></tr>
+<tr class="memitem:a85685bae998ea2e17dd3fcac2595cba8" id="r_a85685bae998ea2e17dd3fcac2595cba8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a85685bae998ea2e17dd3fcac2595cba8">ShitGameObject</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Component_GetOwner)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memdesc:a85685bae998ea2e17dd3fcac2595cba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件所属对象句柄；无效返回 0。  <br /></td></tr>
+<tr class="memitem:af6388713451378bc7ba04c85d1cb3fd9" id="r_af6388713451378bc7ba04c85d1cb3fd9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af6388713451378bc7ba04c85d1cb3fd9">ShitVector2</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Transform_GetPosition)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memitem:a44f2a49c9d0b5371435bc1a18c9f4fdd" id="r_a44f2a49c9d0b5371435bc1a18c9f4fdd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a44f2a49c9d0b5371435bc1a18c9f4fdd">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Transform_SetPosition)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:a3b0b1b0557bc61c4786b82940da745b5" id="r_a3b0b1b0557bc61c4786b82940da745b5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3b0b1b0557bc61c4786b82940da745b5">ShitVector2</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Transform_GetScale)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memitem:a45a7145ae0936220ff0d8a5ccbb1abaf" id="r_a45a7145ae0936220ff0d8a5ccbb1abaf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a45a7145ae0936220ff0d8a5ccbb1abaf">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Transform_SetScale)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:a18a86d8e918dbcb87d2ddc9ea4452de7" id="r_a18a86d8e918dbcb87d2ddc9ea4452de7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a18a86d8e918dbcb87d2ddc9ea4452de7">float</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Transform_GetRotation)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self)</td></tr>
+<tr class="memitem:acae6d673720e146ee4122e4c1b58b859" id="r_acae6d673720e146ee4122e4c1b58b859"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acae6d673720e146ee4122e4c1b58b859">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Transform_SetRotation)(<a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> self</td></tr>
+<tr class="memitem:a657205dd403c0e559a392fa978808201" id="r_a657205dd403c0e559a392fa978808201"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a657205dd403c0e559a392fa978808201">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Renderer_GetZIndex)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memdesc:a657205dd403c0e559a392fa978808201"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染层级，值越大越靠上。非渲染组件返回 0 / no-op。  <br /></td></tr>
+<tr class="memitem:a20602403e48f87ad7e5afa674f128552" id="r_a20602403e48f87ad7e5afa674f128552"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a20602403e48f87ad7e5afa674f128552">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Renderer_SetZIndex)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:a13702c5f0b3b0f6ed111c657dee78b31" id="r_a13702c5f0b3b0f6ed111c657dee78b31"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a13702c5f0b3b0f6ed111c657dee78b31">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Renderer_IsVisible)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:a95ff60594198bab61c01244f048c49dc" id="r_a95ff60594198bab61c01244f048c49dc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a95ff60594198bab61c01244f048c49dc">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Renderer_SetVisible)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:aedad4267df1a7959224f355d4278ec79" id="r_aedad4267df1a7959224f355d4278ec79"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aedad4267df1a7959224f355d4278ec79">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Sprite_GetTexturePath)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memdesc:aedad4267df1a7959224f355d4278ec79"><td class="mdescLeft">&#160;</td><td class="mdescRight">纹理路径（项目内相对路径）。  <br /></td></tr>
+<tr class="memitem:a610e139524be1e0916249678b5b45a72" id="r_a610e139524be1e0916249678b5b45a72"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a610e139524be1e0916249678b5b45a72">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Sprite_SetTexturePath)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memdesc:a610e139524be1e0916249678b5b45a72"><td class="mdescLeft">&#160;</td><td class="mdescRight">设纹理路径并**立即尝试加载**（失败打 WARN，路径仍会被记住）。  <br /></td></tr>
+<tr class="memitem:a36bcb46faee37ad276096f88a8ec8941" id="r_a36bcb46faee37ad276096f88a8ec8941"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a36bcb46faee37ad276096f88a8ec8941">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Sprite_IsFlipped)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memdesc:a36bcb46faee37ad276096f88a8ec8941"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否水平翻转。  <br /></td></tr>
+<tr class="memitem:aa591dd5a5b40bcae555c3fc60999e391" id="r_aa591dd5a5b40bcae555c3fc60999e391"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa591dd5a5b40bcae555c3fc60999e391">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Sprite_SetFlipped)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:a6a8127e7fedd25037b473e7943cdaec1" id="r_a6a8127e7fedd25037b473e7943cdaec1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6a8127e7fedd25037b473e7943cdaec1">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_GetAudioPath)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:aec4a1ea220cf58e82ef2d265d5495034" id="r_aec4a1ea220cf58e82ef2d265d5495034"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aec4a1ea220cf58e82ef2d265d5495034">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_SetAudioPath)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:ad353948b92c88d2a55411057d6ac3661" id="r_ad353948b92c88d2a55411057d6ac3661"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad353948b92c88d2a55411057d6ac3661">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_Play)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:af2eda22931574b3ace724e9cb9507b8a" id="r_af2eda22931574b3ace724e9cb9507b8a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af2eda22931574b3ace724e9cb9507b8a">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_Stop)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:ab1ab97a3faa57e18c8899a444b839c00" id="r_ab1ab97a3faa57e18c8899a444b839c00"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab1ab97a3faa57e18c8899a444b839c00">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_Pause)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:a5c7dc30b0eb83c2cda5d893b931d750b" id="r_a5c7dc30b0eb83c2cda5d893b931d750b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5c7dc30b0eb83c2cda5d893b931d750b">float</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_GetVolume)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memdesc:a5c7dc30b0eb83c2cda5d893b931d750b"><td class="mdescLeft">&#160;</td><td class="mdescRight">音量 0~1。  <br /></td></tr>
+<tr class="memitem:afc639c8fa57329e2b4e40c551d6e8813" id="r_afc639c8fa57329e2b4e40c551d6e8813"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afc639c8fa57329e2b4e40c551d6e8813">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_SetVolume)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:aab7fed625fbaa8a72989b2e305be048f" id="r_aab7fed625fbaa8a72989b2e305be048f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aab7fed625fbaa8a72989b2e305be048f">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_IsLoop)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:a47d14e9b60e5db5a58d688ef076b559d" id="r_a47d14e9b60e5db5a58d688ef076b559d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a47d14e9b60e5db5a58d688ef076b559d">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *AudioSource_SetLoop)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:aff7f79c69f1d502b68bb48e8abfa6962" id="r_aff7f79c69f1d502b68bb48e8abfa6962"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aff7f79c69f1d502b68bb48e8abfa6962">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_HasValidBody)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memdesc:aff7f79c69f1d502b68bb48e8abfa6962"><td class="mdescLeft">&#160;</td><td class="mdescRight">物理体是否已创建（组件顺序不定时可能为假，物理 API 调用前会自愈补建）。  <br /></td></tr>
+<tr class="memitem:a7a453d4c2d10ba70c921e45851be944c" id="r_a7a453d4c2d10ba70c921e45851be944c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7a453d4c2d10ba70c921e45851be944c">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_GetBodyType)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:a22a22b4c02373ba149a10cc284c2ac66" id="r_a22a22b4c02373ba149a10cc284c2ac66"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a22a22b4c02373ba149a10cc284c2ac66">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_SetBodyType)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:afeb353b622703ffbdbe23ed2bf323860" id="r_afeb353b622703ffbdbe23ed2bf323860"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afeb353b622703ffbdbe23ed2bf323860">float</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_GetGravityScale)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:ab9602f2b065b2aaec1e660210fa22378" id="r_ab9602f2b065b2aaec1e660210fa22378"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab9602f2b065b2aaec1e660210fa22378">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_SetGravityScale)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:aeeca2b11cf9793285b4f9a6aecc22d04" id="r_aeeca2b11cf9793285b4f9a6aecc22d04"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aeeca2b11cf9793285b4f9a6aecc22d04">float</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_GetLinearDamping)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:a5a2acaabbf14a4223980f392a2089de7" id="r_a5a2acaabbf14a4223980f392a2089de7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5a2acaabbf14a4223980f392a2089de7">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_SetLinearDamping)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:ac543b20677569d1290162b3053dfeea4" id="r_ac543b20677569d1290162b3053dfeea4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac543b20677569d1290162b3053dfeea4">ShitBool</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_IsFixedRotation)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:a7025b4c09f0f1538c921b13a2b056bff" id="r_a7025b4c09f0f1538c921b13a2b056bff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7025b4c09f0f1538c921b13a2b056bff">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_SetFixedRotation)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:a5cc7bb7872c0fa4f4c4ec6c78a1532ee" id="r_a5cc7bb7872c0fa4f4c4ec6c78a1532ee"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5cc7bb7872c0fa4f4c4ec6c78a1532ee">ShitVector2</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_GetLinearVelocity)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self)</td></tr>
+<tr class="memitem:ae77d018b815810526f7980b200d20ba3" id="r_ae77d018b815810526f7980b200d20ba3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae77d018b815810526f7980b200d20ba3">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_SetLinearVelocity)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:aba15820690b54c82ab5ca7767701e5d9" id="r_aba15820690b54c82ab5ca7767701e5d9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aba15820690b54c82ab5ca7767701e5d9">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_ApplyForce)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:a4f05dcdae7e1dc241d9be393164e284c" id="r_a4f05dcdae7e1dc241d9be393164e284c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4f05dcdae7e1dc241d9be393164e284c">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_ApplyForceToCenter)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:aa3bf47b9db594ef1e3e50ef88473234d" id="r_aa3bf47b9db594ef1e3e50ef88473234d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa3bf47b9db594ef1e3e50ef88473234d">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_ApplyImpulse)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memitem:a6bfeae8fdf607a6726484fb626760407" id="r_a6bfeae8fdf607a6726484fb626760407"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6bfeae8fdf607a6726484fb626760407">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *RigidBody_SetTransform)(<a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> self</td></tr>
+<tr class="memdesc:a6bfeae8fdf607a6726484fb626760407"><td class="mdescLeft">&#160;</td><td class="mdescRight">传送（直接驱动 Box2D 刚体；下一帧物理回写 Transform）。角度制。  <br /></td></tr>
+<tr class="memitem:ad349f28313722950dfc8ae0dadfe26a6" id="r_ad349f28313722950dfc8ae0dadfe26a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad349f28313722950dfc8ae0dadfe26a6">void</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Resource_SetAssetRoot)(const char *utf8Root)</td></tr>
+<tr class="memdesc:ad349f28313722950dfc8ae0dadfe26a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">设资产根目录（空串清除）。编辑器打开项目时指向项目根。  <br /></td></tr>
+<tr class="memitem:a877744d4f7806713364f43861b34c137" id="r_a877744d4f7806713364f43861b34c137"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a877744d4f7806713364f43861b34c137">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Resource_GetAssetRoot)(char *<a class="el" href="#abd91b1aab0a10c5027ca2eb5577f759f">buffer</a></td></tr>
+<tr class="memitem:a4ef7465c492fb488a80253ba3c36aeda" id="r_a4ef7465c492fb488a80253ba3c36aeda"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4ef7465c492fb488a80253ba3c36aeda">int32_t</a> (<a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *Resource_ResolvePath)(const char *<a class="el" href="#adb73c95e1e038bd6d752fd13ce5103a6">utf8Path</a></td></tr>
+<tr class="memdesc:a4ef7465c492fb488a80253ba3c36aeda"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析资产路径：绝对路径原样返回；相对路径先试资产根（存在才用）， 否则按进程 cwd 语义原样返回。写入调用方缓冲区。  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:acd6bbfd3f8e8a87e0580fb6624055703" id="r_acd6bbfd3f8e8a87e0580fb6624055703"><td class="memItemLeft"><a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#acd6bbfd3f8e8a87e0580fb6624055703">structSize</a></td></tr>
+<tr class="memdesc:acd6bbfd3f8e8a87e0580fb6624055703"><td class="mdescLeft">&#160;</td><td class="mdescRight">引擎构建本表时的 <span class="tt">sizeof(ShitApiTable)</span>。调用方拿它和自己的 <span class="tt">sizeof</span> 取较小值，就是"双方都认识的字段边界"。  <br /></td></tr>
+<tr class="memitem:a3c025bf742d5d5297483b9c134263eda" id="r_a3c025bf742d5d5297483b9c134263eda"><td class="memItemLeft"><a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3c025bf742d5d5297483b9c134263eda">abiVersion</a></td></tr>
+<tr class="memdesc:a3c025bf742d5d5297483b9c134263eda"><td class="mdescLeft">&#160;</td><td class="mdescRight">引擎的 <span class="tt"><a class="el" href="_shit_api_8h.html#ad3102a0490c5f0020568576fa6a8ae7d">SHIT_CAPI_ABI_VERSION</a></span>。不等于调用方的值时，调用方应 拒绝使用这张表（或至少降级到 structSize 交集内的函数）。  <br /></td></tr>
+<tr class="memitem:a0950c650a85618da2d4db27ed8962f4f" id="r_a0950c650a85618da2d4db27ed8962f4f"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a0950c650a85618da2d4db27ed8962f4f">utf8Message</a></td></tr>
+<tr class="memitem:a68821e929c51bc5932b46c41e4fd99a3" id="r_a68821e929c51bc5932b46c41e4fd99a3"><td class="memItemLeft"><a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a68821e929c51bc5932b46c41e4fd99a3">capacity</a></td></tr>
+<tr class="memitem:abd91b1aab0a10c5027ca2eb5577f759f" id="r_abd91b1aab0a10c5027ca2eb5577f759f"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#abd91b1aab0a10c5027ca2eb5577f759f">buffer</a></td></tr>
+<tr class="memitem:a68821e929c51bc5932b46c41e4fd99a3" id="r_a68821e929c51bc5932b46c41e4fd99a3"><td class="memItemLeft">char <a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a68821e929c51bc5932b46c41e4fd99a3">capacity</a></td></tr>
+<tr class="memitem:a41b7c4ba47c44a632d5903b1f1338ad0" id="r_a41b7c4ba47c44a632d5903b1f1338ad0"><td class="memItemLeft"><a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a41b7c4ba47c44a632d5903b1f1338ad0">priority</a></td></tr>
+<tr class="memitem:aa586f47f7e556ba22b9b3bd0feb08999" id="r_aa586f47f7e556ba22b9b3bd0feb08999"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aa586f47f7e556ba22b9b3bd0feb08999">utf8Name</a></td></tr>
+<tr class="memitem:a0574e8567ec5fdfa0e329766bb908bc3" id="r_a0574e8567ec5fdfa0e329766bb908bc3"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a0574e8567ec5fdfa0e329766bb908bc3">utf8Tag</a></td></tr>
+<tr class="memitem:add7b3d4241bc732cd2be86624b52b154" id="r_add7b3d4241bc732cd2be86624b52b154"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a>&#160;</td><td class="memItemRight"><a class="el" href="#add7b3d4241bc732cd2be86624b52b154">active</a></td></tr>
+<tr class="memitem:ad97c0200e4582e5bb270c0953759bf52" id="r_ad97c0200e4582e5bb270c0953759bf52"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad97c0200e4582e5bb270c0953759bf52">parent</a></td></tr>
+<tr class="memitem:a0b36358b1f7058dd8fac2804cc84b95f" id="r_a0b36358b1f7058dd8fac2804cc84b95f"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a0b36358b1f7058dd8fac2804cc84b95f">buffer</a></td></tr>
+<tr class="memitem:af99b510946e3d1d2e1f1680e5b965aee" id="r_af99b510946e3d1d2e1f1680e5b965aee"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> <a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#af99b510946e3d1d2e1f1680e5b965aee">capacity</a></td></tr>
+<tr class="memitem:ae1dbea83c95c23afa50bd0624023342a" id="r_ae1dbea83c95c23afa50bd0624023342a"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#ae1dbea83c95c23afa50bd0624023342a">typeName</a></td></tr>
+<tr class="memitem:acb082d90fc354fc7b432d1dc8df8e2b0" id="r_acb082d90fc354fc7b432d1dc8df8e2b0"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> *&#160;</td><td class="memItemRight"><a class="el" href="#acb082d90fc354fc7b432d1dc8df8e2b0">buffer</a></td></tr>
+<tr class="memitem:a754656b7290426b2fca6a47ef6dd6721" id="r_a754656b7290426b2fca6a47ef6dd6721"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> <a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a754656b7290426b2fca6a47ef6dd6721">capacity</a></td></tr>
+<tr class="memitem:af803810a9e0b0e030ad992bf2bbd0b38" id="r_af803810a9e0b0e030ad992bf2bbd0b38"><td class="memItemLeft"><a class="el" href="struct_shit_vector2.html">ShitVector2</a>&#160;</td><td class="memItemRight"><a class="el" href="#af803810a9e0b0e030ad992bf2bbd0b38">position</a></td></tr>
+<tr class="memitem:a92ad29e268fe3f79f3519ebceb553129" id="r_a92ad29e268fe3f79f3519ebceb553129"><td class="memItemLeft"><a class="el" href="struct_shit_vector2.html">ShitVector2</a>&#160;</td><td class="memItemRight"><a class="el" href="#a92ad29e268fe3f79f3519ebceb553129">scale</a></td></tr>
+<tr class="memitem:aa6a11f8f07bde2d8bb6416cf51199a20" id="r_aa6a11f8f07bde2d8bb6416cf51199a20"><td class="memItemLeft"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa6a11f8f07bde2d8bb6416cf51199a20">degrees</a></td></tr>
+<tr class="memitem:a627e527d3d551a14247ef265750462e7" id="r_a627e527d3d551a14247ef265750462e7"><td class="memItemLeft"><a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a627e527d3d551a14247ef265750462e7">zIndex</a></td></tr>
+<tr class="memitem:a4299ef554592f1728a247a561b846948" id="r_a4299ef554592f1728a247a561b846948"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4299ef554592f1728a247a561b846948">visible</a></td></tr>
+<tr class="memitem:adb73c95e1e038bd6d752fd13ce5103a6" id="r_adb73c95e1e038bd6d752fd13ce5103a6"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#adb73c95e1e038bd6d752fd13ce5103a6">utf8Path</a></td></tr>
+<tr class="memitem:adebd13977d7d09bf236984385205a51b" id="r_adebd13977d7d09bf236984385205a51b"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a>&#160;</td><td class="memItemRight"><a class="el" href="#adebd13977d7d09bf236984385205a51b">flipped</a></td></tr>
+<tr class="memitem:a016abda2855c77dcc1630f9d2f9f8d18" id="r_a016abda2855c77dcc1630f9d2f9f8d18"><td class="memItemLeft"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a>&#160;</td><td class="memItemRight"><a class="el" href="#a016abda2855c77dcc1630f9d2f9f8d18">volume</a></td></tr>
+<tr class="memitem:a05fdba71ce4086fe6d0c695d318c897c" id="r_a05fdba71ce4086fe6d0c695d318c897c"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a05fdba71ce4086fe6d0c695d318c897c">loop</a></td></tr>
+<tr class="memitem:a6bfcdf1829919fafdf844328ee652154" id="r_a6bfcdf1829919fafdf844328ee652154"><td class="memItemLeft"><a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6bfcdf1829919fafdf844328ee652154">bodyType</a></td></tr>
+<tr class="memitem:a1d28dec57cce925ad92342891bd71e7c" id="r_a1d28dec57cce925ad92342891bd71e7c"><td class="memItemLeft"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1d28dec57cce925ad92342891bd71e7c">scale</a></td></tr>
+<tr class="memitem:a99d817470e9063f458d39529c7c1724b" id="r_a99d817470e9063f458d39529c7c1724b"><td class="memItemLeft"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a>&#160;</td><td class="memItemRight"><a class="el" href="#a99d817470e9063f458d39529c7c1724b">damping</a></td></tr>
+<tr class="memitem:af72648907fee36c6918e82cbfcce71a1" id="r_af72648907fee36c6918e82cbfcce71a1"><td class="memItemLeft"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a>&#160;</td><td class="memItemRight"><a class="el" href="#af72648907fee36c6918e82cbfcce71a1">fixed</a></td></tr>
+<tr class="memitem:a5896c32b18f28b7e5b1d06caa23c4d15" id="r_a5896c32b18f28b7e5b1d06caa23c4d15"><td class="memItemLeft"><a class="el" href="struct_shit_vector2.html">ShitVector2</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5896c32b18f28b7e5b1d06caa23c4d15">velocity</a></td></tr>
+<tr class="memitem:a2729ac2307038302628fdf6e588ed412" id="r_a2729ac2307038302628fdf6e588ed412"><td class="memItemLeft"><a class="el" href="struct_shit_vector2.html">ShitVector2</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2729ac2307038302628fdf6e588ed412">force</a></td></tr>
+<tr class="memitem:a713acfeaae873d53bab3732c08363f31" id="r_a713acfeaae873d53bab3732c08363f31"><td class="memItemLeft"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> <a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a713acfeaae873d53bab3732c08363f31">wake</a></td></tr>
+<tr class="memitem:ac094f1c069976b35d8cb1584286d48e2" id="r_ac094f1c069976b35d8cb1584286d48e2"><td class="memItemLeft"><a class="el" href="struct_shit_vector2.html">ShitVector2</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac094f1c069976b35d8cb1584286d48e2">impulse</a></td></tr>
+<tr class="memitem:a18598f7bcf81008b2d6497a3c375f588" id="r_a18598f7bcf81008b2d6497a3c375f588"><td class="memItemLeft"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> <a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a>&#160;</td><td class="memItemRight"><a class="el" href="#a18598f7bcf81008b2d6497a3c375f588">rotationDegrees</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>引擎函数表。 </p>
+<p>成员命名规则：<span class="tt">&lt;组&gt;_&lt;动作&gt;</span>，组名与引擎里的类/概念同名。调用方写法： </p><pre class="fragment">ShitVector2 p = api-&gt;Transform_GetPosition(go);
+</pre><p>**所有成员都非 NULL**（引擎保证填满自己声明的那一份 structSize）。 调用方仍应按 <span class="tt"><a class="el" href="#acd6bbfd3f8e8a87e0580fb6624055703" title="引擎构建本表时的 sizeof(ShitApiTable)。调用方拿它和自己的 sizeof 取较小值，就是&quot;双方都认识的字段边界&quot;。">structSize</a></span> 判断成员是否存在——那是给"旧调用方 + 新引擎" 和"新调用方 + 旧引擎"两个方向的兼容用的。 </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ab8d3d0368f420cfdffdc4095ace08342" name="ab8d3d0368f420cfdffdc4095ace08342"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8d3d0368f420cfdffdc4095ace08342">&#9670;&#160;</a></span>double()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Time_GetTotalTime</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>引擎启动至今的总时长（秒）。 </p>
+
+</div>
+</div>
+<a id="a5c7dc30b0eb83c2cda5d893b931d750b" name="a5c7dc30b0eb83c2cda5d893b931d750b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c7dc30b0eb83c2cda5d893b931d750b">&#9670;&#160;</a></span>float() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_GetVolume</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>音量 0~1。 </p>
+
+</div>
+</div>
+<a id="a3b52b55138490f99fe4722a677c948b0" name="a3b52b55138490f99fe4722a677c948b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b52b55138490f99fe4722a677c948b0">&#9670;&#160;</a></span>float() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_GetAxis</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>轴值（-1 / 0 / 1）。轴名未配置返回 0。 </p>
+
+</div>
+</div>
+<a id="afeb353b622703ffbdbe23ed2bf323860" name="afeb353b622703ffbdbe23ed2bf323860"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeb353b622703ffbdbe23ed2bf323860">&#9670;&#160;</a></span>float() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_GetGravityScale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeeca2b11cf9793285b4f9a6aecc22d04" name="aeeca2b11cf9793285b4f9a6aecc22d04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeeca2b11cf9793285b4f9a6aecc22d04">&#9670;&#160;</a></span>float() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_GetLinearDamping</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4bb9c0d1a4b8255f96af9fdd2a17bd3a" name="a4bb9c0d1a4b8255f96af9fdd2a17bd3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">&#9670;&#160;</a></span>float() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Time_GetDeltaTime</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>上一帧耗时（秒）。语义与 C++ <span class="tt">Time::GetDeltaTime()</span> 一致（已钳制在 0.1s 内）。 </p>
+
+</div>
+</div>
+<a id="a18a86d8e918dbcb87d2ddc9ea4452de7" name="a18a86d8e918dbcb87d2ddc9ea4452de7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18a86d8e918dbcb87d2ddc9ea4452de7">&#9670;&#160;</a></span>float() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Transform_GetRotation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6a8127e7fedd25037b473e7943cdaec1" name="a6a8127e7fedd25037b473e7943cdaec1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a8127e7fedd25037b473e7943cdaec1">&#9670;&#160;</a></span>int32_t() <span class="overload">[1/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_GetAudioPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a791e678cda4410cc3e6690131258fcfc" name="a791e678cda4410cc3e6690131258fcfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a791e678cda4410cc3e6690131258fcfc">&#9670;&#160;</a></span>int32_t() <span class="overload">[2/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Component_GetTypeName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>组件类型名（写入调用方缓冲区）。 </p>
+
+</div>
+</div>
+<a id="a796d982b6c8f349d77d3b97a2440eef1" name="a796d982b6c8f349d77d3b97a2440eef1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a796d982b6c8f349d77d3b97a2440eef1">&#9670;&#160;</a></span>int32_t() <span class="overload">[3/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_GetChildren</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>枚举子物体句柄（两趟协议，同 <span class="tt">Scene_GetGameObjects</span>：查询总数 / 填缓冲区，返回总数）。 </p>
+<p>**顺序按 <span class="tt">m_children</span> 的向量序**，也就是添加顺序，跨调用稳定—— 与 <span class="tt">Scene_GetGameObjects</span> 的句柄升序不同。这里不排序是刻意的： 场景树面板要显示"添加顺序"，那也是 <span class="tt">setParent</span> 保持的顺序； 按 ID 排会让每次重新挂父都看起来像"子物体跳到了别处"。 </p>
+
+</div>
+</div>
+<a id="a2aa7f52a3d0246ae1b6533a19061b2c3" name="a2aa7f52a3d0246ae1b6533a19061b2c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2aa7f52a3d0246ae1b6533a19061b2c3">&#9670;&#160;</a></span>int32_t() <span class="overload">[4/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_GetComponents</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>枚举对象上的全部组件句柄（两趟协议，同 <span class="tt">Scene_GetGameObjects</span>）。 </p>
+<p>**顺序按稳定类型 ID 升序**（≈ 类型注册顺序），绝不是 <span class="tt">unordered_map</span> 的 遍历序——那个顺序会随 rehash 变化，取下标会得到随机结果。 排序在这里是必须的：调用方按"第 i 个组件"缓存索引时（编辑器检查器就 这么干），不稳定的顺序会让每次刷新都重新绑定一遍控件。 </p>
+
+</div>
+</div>
+<a id="af5c5f6cdc70cbaef75e0256d02e76814" name="af5c5f6cdc70cbaef75e0256d02e76814"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5c5f6cdc70cbaef75e0256d02e76814">&#9670;&#160;</a></span>int32_t() <span class="overload">[5/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_GetName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5e71efd781e07443251dbf9023db86d9" name="a5e71efd781e07443251dbf9023db86d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e71efd781e07443251dbf9023db86d9">&#9670;&#160;</a></span>int32_t() <span class="overload">[6/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_GetTag</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a657205dd403c0e559a392fa978808201" name="a657205dd403c0e559a392fa978808201"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a657205dd403c0e559a392fa978808201">&#9670;&#160;</a></span>int32_t() <span class="overload">[7/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Renderer_GetZIndex</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>渲染层级，值越大越靠上。非渲染组件返回 0 / no-op。 </p>
+
+</div>
+</div>
+<a id="a877744d4f7806713364f43861b34c137" name="a877744d4f7806713364f43861b34c137"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a877744d4f7806713364f43861b34c137">&#9670;&#160;</a></span>int32_t() <span class="overload">[8/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Resource_GetAssetRoot</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4ef7465c492fb488a80253ba3c36aeda" name="a4ef7465c492fb488a80253ba3c36aeda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ef7465c492fb488a80253ba3c36aeda">&#9670;&#160;</a></span>int32_t() <span class="overload">[9/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Resource_ResolvePath</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析资产路径：绝对路径原样返回；相对路径先试资产根（存在才用）， 否则按进程 cwd 语义原样返回。写入调用方缓冲区。 </p>
+<p>为什么需要它：脚本里写的 <span class="tt">"player.png"</span> 在编辑器和导出包里的解析 基准不同，若脚本自己拼路径，两处行为必然不一致。 </p>
+
+</div>
+</div>
+<a id="a7a453d4c2d10ba70c921e45851be944c" name="a7a453d4c2d10ba70c921e45851be944c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a453d4c2d10ba70c921e45851be944c">&#9670;&#160;</a></span>int32_t() <span class="overload">[10/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_GetBodyType</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a79fe38b440488fdfb86b3ee46e72acad" name="a79fe38b440488fdfb86b3ee46e72acad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79fe38b440488fdfb86b3ee46e72acad">&#9670;&#160;</a></span>int32_t() <span class="overload">[11/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_GetGameObjects</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>枚举当前场景的全部对象句柄（含"运行态已创建但本帧尚未并入正式容器"的延迟对象）。 </p>
+<p>语义与字符串输出函数同一套两趟协议：</p><ul>
+<li><span class="tt"><a class="el" href="#abd91b1aab0a10c5027ca2eb5577f759f">buffer</a> == NULL</span> 或 <span class="tt"><a class="el" href="#a68821e929c51bc5932b46c41e4fd99a3">capacity</a> == 0</span> → 仅查询总数；</li>
+<li>返回值为**总数**（可能大于 capacity）；</li>
+<li>只写入前 <span class="tt"><a class="el" href="#a68821e929c51bc5932b46c41e4fd99a3">capacity</a></span> 个，**不做部分元素截断**（句柄是定长值，没有 "半个元素"的问题，越界就不会被写）。</li>
+</ul>
+<p>为什么是"一次性填调用方缓冲区"而不是 <span class="tt">Count</span> + <span class="tt">At(index)</span>： 后者在每次 <span class="tt">At</span> 里都要重新定位第 index 个对象，全量枚举退化成 O(n²)。 对象数上千的场景（刷图游戏很常见）每帧枚举一次就是实打实的卡顿。</p>
+<p>为什么这个形状顺便解决了"边遍历边删"：缓冲区是**快照**。调用方拿到 一组句柄之后，即使循环体里销毁了其中某个对象，也只会让那个句柄变成 失效（后续调用返回中性值），不会踩到迭代器失效——那种写法在本项目的 C++ 侧崩过多次（见 AGENTS.md）。</p>
+<p>顺序：按对象创建顺序（即句柄升序），跨调用稳定。 </p>
+
+</div>
+</div>
+<a id="a6af6baae7f94463b92f45a6d78e70d49" name="a6af6baae7f94463b92f45a6d78e70d49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6af6baae7f94463b92f45a6d78e70d49">&#9670;&#160;</a></span>int32_t() <span class="overload">[12/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_GetName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>当前场景名（写入调用方缓冲区，返回完整长度）。 </p>
+
+</div>
+</div>
+<a id="a4ccd3c043bdcebe5be6ba476719d5408" name="a4ccd3c043bdcebe5be6ba476719d5408"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ccd3c043bdcebe5be6ba476719d5408">&#9670;&#160;</a></span>int32_t() <span class="overload">[13/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_GetSystemCount</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>枚举已注册系统的类型名（顺序 = 优先级顺序，即执行顺序）。 </p>
+<p>名字是不定长字符串，所以这里只能走"逐条按需取"的两趟协议： <span class="tt">Scene_GetSystemCount()</span> → 循环 <span class="tt">Scene_GetSystemNameAt(i, buf, cap)</span>。 系统数量是个位数（内置 3 个，插件通常再加 1~2 个），O(n²) 在这里 不构成问题；对象枚举则不同（见 <span class="tt">Scene_GetGameObjects</span> 的说明）。 </p>
+
+</div>
+</div>
+<a id="a7ea83cb4da3f3a21c37b76f070abf20c" name="a7ea83cb4da3f3a21c37b76f070abf20c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ea83cb4da3f3a21c37b76f070abf20c">&#9670;&#160;</a></span>int32_t() <span class="overload">[14/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_GetSystemNameAt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>第 index 个系统的类型名；越界或查询失败返回 0。 </p>
+
+</div>
+</div>
+<a id="aedad4267df1a7959224f355d4278ec79" name="aedad4267df1a7959224f355d4278ec79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedad4267df1a7959224f355d4278ec79">&#9670;&#160;</a></span>int32_t() <span class="overload">[15/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Sprite_GetTexturePath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>纹理路径（项目内相对路径）。 </p>
+
+</div>
+</div>
+<a id="aab8f002fe4921ffe280c5e41ce5360ee" name="aab8f002fe4921ffe280c5e41ce5360ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab8f002fe4921ffe280c5e41ce5360ee">&#9670;&#160;</a></span>int32_t() <span class="overload">[16/16]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Time_GetTargetFps</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>目标帧率上限（0 = 不限）。 </p>
+
+</div>
+</div>
+<a id="aab7fed625fbaa8a72989b2e305be048f" name="aab7fed625fbaa8a72989b2e305be048f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab7fed625fbaa8a72989b2e305be048f">&#9670;&#160;</a></span>ShitBool() <span class="overload">[1/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_IsLoop</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6be4a5089ad79b09afe674bf59014540" name="a6be4a5089ad79b09afe674bf59014540"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6be4a5089ad79b09afe674bf59014540">&#9670;&#160;</a></span>ShitBool() <span class="overload">[2/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Component_IsAlive</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>组件是否存活（所属对象未销毁、组件未被移除）。 </p>
+
+</div>
+</div>
+<a id="a44344eb8b30996516d653cfd7d59064f" name="a44344eb8b30996516d653cfd7d59064f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44344eb8b30996516d653cfd7d59064f">&#9670;&#160;</a></span>ShitBool() <span class="overload">[3/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_HasComponent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a717281b1ae8e6f08fdec09abd7f42db3" name="a717281b1ae8e6f08fdec09abd7f42db3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a717281b1ae8e6f08fdec09abd7f42db3">&#9670;&#160;</a></span>ShitBool() <span class="overload">[4/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_IsActive</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>自身启用标志（不含父链）。 </p>
+
+</div>
+</div>
+<a id="ade4b01db3275d2f7fdd7aca05b5dda07" name="ade4b01db3275d2f7fdd7aca05b5dda07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade4b01db3275d2f7fdd7aca05b5dda07">&#9670;&#160;</a></span>ShitBool() <span class="overload">[5/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_IsActiveInHierarchy</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>层级生效状态（自身与所有祖先都启用）。 </p>
+
+</div>
+</div>
+<a id="aa0c831f4d6c3e028d29c74533e3ed662" name="aa0c831f4d6c3e028d29c74533e3ed662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0c831f4d6c3e028d29c74533e3ed662">&#9670;&#160;</a></span>ShitBool() <span class="overload">[6/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_IsAlive</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>对象是否仍然存活。已标记销毁但引擎尚未清理时**仍返回真**（与 C++ 语义一致）。 </p>
+
+</div>
+</div>
+<a id="a9c9c16e7d0523c16a5acacf0a21e5ebc" name="a9c9c16e7d0523c16a5acacf0a21e5ebc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c9c16e7d0523c16a5acacf0a21e5ebc">&#9670;&#160;</a></span>ShitBool() <span class="overload">[7/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_RemoveComponent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>移除组件。成功返回非 0。 </p>
+
+</div>
+</div>
+<a id="ae3e9c5c4c0a36f27434b48a4fd6b0496" name="ae3e9c5c4c0a36f27434b48a4fd6b0496"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3e9c5c4c0a36f27434b48a4fd6b0496">&#9670;&#160;</a></span>ShitBool() <span class="overload">[8/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsActionDown</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3ae3dd013d5232e88158773b1b4dc4cf" name="a3ae3dd013d5232e88158773b1b4dc4cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ae3dd013d5232e88158773b1b4dc4cf">&#9670;&#160;</a></span>ShitBool() <span class="overload">[9/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsActionPressed</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aafd30b17ddfe828b08c5c65403a40d70" name="aafd30b17ddfe828b08c5c65403a40d70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafd30b17ddfe828b08c5c65403a40d70">&#9670;&#160;</a></span>ShitBool() <span class="overload">[10/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsActionReleased</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a390e0d3618ff57072eceb08d31430e24" name="a390e0d3618ff57072eceb08d31430e24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a390e0d3618ff57072eceb08d31430e24">&#9670;&#160;</a></span>ShitBool() <span class="overload">[11/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsKeyDown</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a343d416fb8c1b3baa11947d56b18450a" name="a343d416fb8c1b3baa11947d56b18450a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a343d416fb8c1b3baa11947d56b18450a">&#9670;&#160;</a></span>ShitBool() <span class="overload">[12/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsKeyPressed</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac768bfcad0e745ef0b53f66ee0c0e310" name="ac768bfcad0e745ef0b53f66ee0c0e310"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac768bfcad0e745ef0b53f66ee0c0e310">&#9670;&#160;</a></span>ShitBool() <span class="overload">[13/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsKeyReleased</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae1eb7ee255ba4a3ea23a823f686b4edb" name="ae1eb7ee255ba4a3ea23a823f686b4edb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1eb7ee255ba4a3ea23a823f686b4edb">&#9670;&#160;</a></span>ShitBool() <span class="overload">[14/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsMouseButtonDown</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b141d5f1a00160308cce9b54be1e0db" name="a1b141d5f1a00160308cce9b54be1e0db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b141d5f1a00160308cce9b54be1e0db">&#9670;&#160;</a></span>ShitBool() <span class="overload">[15/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsMouseButtonPressed</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaaaa647fac796b01e43c080222e19e9c" name="aaaaa647fac796b01e43c080222e19e9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaaa647fac796b01e43c080222e19e9c">&#9670;&#160;</a></span>ShitBool() <span class="overload">[16/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_IsMouseButtonReleased</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a13702c5f0b3b0f6ed111c657dee78b31" name="a13702c5f0b3b0f6ed111c657dee78b31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13702c5f0b3b0f6ed111c657dee78b31">&#9670;&#160;</a></span>ShitBool() <span class="overload">[17/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Renderer_IsVisible</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff7f79c69f1d502b68bb48e8abfa6962" name="aff7f79c69f1d502b68bb48e8abfa6962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff7f79c69f1d502b68bb48e8abfa6962">&#9670;&#160;</a></span>ShitBool() <span class="overload">[18/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_HasValidBody</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>物理体是否已创建（组件顺序不定时可能为假，物理 API 调用前会自愈补建）。 </p>
+
+</div>
+</div>
+<a id="ac543b20677569d1290162b3053dfeea4" name="ac543b20677569d1290162b3053dfeea4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac543b20677569d1290162b3053dfeea4">&#9670;&#160;</a></span>ShitBool() <span class="overload">[19/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_IsFixedRotation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3d0aa1228ffbb0489be69e15ca47fb56" name="a3d0aa1228ffbb0489be69e15ca47fb56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d0aa1228ffbb0489be69e15ca47fb56">&#9670;&#160;</a></span>ShitBool() <span class="overload">[20/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_LoadFromFile</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>从 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 文件加载并替换当前场景。成功返回非 0。 </p>
+
+</div>
+</div>
+<a id="aae89ecb8502e68bfbf36bba07eda90dd" name="aae89ecb8502e68bfbf36bba07eda90dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae89ecb8502e68bfbf36bba07eda90dd">&#9670;&#160;</a></span>ShitBool() <span class="overload">[21/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_RegisterSystem</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>按类型名注册系统（幂等）。成功返回非 0。 </p>
+
+</div>
+</div>
+<a id="a36bcb46faee37ad276096f88a8ec8941" name="a36bcb46faee37ad276096f88a8ec8941"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36bcb46faee37ad276096f88a8ec8941">&#9670;&#160;</a></span>ShitBool() <span class="overload">[22/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Sprite_IsFlipped</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>是否水平翻转。 </p>
+
+</div>
+</div>
+<a id="a98944c3eea726f11abb37c8444546cce" name="a98944c3eea726f11abb37c8444546cce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98944c3eea726f11abb37c8444546cce">&#9670;&#160;</a></span>ShitComponent() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_AddComponent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加组件并返回句柄；已存在同类型时返回已有的；失败（类型未注册/抽象）返回 0。 </p>
+
+</div>
+</div>
+<a id="af0cefb32af957e5ba056fa1dc1ce5b03" name="af0cefb32af957e5ba056fa1dc1ce5b03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0cefb32af957e5ba056fa1dc1ce5b03">&#9670;&#160;</a></span>ShitComponent() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_GetComponent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取组件句柄；不存在返回 0。 </p>
+
+</div>
+</div>
+<a id="a85685bae998ea2e17dd3fcac2595cba8" name="a85685bae998ea2e17dd3fcac2595cba8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85685bae998ea2e17dd3fcac2595cba8">&#9670;&#160;</a></span>ShitGameObject() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Component_GetOwner</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>组件所属对象句柄；无效返回 0。 </p>
+
+</div>
+</div>
+<a id="abf9c85b27b7871a312b54e581b49e1a8" name="abf9c85b27b7871a312b54e581b49e1a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf9c85b27b7871a312b54e581b49e1a8">&#9670;&#160;</a></span>ShitGameObject() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_GetParent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a021260d7230fb40249e751f5149bf4ac" name="a021260d7230fb40249e751f5149bf4ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a021260d7230fb40249e751f5149bf4ac">&#9670;&#160;</a></span>ShitGameObject() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_CreateGameObject</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建对象；失败返回 0。运行态走延迟添加（帧末才进正式容器）。 </p>
+
+</div>
+</div>
+<a id="a21e4643641fe8a1ef40fcd08cce86915" name="a21e4643641fe8a1ef40fcd08cce86915"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21e4643641fe8a1ef40fcd08cce86915">&#9670;&#160;</a></span>ShitGameObject() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_FindGameObject</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>按名查找对象；找不到返回 0。同名多个时返回**创建最早**的那个。 </p>
+
+</div>
+</div>
+<a id="ad7d91924f865aa4d7fe3378037f19a6e" name="ad7d91924f865aa4d7fe3378037f19a6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7d91924f865aa4d7fe3378037f19a6e">&#9670;&#160;</a></span>ShitVector2() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_GetMousePosition</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>鼠标位置（逻辑坐标，已按 letterbox 从窗口坐标换算）。 </p>
+
+</div>
+</div>
+<a id="addb4d48f5ee817b2376fb693c9bddfc6" name="addb4d48f5ee817b2376fb693c9bddfc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addb4d48f5ee817b2376fb693c9bddfc6">&#9670;&#160;</a></span>ShitVector2() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Input_GetMouseScroll</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>本帧滚轮增量。 </p>
+
+</div>
+</div>
+<a id="a5cc7bb7872c0fa4f4c4ec6c78a1532ee" name="a5cc7bb7872c0fa4f4c4ec6c78a1532ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cc7bb7872c0fa4f4c4ec6c78a1532ee">&#9670;&#160;</a></span>ShitVector2() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_GetLinearVelocity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6388713451378bc7ba04c85d1cb3fd9" name="af6388713451378bc7ba04c85d1cb3fd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6388713451378bc7ba04c85d1cb3fd9">&#9670;&#160;</a></span>ShitVector2() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Transform_GetPosition</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3b0b1b0557bc61c4786b82940da745b5" name="a3b0b1b0557bc61c4786b82940da745b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b0b1b0557bc61c4786b82940da745b5">&#9670;&#160;</a></span>ShitVector2() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Transform_GetScale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a75e672bb4e6b7301afd955986feb877c" name="a75e672bb4e6b7301afd955986feb877c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75e672bb4e6b7301afd955986feb877c">&#9670;&#160;</a></span>uint32_t()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Component_GetTypeId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>组件稳定类型 ID（跨语言身份，<span class="tt">0</span> = 未挂载）。 </p>
+
+</div>
+</div>
+<a id="a9d72fda808ae9b4ab1724f5d542895fb" name="a9d72fda808ae9b4ab1724f5d542895fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d72fda808ae9b4ab1724f5d542895fb">&#9670;&#160;</a></span>uint64_t()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_GetGeneration</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>场景结构代数：任何对象/组件增删、改名、改父、改启用态都会递增。 </p>
+
+</div>
+</div>
+<a id="ab1ab97a3faa57e18c8899a444b839c00" name="ab1ab97a3faa57e18c8899a444b839c00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1ab97a3faa57e18c8899a444b839c00">&#9670;&#160;</a></span>void() <span class="overload">[1/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_Pause</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad353948b92c88d2a55411057d6ac3661" name="ad353948b92c88d2a55411057d6ac3661"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad353948b92c88d2a55411057d6ac3661">&#9670;&#160;</a></span>void() <span class="overload">[2/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_Play</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aec4a1ea220cf58e82ef2d265d5495034" name="aec4a1ea220cf58e82ef2d265d5495034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec4a1ea220cf58e82ef2d265d5495034">&#9670;&#160;</a></span>void() <span class="overload">[3/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_SetAudioPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a47d14e9b60e5db5a58d688ef076b559d" name="a47d14e9b60e5db5a58d688ef076b559d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47d14e9b60e5db5a58d688ef076b559d">&#9670;&#160;</a></span>void() <span class="overload">[4/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_SetLoop</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afc639c8fa57329e2b4e40c551d6e8813" name="afc639c8fa57329e2b4e40c551d6e8813"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc639c8fa57329e2b4e40c551d6e8813">&#9670;&#160;</a></span>void() <span class="overload">[5/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_SetVolume</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af2eda22931574b3ace724e9cb9507b8a" name="af2eda22931574b3ace724e9cb9507b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2eda22931574b3ace724e9cb9507b8a">&#9670;&#160;</a></span>void() <span class="overload">[6/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>AudioSource_Stop</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a254ae007279ec307e25bce435065b751" name="a254ae007279ec307e25bce435065b751"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a254ae007279ec307e25bce435065b751">&#9670;&#160;</a></span>void() <span class="overload">[7/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_Destroy</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>标记销毁（帧末由引擎统一清理）。级联标记所有子物体。 </p>
+
+</div>
+</div>
+<a id="a4f924fae6f6a4ccdca6b9af27c9cf220" name="a4f924fae6f6a4ccdca6b9af27c9cf220"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f924fae6f6a4ccdca6b9af27c9cf220">&#9670;&#160;</a></span>void() <span class="overload">[8/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_SetActive</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设自身启用标志（Unity 语义：父失活子随失活）。 </p>
+
+</div>
+</div>
+<a id="a4276da9681744e60cffa0d407d174a90" name="a4276da9681744e60cffa0d407d174a90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4276da9681744e60cffa0d407d174a90">&#9670;&#160;</a></span>void() <span class="overload">[9/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_SetName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a87b056a2fc767c445a57cdef040131e8" name="a87b056a2fc767c445a57cdef040131e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87b056a2fc767c445a57cdef040131e8">&#9670;&#160;</a></span>void() <span class="overload">[10/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_SetParent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设父物体（0 = 解除父子关系）。跨场景/成环会被拒绝并打 WARN。 </p>
+
+</div>
+</div>
+<a id="afbaa0b70c41108b6c5c6b05685333e24" name="afbaa0b70c41108b6c5c6b05685333e24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbaa0b70c41108b6c5c6b05685333e24">&#9670;&#160;</a></span>void() <span class="overload">[11/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>GameObject_SetTag</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa4a2f042fc400d650eb1964f38f5f71" name="aaa4a2f042fc400d650eb1964f38f5f71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa4a2f042fc400d650eb1964f38f5f71">&#9670;&#160;</a></span>void() <span class="overload">[12/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Log_Write</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写一条日志。<span class="tt"><a class="el" href="#a0950c650a85618da2d4db27ed8962f4f">utf8Message</a></span> 为 NUL 结尾 UTF-8；<span class="tt">level</span> 越界按 INFO 处理。 </p>
+
+</div>
+</div>
+<a id="a95ff60594198bab61c01244f048c49dc" name="a95ff60594198bab61c01244f048c49dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95ff60594198bab61c01244f048c49dc">&#9670;&#160;</a></span>void() <span class="overload">[13/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Renderer_SetVisible</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20602403e48f87ad7e5afa674f128552" name="a20602403e48f87ad7e5afa674f128552"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20602403e48f87ad7e5afa674f128552">&#9670;&#160;</a></span>void() <span class="overload">[14/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Renderer_SetZIndex</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad349f28313722950dfc8ae0dadfe26a6" name="ad349f28313722950dfc8ae0dadfe26a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad349f28313722950dfc8ae0dadfe26a6">&#9670;&#160;</a></span>void() <span class="overload">[15/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Resource_SetAssetRoot</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设资产根目录（空串清除）。编辑器打开项目时指向项目根。 </p>
+
+</div>
+</div>
+<a id="aba15820690b54c82ab5ca7767701e5d9" name="aba15820690b54c82ab5ca7767701e5d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba15820690b54c82ab5ca7767701e5d9">&#9670;&#160;</a></span>void() <span class="overload">[16/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_ApplyForce</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4f05dcdae7e1dc241d9be393164e284c" name="a4f05dcdae7e1dc241d9be393164e284c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f05dcdae7e1dc241d9be393164e284c">&#9670;&#160;</a></span>void() <span class="overload">[17/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_ApplyForceToCenter</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa3bf47b9db594ef1e3e50ef88473234d" name="aa3bf47b9db594ef1e3e50ef88473234d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3bf47b9db594ef1e3e50ef88473234d">&#9670;&#160;</a></span>void() <span class="overload">[18/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_ApplyImpulse</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a22a22b4c02373ba149a10cc284c2ac66" name="a22a22b4c02373ba149a10cc284c2ac66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22a22b4c02373ba149a10cc284c2ac66">&#9670;&#160;</a></span>void() <span class="overload">[19/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_SetBodyType</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7025b4c09f0f1538c921b13a2b056bff" name="a7025b4c09f0f1538c921b13a2b056bff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7025b4c09f0f1538c921b13a2b056bff">&#9670;&#160;</a></span>void() <span class="overload">[20/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_SetFixedRotation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab9602f2b065b2aaec1e660210fa22378" name="ab9602f2b065b2aaec1e660210fa22378"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9602f2b065b2aaec1e660210fa22378">&#9670;&#160;</a></span>void() <span class="overload">[21/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_SetGravityScale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5a2acaabbf14a4223980f392a2089de7" name="a5a2acaabbf14a4223980f392a2089de7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a2acaabbf14a4223980f392a2089de7">&#9670;&#160;</a></span>void() <span class="overload">[22/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_SetLinearDamping</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae77d018b815810526f7980b200d20ba3" name="ae77d018b815810526f7980b200d20ba3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae77d018b815810526f7980b200d20ba3">&#9670;&#160;</a></span>void() <span class="overload">[23/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_SetLinearVelocity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6bfeae8fdf607a6726484fb626760407" name="a6bfeae8fdf607a6726484fb626760407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bfeae8fdf607a6726484fb626760407">&#9670;&#160;</a></span>void() <span class="overload">[24/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>RigidBody_SetTransform</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>传送（直接驱动 Box2D 刚体；下一帧物理回写 Transform）。角度制。 </p>
+
+</div>
+</div>
+<a id="a4cc6bd63dbbd6353f6a36a43cc3fea4f" name="a4cc6bd63dbbd6353f6a36a43cc3fea4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cc6bd63dbbd6353f6a36a43cc3fea4f">&#9670;&#160;</a></span>void() <span class="overload">[25/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_SetSystemPriority</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>调整系统优先级（下一帧生效）。 </p>
+
+</div>
+</div>
+<a id="a43efd8df6f3b8e1151b2240f721b8b20" name="a43efd8df6f3b8e1151b2240f721b8b20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43efd8df6f3b8e1151b2240f721b8b20">&#9670;&#160;</a></span>void() <span class="overload">[26/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Scene_UnregisterSystem</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>按类型名延迟移除系统。 </p>
+
+</div>
+</div>
+<a id="aa591dd5a5b40bcae555c3fc60999e391" name="aa591dd5a5b40bcae555c3fc60999e391"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa591dd5a5b40bcae555c3fc60999e391">&#9670;&#160;</a></span>void() <span class="overload">[27/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Sprite_SetFlipped</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a610e139524be1e0916249678b5b45a72" name="a610e139524be1e0916249678b5b45a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a610e139524be1e0916249678b5b45a72">&#9670;&#160;</a></span>void() <span class="overload">[28/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Sprite_SetTexturePath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设纹理路径并**立即尝试加载**（失败打 WARN，路径仍会被记住）。 </p>
+
+</div>
+</div>
+<a id="a3b7abb09b64e1d02dddc93987c44f921" name="a3b7abb09b64e1d02dddc93987c44f921"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b7abb09b64e1d02dddc93987c44f921">&#9670;&#160;</a></span>void() <span class="overload">[29/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Time_SetTargetFps</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设帧率上限（0 = 不限）。 </p>
+
+</div>
+</div>
+<a id="a44f2a49c9d0b5371435bc1a18c9f4fdd" name="a44f2a49c9d0b5371435bc1a18c9f4fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44f2a49c9d0b5371435bc1a18c9f4fdd">&#9670;&#160;</a></span>void() <span class="overload">[30/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Transform_SetPosition</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acae6d673720e146ee4122e4c1b58b859" name="acae6d673720e146ee4122e4c1b58b859"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acae6d673720e146ee4122e4c1b58b859">&#9670;&#160;</a></span>void() <span class="overload">[31/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Transform_SetRotation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a45a7145ae0936220ff0d8a5ccbb1abaf" name="a45a7145ae0936220ff0d8a5ccbb1abaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45a7145ae0936220ff0d8a5ccbb1abaf">&#9670;&#160;</a></span>void() <span class="overload">[32/32]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_api_8h.html#a4900a1c0dd0191eb03a032e37a2bbf10">SHIT_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Transform_SetScale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+<a id="a3c025bf742d5d5297483b9c134263eda" name="a3c025bf742d5d5297483b9c134263eda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c025bf742d5d5297483b9c134263eda">&#9670;&#160;</a></span>abiVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a> abiVersion</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>引擎的 <span class="tt"><a class="el" href="_shit_api_8h.html#ad3102a0490c5f0020568576fa6a8ae7d">SHIT_CAPI_ABI_VERSION</a></span>。不等于调用方的值时，调用方应 拒绝使用这张表（或至少降级到 structSize 交集内的函数）。 </p>
+
+</div>
+</div>
+<a id="add7b3d4241bc732cd2be86624b52b154" name="add7b3d4241bc732cd2be86624b52b154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add7b3d4241bc732cd2be86624b52b154">&#9670;&#160;</a></span>active</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> active</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6bfcdf1829919fafdf844328ee652154" name="a6bfcdf1829919fafdf844328ee652154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bfcdf1829919fafdf844328ee652154">&#9670;&#160;</a></span>bodyType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> bodyType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acb082d90fc354fc7b432d1dc8df8e2b0" name="acb082d90fc354fc7b432d1dc8df8e2b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb082d90fc354fc7b432d1dc8df8e2b0">&#9670;&#160;</a></span>buffer <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a>* buffer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0b36358b1f7058dd8fac2804cc84b95f" name="a0b36358b1f7058dd8fac2804cc84b95f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b36358b1f7058dd8fac2804cc84b95f">&#9670;&#160;</a></span>buffer <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a>* buffer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abd91b1aab0a10c5027ca2eb5577f759f" name="abd91b1aab0a10c5027ca2eb5577f759f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd91b1aab0a10c5027ca2eb5577f759f">&#9670;&#160;</a></span>buffer <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char * buffer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a754656b7290426b2fca6a47ef6dd6721" name="a754656b7290426b2fca6a47ef6dd6721"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a754656b7290426b2fca6a47ef6dd6721">&#9670;&#160;</a></span>capacity <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a42801de63b328702c754784e580c0504">ShitComponent</a> <a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a> capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af99b510946e3d1d2e1f1680e5b965aee" name="af99b510946e3d1d2e1f1680e5b965aee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af99b510946e3d1d2e1f1680e5b965aee">&#9670;&#160;</a></span>capacity <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> <a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a> capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68821e929c51bc5932b46c41e4fd99a3" name="a68821e929c51bc5932b46c41e4fd99a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68821e929c51bc5932b46c41e4fd99a3">&#9670;&#160;</a></span>capacity <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char <a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a> capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68821e929c51bc5932b46c41e4fd99a3" name="a68821e929c51bc5932b46c41e4fd99a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68821e929c51bc5932b46c41e4fd99a3">&#9670;&#160;</a></span>capacity <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char <a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a> capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a99d817470e9063f458d39529c7c1724b" name="a99d817470e9063f458d39529c7c1724b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99d817470e9063f458d39529c7c1724b">&#9670;&#160;</a></span>damping</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a> damping</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa6a11f8f07bde2d8bb6416cf51199a20" name="aa6a11f8f07bde2d8bb6416cf51199a20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6a11f8f07bde2d8bb6416cf51199a20">&#9670;&#160;</a></span>degrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a> degrees</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af72648907fee36c6918e82cbfcce71a1" name="af72648907fee36c6918e82cbfcce71a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af72648907fee36c6918e82cbfcce71a1">&#9670;&#160;</a></span>fixed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> fixed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adebd13977d7d09bf236984385205a51b" name="adebd13977d7d09bf236984385205a51b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adebd13977d7d09bf236984385205a51b">&#9670;&#160;</a></span>flipped</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> flipped</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2729ac2307038302628fdf6e588ed412" name="a2729ac2307038302628fdf6e588ed412"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2729ac2307038302628fdf6e588ed412">&#9670;&#160;</a></span>force</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> force</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac094f1c069976b35d8cb1584286d48e2" name="ac094f1c069976b35d8cb1584286d48e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac094f1c069976b35d8cb1584286d48e2">&#9670;&#160;</a></span>impulse</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> impulse</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a05fdba71ce4086fe6d0c695d318c897c" name="a05fdba71ce4086fe6d0c695d318c897c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05fdba71ce4086fe6d0c695d318c897c">&#9670;&#160;</a></span>loop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> loop</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad97c0200e4582e5bb270c0953759bf52" name="ad97c0200e4582e5bb270c0953759bf52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad97c0200e4582e5bb270c0953759bf52">&#9670;&#160;</a></span>parent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a> parent</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af803810a9e0b0e030ad992bf2bbd0b38" name="af803810a9e0b0e030ad992bf2bbd0b38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af803810a9e0b0e030ad992bf2bbd0b38">&#9670;&#160;</a></span>position</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> position</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a41b7c4ba47c44a632d5903b1f1338ad0" name="a41b7c4ba47c44a632d5903b1f1338ad0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41b7c4ba47c44a632d5903b1f1338ad0">&#9670;&#160;</a></span>priority</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> priority</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a18598f7bcf81008b2d6497a3c375f588" name="a18598f7bcf81008b2d6497a3c375f588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18598f7bcf81008b2d6497a3c375f588">&#9670;&#160;</a></span>rotationDegrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> <a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a> rotationDegrees</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d28dec57cce925ad92342891bd71e7c" name="a1d28dec57cce925ad92342891bd71e7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d28dec57cce925ad92342891bd71e7c">&#9670;&#160;</a></span>scale <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a> scale</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a92ad29e268fe3f79f3519ebceb553129" name="a92ad29e268fe3f79f3519ebceb553129"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92ad29e268fe3f79f3519ebceb553129">&#9670;&#160;</a></span>scale <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> scale</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd6bbfd3f8e8a87e0580fb6624055703" name="acd6bbfd3f8e8a87e0580fb6624055703"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd6bbfd3f8e8a87e0580fb6624055703">&#9670;&#160;</a></span>structSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a75e672bb4e6b7301afd955986feb877c">uint32_t</a> structSize</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>引擎构建本表时的 <span class="tt">sizeof(ShitApiTable)</span>。调用方拿它和自己的 <span class="tt">sizeof</span> 取较小值，就是"双方都认识的字段边界"。 </p>
+
+</div>
+</div>
+<a id="ae1dbea83c95c23afa50bd0624023342a" name="ae1dbea83c95c23afa50bd0624023342a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1dbea83c95c23afa50bd0624023342a">&#9670;&#160;</a></span>typeName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * typeName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0950c650a85618da2d4db27ed8962f4f" name="a0950c650a85618da2d4db27ed8962f4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0950c650a85618da2d4db27ed8962f4f">&#9670;&#160;</a></span>utf8Message</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* utf8Message</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa586f47f7e556ba22b9b3bd0feb08999" name="aa586f47f7e556ba22b9b3bd0feb08999"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa586f47f7e556ba22b9b3bd0feb08999">&#9670;&#160;</a></span>utf8Name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* utf8Name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adb73c95e1e038bd6d752fd13ce5103a6" name="adb73c95e1e038bd6d752fd13ce5103a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb73c95e1e038bd6d752fd13ce5103a6">&#9670;&#160;</a></span>utf8Path</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * utf8Path</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0574e8567ec5fdfa0e329766bb908bc3" name="a0574e8567ec5fdfa0e329766bb908bc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0574e8567ec5fdfa0e329766bb908bc3">&#9670;&#160;</a></span>utf8Tag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* utf8Tag</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5896c32b18f28b7e5b1d06caa23c4d15" name="a5896c32b18f28b7e5b1d06caa23c4d15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5896c32b18f28b7e5b1d06caa23c4d15">&#9670;&#160;</a></span>velocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> velocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4299ef554592f1728a247a561b846948" name="a4299ef554592f1728a247a561b846948"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4299ef554592f1728a247a561b846948">&#9670;&#160;</a></span>visible</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> visible</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a016abda2855c77dcc1630f9d2f9f8d18" name="a016abda2855c77dcc1630f9d2f9f8d18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a016abda2855c77dcc1630f9d2f9f8d18">&#9670;&#160;</a></span>volume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4bb9c0d1a4b8255f96af9fdd2a17bd3a">float</a> volume</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a713acfeaae873d53bab3732c08363f31" name="a713acfeaae873d53bab3732c08363f31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a713acfeaae873d53bab3732c08363f31">&#9670;&#160;</a></span>wake</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_vector2.html">ShitVector2</a> <a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> wake</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a627e527d3d551a14247ef265750462e7" name="a627e527d3d551a14247ef265750462e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a627e527d3d551a14247ef265750462e7">&#9670;&#160;</a></span>zIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab8f002fe4921ffe280c5e41ce5360ee">int32_t</a> zIndex</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>include/ShitEngine/CApi/<a class="el" href="_shit_api_8h_source.html">ShitApi.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_shit_api_table.html">ShitApiTable</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

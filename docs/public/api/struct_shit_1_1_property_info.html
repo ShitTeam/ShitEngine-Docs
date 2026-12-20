@@ -171,6 +171,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_shit_1_
 
 <p><code>#include &lt;<a class="el" href="_type_info_8h_source.html">TypeInfo.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a85e799a990b59dd38f79cd2021e6d9c4" id="r_a85e799a990b59dd38f79cd2021e6d9c4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a85e799a990b59dd38f79cd2021e6d9c4">isWritable</a> () const</td></tr>
+<tr class="memdesc:a85e799a990b59dd38f79cd2021e6d9c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否有 setter（只读属性无法恢复，不落盘）  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:a9b45b3e13bd9167aab02e17e08916231" id="r_a9b45b3e13bd9167aab02e17e08916231"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a9b45b3e13bd9167aab02e17e08916231">name</a></td></tr>
@@ -186,10 +191,40 @@ Public 属性</h2></td></tr>
 <tr class="memitem:abb11932dcd97931279b28bccbce349ae" id="r_abb11932dcd97931279b28bccbce349ae"><td class="memItemLeft">std::function&lt; void(void *, const void *)&gt;&#160;</td><td class="memItemRight"><a class="el" href="#abb11932dcd97931279b28bccbce349ae">setter</a></td></tr>
 <tr class="memdesc:abb11932dcd97931279b28bccbce349ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">setter 调用器：(obj, value) 写入值  <br /></td></tr>
 <tr class="memitem:ae798b5109d23cfc98128b29520eef49d" id="r_ae798b5109d23cfc98128b29520eef49d"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_shit_1_1_field_meta.html">FieldMeta</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae798b5109d23cfc98128b29520eef49d">meta</a></td></tr>
+<tr class="memitem:aed1e02b393ba1389dace7678736e198f" id="r_aed1e02b393ba1389dace7678736e198f"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#aed1e02b393ba1389dace7678736e198f">kind</a> = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td></tr>
+<tr class="memdesc:aed1e02b393ba1389dace7678736e198f"><td class="mdescLeft">&#160;</td><td class="mdescRight">属性语义类别（Phase 1.4：属性与字段共用同一套 JSON 编解码）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>属性信息（由 SHIT_PROPERTY 生成，getter/setter 对） </p>
-</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a85e799a990b59dd38f79cd2021e6d9c4" name="a85e799a990b59dd38f79cd2021e6d9c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85e799a990b59dd38f79cd2021e6d9c4">&#9670;&#160;</a></span>isWritable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isWritable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否有 setter（只读属性无法恢复，不落盘） </p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
 <a id="ad0e6e44a6226846a8e426313b9cd46cc" name="ad0e6e44a6226846a8e426313b9cd46cc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad0e6e44a6226846a8e426313b9cd46cc">&#9670;&#160;</a></span>getter</h2>
 
@@ -219,6 +254,23 @@ Public 属性</h2></td></tr>
 </div><div class="memdoc">
 
 <p>getter 方法名 </p>
+
+</div>
+</div>
+<a id="aed1e02b393ba1389dace7678736e198f" name="aed1e02b393ba1389dace7678736e198f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed1e02b393ba1389dace7678736e198f">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>属性语义类别（Phase 1.4：属性与字段共用同一套 JSON 编解码） </p>
+<p>此前 <span class="tt">Prefab.cpp</span> 为属性单独维护了第二份类型白名单 （<span class="tt">propertyToJson</span> / <span class="tt">propertyFromJson</span>），字段这边改了属性那边会漏。 有了 <span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="属性语义类别（Phase 1.4：属性与字段共用同一套 JSON 编解码）">kind</a></span> 后属性走 <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span> 通道，第二份白名单被删除。 </p>
 
 </div>
 </div>

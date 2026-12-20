@@ -187,14 +187,25 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ab4fdeac9b6ef8683269e611c58e63374" id="r_ab4fdeac9b6ef8683269e611c58e63374"><td class="memItemLeft">TypeInfoBuilder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab4fdeac9b6ef8683269e611c58e63374">MethodMeta</a> (const <a class="el" href="struct_shit_1_1_field_meta.html">FieldMeta</a> &amp;meta)</td></tr>
 <tr class="memitem:aa5fb40986f46e17bd8a155df14c7d58a" id="r_aa5fb40986f46e17bd8a155df14c7d58a"><td class="memItemLeft">TypeInfoBuilder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa5fb40986f46e17bd8a155df14c7d58a">Property</a> (const char *name, const char *typeName, std::function&lt; void *(void *)&gt; getter, std::function&lt; void(void *, const void *)&gt; setter)</td></tr>
 <tr class="memitem:ae0d36acef9d3b08440db3f007d137868" id="r_ae0d36acef9d3b08440db3f007d137868"><td class="memItemLeft">TypeInfoBuilder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae0d36acef9d3b08440db3f007d137868">PropertyMeta</a> (const <a class="el" href="struct_shit_1_1_field_meta.html">FieldMeta</a> &amp;meta)</td></tr>
+<tr class="memitem:a7ac67b03de34e87c3f16c8802e569747" id="r_a7ac67b03de34e87c3f16c8802e569747"><td class="memItemLeft">TypeInfoBuilder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7ac67b03de34e87c3f16c8802e569747">ManagedField</a> (const char *name, <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind, <a class="el" href="namespace_shit.html#a0191de5d2543fd9718693796bf22a71f">FieldReadFn</a> read, <a class="el" href="namespace_shit.html#a92f7dd536e5ed376936b8e16663994e4">FieldWriteFn</a> write, const char *typeName=nullptr)</td></tr>
+<tr class="memitem:a5be28057dddd6e7f132276021ceb23c5" id="r_a5be28057dddd6e7f132276021ceb23c5"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5be28057dddd6e7f132276021ceb23c5">LastField</a> ()</td></tr>
+<tr class="memdesc:a5be28057dddd6e7f132276021ceb23c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">取**刚追加**的那个字段（用于逐个补充 kind / 元素描述符 / 元数据）  <br /></td></tr>
+<tr class="memitem:a17c6d1b993080a5e84dde9cfcfef53e2" id="r_a17c6d1b993080a5e84dde9cfcfef53e2"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_property_info.html">PropertyInfo</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a17c6d1b993080a5e84dde9cfcfef53e2">LastProperty</a> ()</td></tr>
+<tr class="memdesc:a17c6d1b993080a5e84dde9cfcfef53e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">取**刚追加**的那个属性（同上）  <br /></td></tr>
+<tr class="memitem:a45ae92e08e5d3ce880e066d10539316d" id="r_a45ae92e08e5d3ce880e066d10539316d"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a>&#160;</td><td class="memItemRight"><a class="el" href="#a45ae92e08e5d3ce880e066d10539316d">Finish</a> ()</td></tr>
+<tr class="memdesc:a45ae92e08e5d3ce880e066d10539316d"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束链式调用并交出 <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a></span>（托管类型注册用，走 <span class="tt"><a class="el" href="#a9bfe6d7f6157040f0a5f83c29249a2ae">Register</a></span> 之外的路）  <br /></td></tr>
 <tr class="memitem:a868904b119a9e894dcc5c66871d39ae9" id="r_a868904b119a9e894dcc5c66871d39ae9"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a868904b119a9e894dcc5c66871d39ae9 template"><td class="memItemLeft">TypeInfoBuilder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a868904b119a9e894dcc5c66871d39ae9">Factory</a> ()</td></tr>
+<tr class="memitem:a8281b3bda97b3602d4349a04750e3306" id="r_a8281b3bda97b3602d4349a04750e3306"><td class="memItemLeft">TypeInfoBuilder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8281b3bda97b3602d4349a04750e3306">Qualified</a> (const char *qualifiedName)</td></tr>
+<tr class="memdesc:a8281b3bda97b3602d4349a04750e3306"><td class="mdescLeft">&#160;</td><td class="mdescRight">指定命名空间限定名（"Shit::Player"）；不调用则由 name 推导  <br /></td></tr>
 <tr class="memitem:a9bfe6d7f6157040f0a5f83c29249a2ae" id="r_a9bfe6d7f6157040f0a5f83c29249a2ae"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a9bfe6d7f6157040f0a5f83c29249a2ae template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9bfe6d7f6157040f0a5f83c29249a2ae">Register</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 友元</h2></td></tr>
 <tr class="memitem:a2e911473ec7d41ed241324aba861713b" id="r_a2e911473ec7d41ed241324aba861713b"><td class="memItemLeft">TypeInfoBuilder&#160;</td><td class="memItemRight"><a class="el" href="#a2e911473ec7d41ed241324aba861713b">ReflectType</a> (const char *name, size_t size)</td></tr>
+<tr class="memitem:a20f4deaa57f66aaf37f5d4bd620a71cc" id="r_a20f4deaa57f66aaf37f5d4bd620a71cc"><td class="memItemLeft">TypeInfoBuilder&#160;</td><td class="memItemRight"><a class="el" href="#a20f4deaa57f66aaf37f5d4bd620a71cc">ReflectType</a> (const char *name, size_t size, const char *qualifiedName)</td></tr>
+<tr class="memdesc:a20f4deaa57f66aaf37f5d4bd620a71cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">带命名空间限定名的反射入口（推荐；解决跨命名空间同名类型冲突） 生成的 .gen.h 应使用此重载：<span class="tt"><a class="el" href="#a2e911473ec7d41ed241324aba861713b">ReflectType</a>("Player", sizeof(Player), "MyGame::Player")</span>  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
 <a id="a8a334e73ebffe40a339dab9819fb699d" name="a8a334e73ebffe40a339dab9819fb699d"></a>
@@ -409,6 +420,134 @@ template&lt;typename T, typename M&gt; </div>
 
 </div>
 </div>
+<a id="a45ae92e08e5d3ce880e066d10539316d" name="a45ae92e08e5d3ce880e066d10539316d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45ae92e08e5d3ce880e066d10539316d">&#9670;&#160;</a></span>Finish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> Finish </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>结束链式调用并交出 <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a></span>（托管类型注册用，走 <span class="tt"><a class="el" href="#a9bfe6d7f6157040f0a5f83c29249a2ae">Register</a></span> 之外的路） </p>
+<p>与 <span class="tt"><a class="el" href="#a9bfe6d7f6157040f0a5f83c29249a2ae">Register</a>&lt;T&gt;()</span> 的区别：那条路要求有一个 C++ 模板类型 <span class="tt">T</span>（用来填 <span class="tt">typeIndex</span>）。托管类型**没有** C++ 类型，<span class="tt">typeIndex</span> 保持 <span class="tt">typeid(nullptr)</span>——见 <span class="tt"><a class="el" href="class_shit_1_1_script_bridge.html" title="托管脚本宿主接入点（进程级单例，跟随当前 EngineContext 的 TypeRegistry 工作）">ScriptBridge</a></span> 的说明（填假值会诱使 <span class="tt">TypeRegistry::Get(type_index)</span> 命中它）。 </p>
+
+</div>
+</div>
+<a id="a5be28057dddd6e7f132276021ceb23c5" name="a5be28057dddd6e7f132276021ceb23c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5be28057dddd6e7f132276021ceb23c5">&#9670;&#160;</a></span>LastField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a> &amp; LastField </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取**刚追加**的那个字段（用于逐个补充 kind / 元素描述符 / 元数据） </p>
+<p>返回引用而不是指针：调用方紧接着就要写它，而"这个引用必定指向
+`m_info.fields` 的最后一个元素"是它的全部契约。调用方负责不要在 追加下一个字段后再使用它（那会让引用指向别的元素）。 </p>
+
+</div>
+</div>
+<a id="a17c6d1b993080a5e84dde9cfcfef53e2" name="a17c6d1b993080a5e84dde9cfcfef53e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17c6d1b993080a5e84dde9cfcfef53e2">&#9670;&#160;</a></span>LastProperty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_property_info.html">PropertyInfo</a> &amp; LastProperty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取**刚追加**的那个属性（同上） </p>
+
+</div>
+</div>
+<a id="a7ac67b03de34e87c3f16c8802e569747" name="a7ac67b03de34e87c3f16c8802e569747"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ac67b03de34e87c3f16c8802e569747">&#9670;&#160;</a></span>ManagedField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TypeInfoBuilder &amp; ManagedField </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_shit.html#a0191de5d2543fd9718693796bf22a71f">FieldReadFn</a></td>          <td class="paramname"><span class="paramname"><em>read</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_shit.html#a92f7dd536e5ed376936b8e16663994e4">FieldWriteFn</a></td>          <td class="paramname"><span class="paramname"><em>write</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>typeName</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ad22578c2cb5176da8b5ac26503cceddf" name="ad22578c2cb5176da8b5ac26503cceddf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad22578c2cb5176da8b5ac26503cceddf">&#9670;&#160;</a></span>Meta()</h2>
 
@@ -562,6 +701,33 @@ template&lt;typename T, typename M&gt; </div>
 
 </div>
 </div>
+<a id="a8281b3bda97b3602d4349a04750e3306" name="a8281b3bda97b3602d4349a04750e3306"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8281b3bda97b3602d4349a04750e3306">&#9670;&#160;</a></span>Qualified()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TypeInfoBuilder &amp; Qualified </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>指定命名空间限定名（"Shit::Player"）；不调用则由 name 推导 </p>
+
+</div>
+</div>
 <a id="af2d1260dc3133daf0a7a4a1d9d640581" name="af2d1260dc3133daf0a7a4a1d9d640581"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af2d1260dc3133daf0a7a4a1d9d640581">&#9670;&#160;</a></span>Ref()</h2>
 
@@ -645,7 +811,7 @@ template&lt;typename T&gt; </div>
 </div>
 <a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">友元及相关符号说明</h2>
 <a id="a2e911473ec7d41ed241324aba861713b" name="a2e911473ec7d41ed241324aba861713b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e911473ec7d41ed241324aba861713b">&#9670;&#160;</a></span>ReflectType</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e911473ec7d41ed241324aba861713b">&#9670;&#160;</a></span>ReflectType <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -670,6 +836,42 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20f4deaa57f66aaf37f5d4bd620a71cc" name="a20f4deaa57f66aaf37f5d4bd620a71cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20f4deaa57f66aaf37f5d4bd620a71cc">&#9670;&#160;</a></span>ReflectType <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TypeInfoBuilder ReflectType </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>qualifiedName</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>带命名空间限定名的反射入口（推荐；解决跨命名空间同名类型冲突） 生成的 .gen.h 应使用此重载：<span class="tt"><a class="el" href="#a2e911473ec7d41ed241324aba861713b">ReflectType</a>("Player", sizeof(Player), "MyGame::Player")</span> </p>
 
 </div>
 </div>

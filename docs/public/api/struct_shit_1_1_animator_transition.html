@@ -184,6 +184,7 @@ Public 属性</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>状态间转换（可序列化；同一状态可有多条，按序求值） </p>
+<p>Phase 1.6：带反射注解，作为 <span class="tt">std::vector&lt;<a class="el" href="struct_shit_1_1_animator_transition.html" title="状态间转换（可序列化；同一状态可有多条，按序求值）">AnimatorTransition</a>&gt;</span> 的元素。 <span class="tt"><a class="el" href="#a3e8be9e15c716400906559ffeb363d8b" title="全部满足才切换">conditions</a></span> 本身是 <span class="tt">vector&lt;<a class="el" href="struct_shit_1_1_animator_transition_condition.html" title="转换的单个条件（引用参数名）">AnimatorTransitionCondition</a>&gt;</span>——**这没问题**： 不支持的只是"容器的元素直接又是容器"（<span class="tt">vector&lt;vector&lt;T&gt;&gt;</span>），而这里是 "结构体成员是容器"，每个字段各自带描述符，层级由 <a class="el" href="class_shit_1_1_type_registry.html">TypeRegistry</a> 解析。 </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
 <a id="a3e8be9e15c716400906559ffeb363d8b" name="a3e8be9e15c716400906559ffeb363d8b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3e8be9e15c716400906559ffeb363d8b">&#9670;&#160;</a></span>conditions</h2>

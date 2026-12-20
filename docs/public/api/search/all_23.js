@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['新人阅读路径_0',['新人阅读路径',['../index.html#autotoc_md3',1,'']]]
+  ['数学_0',['数学',['../group__math.html',1,'']]]
 ];

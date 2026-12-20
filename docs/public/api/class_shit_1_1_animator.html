@@ -222,7 +222,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a720addfa52d7ddff8940632680d9344f" id="r_a720addfa52d7ddff8940632680d9344f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a720addfa52d7ddff8940632680d9344f">setTransition</a> (int index, const <a class="el" href="struct_shit_1_1_animator_transition.html">AnimatorTransition</a> &amp;transition)</td></tr>
 <tr class="memitem:af9b66afbfade0e044aa7169eb395c540" id="r_af9b66afbfade0e044aa7169eb395c540"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af9b66afbfade0e044aa7169eb395c540">removeTransition</a> (int index)</td></tr>
 <tr class="memitem:aa05c1b01df31cc845e8be9a8ac6f6a34" id="r_aa05c1b01df31cc845e8be9a8ac6f6a34"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa05c1b01df31cc845e8be9a8ac6f6a34">syncData</a> ()</td></tr>
-<tr class="memdesc:aa05c1b01df31cc845e8be9a8ac6f6a34"><td class="mdescLeft">&#160;</td><td class="mdescRight">把当前 states/params/transitions 同步到 m_animatorData（编辑器修改后调用）  <br /></td></tr>
+<tr class="memdesc:aa05c1b01df31cc845e8be9a8ac6f6a34"><td class="mdescLeft">&#160;</td><td class="mdescRight">以 m_states/m_params/m_transitions 重建运行时动画（编辑器/脚本修改后调用）  <br /></td></tr>
 <tr class="memitem:a389ad71786b00ae81f69060f153509d2" id="r_a389ad71786b00ae81f69060f153509d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a389ad71786b00ae81f69060f153509d2">isPlaying</a> () const</td></tr>
 <tr class="memitem:a30d6e7ae10c47bac4189b8a5c7358633" id="r_a30d6e7ae10c47bac4189b8a5c7358633"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a30d6e7ae10c47bac4189b8a5c7358633">getDataGeneration</a> () const</td></tr>
 <tr class="memdesc:a30d6e7ae10c47bac4189b8a5c7358633"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据代数，每次状态/参数/转换变更后递增（编辑器用于判断是否需要重建状态机图）  <br /></td></tr>
@@ -253,6 +253,10 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a34f2dae077ca6d1b6e3a39201c79c796 pub_methods_class_shit_1_1_component" id="r_a34f2dae077ca6d1b6e3a39201c79c796"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a34f2dae077ca6d1b6e3a39201c79c796">operator=</a> (<a class="el" href="class_shit_1_1_component.html#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&amp;)=delete</td></tr>
 <tr class="memitem:a9b36b6de005b18dd7c77687d8621774a pub_methods_class_shit_1_1_component" id="r_a9b36b6de005b18dd7c77687d8621774a"><td class="memItemLeft"><a class="el" href="class_shit_1_1_component.html#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a9b36b6de005b18dd7c77687d8621774a">getOwner</a> () const</td></tr>
 <tr class="memitem:ab3318796ce9f4c658aa5cd5b65719246 pub_methods_class_shit_1_1_component" id="r_ab3318796ce9f4c658aa5cd5b65719246"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ab3318796ce9f4c658aa5cd5b65719246">isRegistered</a> () const</td></tr>
+<tr class="memitem:ad5d345753c4f2d2eb0b9d2dd92510fef pub_methods_class_shit_1_1_component" id="r_ad5d345753c4f2d2eb0b9d2dd92510fef"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ad5d345753c4f2d2eb0b9d2dd92510fef">getTypeId</a> () const</td></tr>
+<tr class="memdesc:ad5d345753c4f2d2eb0b9d2dd92510fef pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件的稳定类型 ID（Phase 1.2：跨语言身份，C# 组件同样适用）  <br /></td></tr>
+<tr class="memitem:a067a4596a9821e5d96777ab3f0498b93 pub_methods_class_shit_1_1_component" id="r_a067a4596a9821e5d96777ab3f0498b93"><td class="memItemLeft">virtual const <a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a067a4596a9821e5d96777ab3f0498b93">getTypeInfo</a> () const</td></tr>
+<tr class="memdesc:a067a4596a9821e5d96777ab3f0498b93 pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件在反射表里的类型身份（阶段 3.2）  <br /></td></tr>
 <tr class="memitem:a97e301e58185f753feb7a36d6f936393 pub_methods_class_shit_1_1_component" id="r_a97e301e58185f753feb7a36d6f936393"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a97e301e58185f753feb7a36d6f936393">getUuid</a> () const</td></tr>
 <tr class="memdesc:a97e301e58185f753feb7a36d6f936393 pub_methods_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件持久 ID（随 .scene 序列化，是 <a class="el" href="class_shit_1_1_component_ref.html" title="可序列化的组件引用（存 UUID，懒解析，自动失效）">ComponentRef&lt;T&gt;</a> 引用字段的寻址依据）  <br /></td></tr>
 <tr class="memitem:abab895b8aff7bde6865ec1a74624b0e9 pub_methods_class_shit_1_1_component" id="r_abab895b8aff7bde6865ec1a74624b0e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#abab895b8aff7bde6865ec1a74624b0e9">setUuid</a> (uint64_t uuid)</td></tr>
@@ -269,6 +273,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:ae8fd281c96362b5079bc11b6ae10007a pro_attribs_class_shit_1_1_component" id="r_ae8fd281c96362b5079bc11b6ae10007a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#ae8fd281c96362b5079bc11b6ae10007a">m_isRegistered</a> = false</td></tr>
 <tr class="memitem:a3d8f7ab3c5e355a10d043dc922da7706 pro_attribs_class_shit_1_1_component" id="r_a3d8f7ab3c5e355a10d043dc922da7706"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#a3d8f7ab3c5e355a10d043dc922da7706">m_uuid</a> = 0</td></tr>
 <tr class="memdesc:a3d8f7ab3c5e355a10d043dc922da7706 pro_attribs_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">持久 ID（构造时随机分配；0 仅在序列化前尚未赋值时短暂存在）  <br /></td></tr>
+<tr class="memitem:adbaaf1a35fdfbbde70f5673bf0f1b7ba pro_attribs_class_shit_1_1_component" id="r_adbaaf1a35fdfbbde70f5673bf0f1b7ba"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="class_shit_1_1_component.html#adbaaf1a35fdfbbde70f5673bf0f1b7ba">m_typeId</a> = 0</td></tr>
+<tr class="memdesc:adbaaf1a35fdfbbde70f5673bf0f1b7ba pro_attribs_class_shit_1_1_component"><td class="mdescLeft">&#160;</td><td class="mdescRight">稳定类型 ID（挂载时由 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a> 写入；见 TypeRegistry::typeIdOf）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>动画状态机 / Animator（P28） </p>
@@ -277,7 +283,7 @@ Public 成员函数</h2></td></tr>
 <li>遍历当前状态（及任意 from=-1）的转换，求值条件；满足则切换到目标状态并重启动画。</li>
 </ol>
 <p>条件用参数（setFloat / setBool / setTrigger）驱动——典型场景：角色 idle/run/jump 剪辑 依 speed（float）、grounded（bool）、jump（trigger）切换。</p>
-<p>序列化：状态/参数/转换以反射字符串载体 m_animatorData（JSON）随 .scene 落盘， onAfterDeserialize / onFieldChanged 解析重建；编辑器经 addState/setState/... 修改后 <a class="el" href="#aa05c1b01df31cc845e8be9a8ac6f6a34" title="把当前 states/params/transitions 同步到 m_animatorData（编辑器修改后调用）">syncData()</a>。 </p>
+<p>序列化：状态/参数/转换以反射字符串载体 m_animatorData（JSON）随 .scene 落盘， onAfterDeserialize / onFieldChanged 解析重建；编辑器经 addState/setState/... 修改后 <a class="el" href="#aa05c1b01df31cc845e8be9a8ac6f6a34" title="以 m_states/m_params/m_transitions 重建运行时动画（编辑器/脚本修改后调用）">syncData()</a>。 </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a9660682308bc118fef9a9fa39fef3dc2" name="a9660682308bc118fef9a9fa39fef3dc2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9660682308bc118fef9a9fa39fef3dc2">&#9670;&#160;</a></span>Animator()</h2>
@@ -974,7 +980,8 @@ Public 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>把当前 states/params/transitions 同步到 m_animatorData（编辑器修改后调用） </p>
+<p>以 m_states/m_params/m_transitions 重建运行时动画（编辑器/脚本修改后调用） </p>
+<p>Phase 1.6 起这三个容器**本身就是**反射字段，不再有"同步到 JSON 字符串" 这一步；本函数只负责递增数据代数（编辑器据此重建状态机图）。 </p>
 
 </div>
 </div>

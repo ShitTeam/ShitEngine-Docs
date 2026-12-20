@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['数学_0',['数学',['../group__math.html',1,'']]]
+  ['插件_0',['插件',['../group__plugin.html',1,'']]]
 ];

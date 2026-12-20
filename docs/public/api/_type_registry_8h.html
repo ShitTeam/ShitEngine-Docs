@@ -169,7 +169,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_type_registry
 <code>#include &quot;<a class="el" href="_core_8h_source.html">ShitEngine/Core/Core.h</a>&quot;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
-<code>#include &lt;deque&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 </div>
@@ -191,6 +192,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_type_registry
 <tr class="memitem:abb6cad04f9d8dab77b41468f34943c13 template"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#abb6cad04f9d8dab77b41468f34943c13">memberOffset</a> (M T::*member)</td></tr>
 <tr class="memdesc:abb6cad04f9d8dab77b41468f34943c13"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算成员指针相对于类基址的偏移量（供反射注册代码使用） 用法: memberOffset(&amp;MyClass::myField) 需要通过 friend 声明获取 private/protected 成员的访问权  <br /></td></tr>
 <tr class="memitem:a2e911473ec7d41ed241324aba861713b" id="r_a2e911473ec7d41ed241324aba861713b"><td class="memItemLeft"><a class="el" href="class_shit_1_1_type_info_builder.html">TypeInfoBuilder</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a2e911473ec7d41ed241324aba861713b">ReflectType</a> (const char *name, size_t size)</td></tr>
+<tr class="memitem:a20f4deaa57f66aaf37f5d4bd620a71cc" id="r_a20f4deaa57f66aaf37f5d4bd620a71cc"><td class="memItemLeft"><a class="el" href="class_shit_1_1_type_info_builder.html">TypeInfoBuilder</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_shit.html#a20f4deaa57f66aaf37f5d4bd620a71cc">ReflectType</a> (const char *name, size_t size, const char *qualifiedName)</td></tr>
+<tr class="memdesc:a20f4deaa57f66aaf37f5d4bd620a71cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">带命名空间限定名的反射入口（推荐；解决跨命名空间同名类型冲突） 生成的 .gen.h 应使用此重载：<span class="tt"><a class="el" href="namespace_shit.html#a2e911473ec7d41ed241324aba861713b">ReflectType</a>("Player", sizeof(Player), "MyGame::Player")</span>  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

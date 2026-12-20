@@ -17,7 +17,8 @@ var hierarchy =
       [ "Behavior", "class_shit_1_1_behavior.html", [
         [ "AnimationComponent", "class_shit_1_1_animation_component.html", null ],
         [ "Animator", "class_shit_1_1_animator.html", null ],
-        [ "AudioSource", "class_shit_1_1_audio_source.html", null ]
+        [ "AudioSource", "class_shit_1_1_audio_source.html", null ],
+        [ "ManagedComponent", "class_shit_1_1_managed_component.html", null ]
       ] ],
       [ "BoxCollider2D", "class_shit_1_1_box_collider2_d.html", null ],
       [ "CameraComponent", "class_shit_1_1_camera_component.html", null ],
@@ -51,14 +52,23 @@ var hierarchy =
     [ "EnumValue", "struct_shit_1_1_enum_value.html", null ],
     [ "Event", "struct_shit_1_1_event.html", null ],
     [ "EventBus", "class_shit_1_1_event_bus.html", null ],
+    [ "false_type", null, [
+      [ "IsComponentRef< ComponentRef< T > >", "struct_shit_1_1_is_component_ref_3_01_component_ref_3_01_t_01_4_01_4.html", null ],
+      [ "IsStdVector< std::vector< T, A > >", "struct_shit_1_1_is_std_vector_3_01std_1_1vector_3_01_t_00_01_a_01_4_01_4.html", null ],
+      [ "IsComponentRef< T >", "struct_shit_1_1_is_component_ref.html", null ],
+      [ "IsStdVector< T >", "struct_shit_1_1_is_std_vector.html", null ]
+    ] ],
     [ "FieldInfo", "struct_shit_1_1_field_info.html", null ],
     [ "FieldMeta", "struct_shit_1_1_field_meta.html", null ],
+    [ "FieldValue", "struct_shit_1_1_field_value.html", null ],
+    [ "FixedStepAccumulator", "class_shit_1_1_fixed_step_accumulator.html", null ],
     [ "FontKey", "struct_shit_1_1_font_key.html", null ],
     [ "FontKeyHash", "struct_shit_1_1_font_key_hash.html", null ],
     [ "Game", "class_shit_1_1_game.html", null ],
     [ "GameObject", "class_shit_1_1_game_object.html", null ],
     [ "Input", "class_shit_1_1_input.html", null ],
     [ "InputMappingsConfig", "struct_shit_1_1_input_mappings_config.html", null ],
+    [ "IsReflectedImpl&lt; T &gt;", "struct_shit_1_1_is_reflected_impl.html", null ],
     [ "PluginManager::LoadedPlugin", "struct_shit_1_1_plugin_manager_1_1_loaded_plugin.html", null ],
     [ "Log", "class_shit_1_1_log.html", null ],
     [ "MethodInfo", "struct_shit_1_1_method_info.html", null ],
@@ -82,8 +92,17 @@ var hierarchy =
     [ "Scene", "class_shit_1_1_scene.html", null ],
     [ "SceneManager", "class_shit_1_1_scene_manager.html", null ],
     [ "SceneSerializer", "class_shit_1_1_scene_serializer.html", null ],
+    [ "ScriptBridge", "class_shit_1_1_script_bridge.html", null ],
+    [ "ShitApiTable", "struct_shit_api_table.html", null ],
+    [ "ShitColor", "struct_shit_color.html", null ],
+    [ "ShitRect", "struct_shit_rect.html", null ],
+    [ "ShitScriptHostApi", "struct_shit_script_host_api.html", null ],
+    [ "ShitVector2", "struct_shit_vector2.html", null ],
     [ "Sprite", "class_shit_1_1_sprite.html", null ],
     [ "SpriteSheet", "class_shit_1_1_sprite_sheet.html", null ],
+    [ "StdVectorElement&lt; T &gt;", "struct_shit_1_1_std_vector_element.html", null ],
+    [ "StdVectorElement&lt; std::vector&lt; T, A &gt; &gt;", "struct_shit_1_1_std_vector_element_3_01std_1_1vector_3_01_t_00_01_a_01_4_01_4.html", null ],
+    [ "StructField", "struct_shit_1_1_struct_field.html", null ],
     [ "System", "class_shit_1_1_system.html", [
       [ "BehaviorSystem", "class_shit_1_1_behavior_system.html", null ],
       [ "PhysicsSystem2D", "class_shit_1_1_physics_system2_d.html", null ],
@@ -92,6 +111,10 @@ var hierarchy =
     ] ],
     [ "TextInputGate", "class_shit_1_1_text_input_gate.html", null ],
     [ "Time", "class_shit_1_1_time.html", null ],
+    [ "true_type", null, [
+      [ "IsComponentRef< ComponentRef< T > >", "struct_shit_1_1_is_component_ref_3_01_component_ref_3_01_t_01_4_01_4.html", null ],
+      [ "IsStdVector< std::vector< T, A > >", "struct_shit_1_1_is_std_vector_3_01std_1_1vector_3_01_t_00_01_a_01_4_01_4.html", null ]
+    ] ],
     [ "TypedCacheBase", "class_shit_1_1_typed_cache_base.html", [
       [ "TypedResourceCache< Res >", "class_shit_1_1_typed_resource_cache.html", null ]
     ] ],

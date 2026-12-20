@@ -1,0 +1,716 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: ShitScriptHostApi结构体 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_shit_script_host_api.html','','struct_shit_script_host_api-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ShitScriptHostApi结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>脚本宿主函数表（由 <span class="tt">ShitScriptHost.dll</span> 填满，引擎只读）。  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_shit_script_host_api_8h_source.html">ShitScriptHostApi.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ae23eb43ced9f1503816f02bbaaf52824" id="r_ae23eb43ced9f1503816f02bbaaf52824"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae23eb43ced9f1503816f02bbaaf52824">ShitBool</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_IsReady)(<a class="el" href="#ad992ca039475cca87fc553824da160c8">void</a>)</td></tr>
+<tr class="memdesc:ae23eb43ced9f1503816f02bbaaf52824"><td class="mdescLeft">&#160;</td><td class="mdescRight">宿主是否已就绪（CLR 已起、脚本程序集已加载、类型表已建成）。  <br /></td></tr>
+<tr class="memitem:a3e3c701c8163806d9258fb968925705c" id="r_a3e3c701c8163806d9258fb968925705c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_GetTypeCount)(<a class="el" href="#ad992ca039475cca87fc553824da160c8">void</a>)</td></tr>
+<tr class="memdesc:a3e3c701c8163806d9258fb968925705c"><td class="mdescLeft">&#160;</td><td class="mdescRight">已加载的可注册脚本类型数量（<span class="tt">ScriptBehaviour</span> 派生 + <span class="tt">[ScriptComponent]</span>）。  <br /></td></tr>
+<tr class="memitem:a4fde07e9c81623f9a432dfa40c2f03a3" id="r_a4fde07e9c81623f9a432dfa40c2f03a3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4fde07e9c81623f9a432dfa40c2f03a3">int32_t</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_GetTypeDescriptor)(int32_t typeIndex</td></tr>
+<tr class="memdesc:a4fde07e9c81623f9a432dfa40c2f03a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">取第 <span class="tt">typeIndex</span> 个类型的**完整描述符（JSON）**，写入调用方缓冲区。  <br /></td></tr>
+<tr class="memitem:a101641733171cd72218ed34c373db5cd" id="r_a101641733171cd72218ed34c373db5cd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a101641733171cd72218ed34c373db5cd">ShitBool</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_Reload)(const char *utf8AssemblyPath)</td></tr>
+<tr class="memdesc:a101641733171cd72218ed34c373db5cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">热重载：卸载旧脚本程序集、重新加载、重建类型表。  <br /></td></tr>
+<tr class="memitem:a174942cfa21691bc86f5ef4d1e3e37d1" id="r_a174942cfa21691bc86f5ef4d1e3e37d1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a174942cfa21691bc86f5ef4d1e3e37d1">int32_t</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_GetLastError)(char *<a class="el" href="#aff2566f4c366b48d73479bef43ee4d2e">buffer</a></td></tr>
+<tr class="memdesc:a174942cfa21691bc86f5ef4d1e3e37d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">最近一次宿主级失败的描述（UTF-8，调用方缓冲区）。成功时为 0 长度。  <br /></td></tr>
+<tr class="memitem:a28986650a1242d77d4b35d91e4dce6bc" id="r_a28986650a1242d77d4b35d91e4dce6bc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a28986650a1242d77d4b35d91e4dce6bc">ShitScriptInstance</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_CreateInstance)(<a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> typeIndex</td></tr>
+<tr class="memdesc:a28986650a1242d77d4b35d91e4dce6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个脚本实例。  <br /></td></tr>
+<tr class="memitem:ad992ca039475cca87fc553824da160c8" id="r_ad992ca039475cca87fc553824da160c8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad992ca039475cca87fc553824da160c8">void</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Host_DestroyInstance)(<a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a> script)</td></tr>
+<tr class="memdesc:ad992ca039475cca87fc553824da160c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">销毁脚本实例（释放 <span class="tt">GCHandle</span>，调用 <span class="tt">OnDestroy</span>）。  <br /></td></tr>
+<tr class="memitem:a4935b44495484355ca1f93eb38c57e03" id="r_a4935b44495484355ca1f93eb38c57e03"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4935b44495484355ca1f93eb38c57e03">void</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_Invoke)(<a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a> script</td></tr>
+<tr class="memdesc:a4935b44495484355ca1f93eb38c57e03"><td class="mdescLeft">&#160;</td><td class="mdescRight">调用一个生命周期钩子。  <br /></td></tr>
+<tr class="memitem:afac50f370f1fda33e959aa6c5b10e6bd" id="r_afac50f370f1fda33e959aa6c5b10e6bd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afac50f370f1fda33e959aa6c5b10e6bd">int32_t</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_ReadField)(<a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a> script</td></tr>
+<tr class="memdesc:afac50f370f1fda33e959aa6c5b10e6bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">读一个 <span class="tt">[Export]</span> 成员的当前值（JSON，写入调用方缓冲区）。  <br /></td></tr>
+<tr class="memitem:a14b70aafaaa9f1cd2f96a65e810ff0a0" id="r_a14b70aafaaa9f1cd2f96a65e810ff0a0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a14b70aafaaa9f1cd2f96a65e810ff0a0">ShitBool</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_WriteField)(<a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a> script</td></tr>
+<tr class="memdesc:a14b70aafaaa9f1cd2f96a65e810ff0a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">写一个 <span class="tt">[Export]</span> 成员的值（输入 JSON）。  <br /></td></tr>
+<tr class="memitem:a31cbff95cf4d79fc3dec8938c388ca78" id="r_a31cbff95cf4d79fc3dec8938c388ca78"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a31cbff95cf4d79fc3dec8938c388ca78">ShitBool</a> (<a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *Script_IsAlive)(<a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a> script)</td></tr>
+<tr class="memdesc:a31cbff95cf4d79fc3dec8938c388ca78"><td class="mdescLeft">&#160;</td><td class="mdescRight">实例是否仍然有效（宿主侧还持有它）。  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:acd6bbfd3f8e8a87e0580fb6624055703" id="r_acd6bbfd3f8e8a87e0580fb6624055703"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#acd6bbfd3f8e8a87e0580fb6624055703">structSize</a></td></tr>
+<tr class="memdesc:acd6bbfd3f8e8a87e0580fb6624055703"><td class="mdescLeft">&#160;</td><td class="mdescRight">宿主构建本表时的 <span class="tt">sizeof(ShitScriptHostApi)</span>。  <br /></td></tr>
+<tr class="memitem:a3c025bf742d5d5297483b9c134263eda" id="r_a3c025bf742d5d5297483b9c134263eda"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a3c025bf742d5d5297483b9c134263eda">abiVersion</a></td></tr>
+<tr class="memdesc:a3c025bf742d5d5297483b9c134263eda"><td class="mdescLeft">&#160;</td><td class="mdescRight">宿主的 <span class="tt"><a class="el" href="_shit_script_host_api_8h.html#ab68eaf5492a62a702942228639ecf8ac">SHIT_SCRIPT_HOST_ABI_VERSION</a></span>。  <br /></td></tr>
+<tr class="memitem:aff2566f4c366b48d73479bef43ee4d2e" id="r_aff2566f4c366b48d73479bef43ee4d2e"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#aff2566f4c366b48d73479bef43ee4d2e">buffer</a></td></tr>
+<tr class="memitem:a68821e929c51bc5932b46c41e4fd99a3" id="r_a68821e929c51bc5932b46c41e4fd99a3"><td class="memItemLeft">char uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a68821e929c51bc5932b46c41e4fd99a3">capacity</a></td></tr>
+<tr class="memitem:a391c992c66c3e5540265a85ec2b9216a" id="r_a391c992c66c3e5540265a85ec2b9216a"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a391c992c66c3e5540265a85ec2b9216a">capacity</a></td></tr>
+<tr class="memitem:ac14f07f9a4de3184d7c9e30d1415aab9" id="r_ac14f07f9a4de3184d7c9e30d1415aab9"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#ac14f07f9a4de3184d7c9e30d1415aab9">componentUuid</a></td></tr>
+<tr class="memitem:a7ba2c3c39dcd4c260ff61daf2a4ed47c" id="r_a7ba2c3c39dcd4c260ff61daf2a4ed47c"><td class="memItemLeft">uint64_t uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a7ba2c3c39dcd4c260ff61daf2a4ed47c">ownerHandle</a></td></tr>
+<tr class="memitem:acbe45433753306a81a9927662e534169" id="r_acbe45433753306a81a9927662e534169"><td class="memItemLeft"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#acbe45433753306a81a9927662e534169">hook</a></td></tr>
+<tr class="memitem:a74fb800cdcc2a8c8f4138fe096fb80a4" id="r_a74fb800cdcc2a8c8f4138fe096fb80a4"><td class="memItemLeft"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> float&#160;</td><td class="memItemRight"><a class="el" href="#a74fb800cdcc2a8c8f4138fe096fb80a4">number</a></td></tr>
+<tr class="memitem:a3b97141d67cfd11e2783984dba2bbb51" id="r_a3b97141d67cfd11e2783984dba2bbb51"><td class="memItemLeft"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> float uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a3b97141d67cfd11e2783984dba2bbb51">other</a></td></tr>
+<tr class="memitem:adbebf37b010626a3ca9268fb09748e27" id="r_adbebf37b010626a3ca9268fb09748e27"><td class="memItemLeft"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> float uint64_t const char *&#160;</td><td class="memItemRight"><a class="el" href="#adbebf37b010626a3ca9268fb09748e27">text</a></td></tr>
+<tr class="memitem:aed04854c3c3a7a99946b3d3da6fe28a1" id="r_aed04854c3c3a7a99946b3d3da6fe28a1"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aed04854c3c3a7a99946b3d3da6fe28a1">memberName</a></td></tr>
+<tr class="memitem:abe6e4d4442f0fc84e0113ad2c8f72242" id="r_abe6e4d4442f0fc84e0113ad2c8f72242"><td class="memItemLeft">const char char *&#160;</td><td class="memItemRight"><a class="el" href="#abe6e4d4442f0fc84e0113ad2c8f72242">buffer</a></td></tr>
+<tr class="memitem:a9d91c0cdf45e873ac8bc8e06615b930a" id="r_a9d91c0cdf45e873ac8bc8e06615b930a"><td class="memItemLeft">const char char uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a9d91c0cdf45e873ac8bc8e06615b930a">capacity</a></td></tr>
+<tr class="memitem:aecd219d0b0e830a666b3341632569602" id="r_aecd219d0b0e830a666b3341632569602"><td class="memItemLeft">const char const char *&#160;</td><td class="memItemRight"><a class="el" href="#aecd219d0b0e830a666b3341632569602">json</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>脚本宿主函数表（由 <span class="tt">ShitScriptHost.dll</span> 填满，引擎只读）。 </p>
+<p>成员命名规则 <span class="tt">Host_*</span> / <span class="tt">Script_*</span>： <span class="tt">Host_*</span> —— 宿主级（类型枚举、初始化、热重载），**不带实例** <span class="tt">Script_*</span> —— 实例级，第一个参数恒为 <span class="tt"><a class="el" href="#a28986650a1242d77d4b35d91e4dce6bc" title="创建一个脚本实例。">ShitScriptInstance</a></span></p>
+<p>**所有成员都非 NULL**（宿主保证填满自己声明的那一份 structSize）。 引擎仍应按 <span class="tt"><a class="el" href="#acd6bbfd3f8e8a87e0580fb6624055703" title="宿主构建本表时的 sizeof(ShitScriptHostApi)。">structSize</a></span> 判断成员是否存在——那是给"新引擎 + 旧宿主" 与"旧引擎 + 新宿主"两个方向的兼容用的。 </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a174942cfa21691bc86f5ef4d1e3e37d1" name="a174942cfa21691bc86f5ef4d1e3e37d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a174942cfa21691bc86f5ef4d1e3e37d1">&#9670;&#160;</a></span>int32_t() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Host_GetLastError</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>最近一次宿主级失败的描述（UTF-8，调用方缓冲区）。成功时为 0 长度。 </p>
+
+</div>
+</div>
+<a id="a3e3c701c8163806d9258fb968925705c" name="a3e3c701c8163806d9258fb968925705c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e3c701c8163806d9258fb968925705c">&#9670;&#160;</a></span>int32_t() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Host_GetTypeCount</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>已加载的可注册脚本类型数量（<span class="tt">ScriptBehaviour</span> 派生 + <span class="tt">[ScriptComponent]</span>）。 </p>
+<p>与 <span class="tt"><a class="el" href="_shit_api_8h.html">ShitApi.h</a></span> 的枚举形状一致：总数查询与按下标取描述符分开 （<span class="tt">Scene_GetSystemCount</span> + <span class="tt">Scene_GetSystemNameAt</span> 同一套）。 类型数量是个位数到几十，O(n²) 不构成问题；而描述符本身是不定长 JSON，只能一条一条取。 </p>
+
+</div>
+</div>
+<a id="a4fde07e9c81623f9a432dfa40c2f03a3" name="a4fde07e9c81623f9a432dfa40c2f03a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fde07e9c81623f9a432dfa40c2f03a3">&#9670;&#160;</a></span>int32_t() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Host_GetTypeDescriptor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取第 <span class="tt">typeIndex</span> 个类型的**完整描述符（JSON）**，写入调用方缓冲区。 </p>
+<p>返回值 = JSON 全文的字节数（不含 NUL），遵循 <span class="tt"><a class="el" href="_shit_api_8h.html">ShitApi.h</a></span> 的两趟协议： <span class="tt"><a class="el" href="#aff2566f4c366b48d73479bef43ee4d2e">buffer</a> == NULL</span> 或 <span class="tt"><a class="el" href="#a68821e929c51bc5932b46c41e4fd99a3">capacity</a> == 0</span> 时仅查询长度；容量不足时在 UTF-8 码点边界截断（**截断后的 JSON 是无效的**，调用方必须按返回值判断 是否拿全 —— 这与字符串截断语义不冲突，因为调用方本来就该先查长度）。</p>
+<p>描述符形状见本文件末尾「类型描述符 JSON 契约」。 越界或宿主未就绪 → 返回 0，且 capacity &gt; 0 时 <span class="tt"><a class="el" href="#aff2566f4c366b48d73479bef43ee4d2e">buffer</a>[0] = '\0'</span>。 </p>
+
+</div>
+</div>
+<a id="afac50f370f1fda33e959aa6c5b10e6bd" name="afac50f370f1fda33e959aa6c5b10e6bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afac50f370f1fda33e959aa6c5b10e6bd">&#9670;&#160;</a></span>int32_t() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Script_ReadField</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读一个 <span class="tt">[Export]</span> 成员的当前值（JSON，写入调用方缓冲区）。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">memberName</td><td>成员名（C# 声明名，原样匹配；见 <span class="tt">ExportedMember.Name</span>）。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>JSON 字节数；成员不存在/实例失效 → 返回 0 且 <span class="tt"><a class="el" href="#aff2566f4c366b48d73479bef43ee4d2e">buffer</a>[0] = '\0'</span>。</dd></dl>
+<p>两趟协议同上。JSON 形状必须与 <span class="tt"><a class="el" href="namespace_shit_1_1_field_codec.html#a008b4f45d623c38da59808cfe6ecb53e" title="FieldValue → JSON">Shit::FieldCodec::ToJson</a></span> 逐种 kind 一致 （见本文件末尾「字段值 JSON 契约」）—— 引擎侧把它喂给 <span class="tt">FieldCodec::FromJson(kind, j)</span> 还原成 <span class="tt">FieldValue</span>。 </p>
+
+</div>
+</div>
+<a id="ae23eb43ced9f1503816f02bbaaf52824" name="ae23eb43ced9f1503816f02bbaaf52824"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae23eb43ced9f1503816f02bbaaf52824">&#9670;&#160;</a></span>ShitBool() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Host_IsReady</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>宿主是否已就绪（CLR 已起、脚本程序集已加载、类型表已建成）。 </p>
+<p>引擎在调用其它任何成员前先查它：**没有它就是没起**， 而不是"每个函数各返回一次失败"——后者会让排查变成逐个试错。 </p>
+
+</div>
+</div>
+<a id="a101641733171cd72218ed34c373db5cd" name="a101641733171cd72218ed34c373db5cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a101641733171cd72218ed34c373db5cd">&#9670;&#160;</a></span>ShitBool() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Host_Reload</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>热重载：卸载旧脚本程序集、重新加载、重建类型表。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">utf8AssemblyPath</td><td>脚本程序集路径（UTF-8，NUL 结尾）；NULL = 用上次的。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回非 0。</dd></dl>
+<p>**调用顺序是引擎的责任**（阶段 3.5）：先销毁场景内所有 <span class="tt">ManagedComponent</span> → 再调本函数 → 再按 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 快照重建。顺序错了就是 UAF： 旧程序集已被卸载，而组件还持有它的 <span class="tt">GCHandle</span>。 本函数只做"卸载 + 重载"，不碰场景——引擎侧的世界它看不见。 </p>
+
+</div>
+</div>
+<a id="a31cbff95cf4d79fc3dec8938c388ca78" name="a31cbff95cf4d79fc3dec8938c388ca78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31cbff95cf4d79fc3dec8938c388ca78">&#9670;&#160;</a></span>ShitBool() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Script_IsAlive</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>实例是否仍然有效（宿主侧还持有它）。 </p>
+<p>引擎侧用它做防御性判定：<span class="tt">ManagedComponent</span> 的析构与宿主卸载的顺序 若被打乱，这里会返回假，于是"访问一个已卸载脚本"有明确否定答案 而不是悬垂 <span class="tt">GCHandle</span>。 </p>
+
+</div>
+</div>
+<a id="a14b70aafaaa9f1cd2f96a65e810ff0a0" name="a14b70aafaaa9f1cd2f96a65e810ff0a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14b70aafaaa9f1cd2f96a65e810ff0a0">&#9670;&#160;</a></span>ShitBool() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_api_8h.html#a2c8b995a76233f16e1de7e120ae7ff7f">ShitBool</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Script_WriteField</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写一个 <span class="tt">[Export]</span> 成员的值（输入 JSON）。 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回非 0。失败（成员不存在/只读/类型不符/JSON 非法）**必须 保持成员原值不变**——与 C++ <span class="tt">FieldWriteFn</span> 的契约逐字相同。</dd></dl>
+<p>为什么按**成员名**寻址而不是成员下标：热重载后成员表会重排， 下标跨版本不稳定；而名字是 <span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里的键，本来就必须稳定。 </p>
+
+</div>
+</div>
+<a id="a28986650a1242d77d4b35d91e4dce6bc" name="a28986650a1242d77d4b35d91e4dce6bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28986650a1242d77d4b35d91e4dce6bc">&#9670;&#160;</a></span>ShitScriptInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_shit_script_host_api_8h.html#ae90c81db2ae64d45806e374f3ecd2d8d">ShitScriptInstance</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Host_CreateInstance</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建一个脚本实例。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">typeIndex</td><td><span class="tt">Host_GetTypeDescriptor</span> 用过的下标。 </td></tr>
+    <tr><td class="paramname">componentUuid</td><td>引擎侧组件的持久 UUID（<span class="tt">Component::getUuid()</span>）， 托管侧 <span class="tt">Component.Uuid</span> 直接用它——**不要另发一套身份**， 否则 <span class="tt">ComponentRef&lt;T&gt;</span> 的引用解析会两套 ID 并存。 </td></tr>
+    <tr><td class="paramname">ownerHandle</td><td>所属对象的句柄（<span class="tt">GameObject::getUuid()</span>）， 托管侧 <span class="tt">Component.Owner</span> 用它。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>实例句柄；失败返回 0（失败会经 <span class="tt">Host_GetLastError</span> 说明原因）。</dd></dl>
+<p>**注意**：创建时组件尚未进场景的 uuid 索引，因此托管侧在这一刻 <span class="tt">Component.IsValid</span> 为假（<span class="tt">World.GetComponentOwner(uuid)</span> 查不到）。 这是刻意的顺序（索引要等 <span class="tt">onCreate</span> 返回后由引擎建立），不要在这里 让 <span class="tt">IsValid</span> 返回真——那会诱使脚本在 <span class="tt">OnCreate</span> 里访问场景。 </p>
+
+</div>
+</div>
+<a id="ad992ca039475cca87fc553824da160c8" name="ad992ca039475cca87fc553824da160c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad992ca039475cca87fc553824da160c8">&#9670;&#160;</a></span>void() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Host_DestroyInstance</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>销毁脚本实例（释放 <span class="tt">GCHandle</span>，调用 <span class="tt">OnDestroy</span>）。 </p>
+<p>引擎在 <span class="tt">ManagedComponent::onDestroy</span> 里调它。失效句柄是**静默 no-op** （与 <span class="tt"><a class="el" href="_shit_api_8h.html">ShitApi.h</a></span> 的错误约定同构：不抛、不 abort、不报错）。 </p>
+
+</div>
+</div>
+<a id="a4935b44495484355ca1f93eb38c57e03" name="a4935b44495484355ca1f93eb38c57e03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4935b44495484355ca1f93eb38c57e03">&#9670;&#160;</a></span>void() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_shit_script_host_api_8h.html#a8ded6e01a13b29182e5e2fb73c6cea67">SHIT_SCRIPT_HOST_CALL</a> *</td>          <td class="paramname"><span class="paramname"><em>Script_Invoke</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>调用一个生命周期钩子。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">script</td><td>实例句柄。 </td></tr>
+    <tr><td class="paramname">hook</td><td><span class="tt"><a class="el" href="_shit_script_host_api_8h.html#aa928747e0e5fec3c9eaf370dd773cec7">ShitScriptHook</a></span> 编号；越界按 no-op 处理。 </td></tr>
+    <tr><td class="paramname">number</td><td>数值参数（<span class="tt">FIXED_UPDATE</span> 传 fixedDt；其余忽略）。 </td></tr>
+    <tr><td class="paramname">other</td><td>对象句柄参数（碰撞三态传对方；其余忽略，0 = 无）。 </td></tr>
+    <tr><td class="paramname">text</td><td>字符串参数（<span class="tt">FIELD_CHANGED</span> 传成员名；其余忽略，可为 NULL）。</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>**托管异常绝不会穿透到这里**：托管侧所有钩子都经 <span class="tt">ScriptDispatcher.Invoke</span> 包裹，异常转成带堆栈的日志（<span class="tt">ARCHITECTURE_ROADMAP.md</span> 附录「异常穿透」）。 因此本函数**不需要**返回值表示成败——失败了引擎也无法补救， 而要区分成败会诱使引擎去"重试脚本"，那是错的（见下）。</p>
+<p>连续失败熔断也在托管侧（<span class="tt">ScriptDispatcher.MaxConsecutiveFailures</span>）： 一个必崩的 <span class="tt">OnUpdate</span> 会在 3 帧内被禁用，而不是在 144 FPS 下每秒 写 144 条堆栈把日志文件撑爆。**熔断判定不该由引擎做** —— 引擎看不到 托管异常，它只能看到"钩子返回了"。 </p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+<a id="a3c025bf742d5d5297483b9c134263eda" name="a3c025bf742d5d5297483b9c134263eda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c025bf742d5d5297483b9c134263eda">&#9670;&#160;</a></span>abiVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t abiVersion</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>宿主的 <span class="tt"><a class="el" href="_shit_script_host_api_8h.html#ab68eaf5492a62a702942228639ecf8ac">SHIT_SCRIPT_HOST_ABI_VERSION</a></span>。 </p>
+
+</div>
+</div>
+<a id="abe6e4d4442f0fc84e0113ad2c8f72242" name="abe6e4d4442f0fc84e0113ad2c8f72242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe6e4d4442f0fc84e0113ad2c8f72242">&#9670;&#160;</a></span>buffer <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char char* buffer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff2566f4c366b48d73479bef43ee4d2e" name="aff2566f4c366b48d73479bef43ee4d2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff2566f4c366b48d73479bef43ee4d2e">&#9670;&#160;</a></span>buffer <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* buffer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9d91c0cdf45e873ac8bc8e06615b930a" name="a9d91c0cdf45e873ac8bc8e06615b930a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d91c0cdf45e873ac8bc8e06615b930a">&#9670;&#160;</a></span>capacity <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char char uint32_t capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a391c992c66c3e5540265a85ec2b9216a" name="a391c992c66c3e5540265a85ec2b9216a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a391c992c66c3e5540265a85ec2b9216a">&#9670;&#160;</a></span>capacity <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68821e929c51bc5932b46c41e4fd99a3" name="a68821e929c51bc5932b46c41e4fd99a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68821e929c51bc5932b46c41e4fd99a3">&#9670;&#160;</a></span>capacity <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char uint32_t capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac14f07f9a4de3184d7c9e30d1415aab9" name="ac14f07f9a4de3184d7c9e30d1415aab9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac14f07f9a4de3184d7c9e30d1415aab9">&#9670;&#160;</a></span>componentUuid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t componentUuid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acbe45433753306a81a9927662e534169" name="acbe45433753306a81a9927662e534169"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbe45433753306a81a9927662e534169">&#9670;&#160;</a></span>hook</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> hook</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aecd219d0b0e830a666b3341632569602" name="aecd219d0b0e830a666b3341632569602"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecd219d0b0e830a666b3341632569602">&#9670;&#160;</a></span>json</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char const char* json</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aed04854c3c3a7a99946b3d3da6fe28a1" name="aed04854c3c3a7a99946b3d3da6fe28a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed04854c3c3a7a99946b3d3da6fe28a1">&#9670;&#160;</a></span>memberName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * memberName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a74fb800cdcc2a8c8f4138fe096fb80a4" name="a74fb800cdcc2a8c8f4138fe096fb80a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74fb800cdcc2a8c8f4138fe096fb80a4">&#9670;&#160;</a></span>number</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> float number</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3b97141d67cfd11e2783984dba2bbb51" name="a3b97141d67cfd11e2783984dba2bbb51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b97141d67cfd11e2783984dba2bbb51">&#9670;&#160;</a></span>other</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> float uint64_t other</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7ba2c3c39dcd4c260ff61daf2a4ed47c" name="a7ba2c3c39dcd4c260ff61daf2a4ed47c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ba2c3c39dcd4c260ff61daf2a4ed47c">&#9670;&#160;</a></span>ownerHandle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t uint64_t ownerHandle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd6bbfd3f8e8a87e0580fb6624055703" name="acd6bbfd3f8e8a87e0580fb6624055703"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd6bbfd3f8e8a87e0580fb6624055703">&#9670;&#160;</a></span>structSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t structSize</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>宿主构建本表时的 <span class="tt">sizeof(ShitScriptHostApi)</span>。 </p>
+
+</div>
+</div>
+<a id="adbebf37b010626a3ca9268fb09748e27" name="adbebf37b010626a3ca9268fb09748e27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbebf37b010626a3ca9268fb09748e27">&#9670;&#160;</a></span>text</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3e3c701c8163806d9258fb968925705c">int32_t</a> float uint64_t const char* text</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>include/ShitEngine/CApi/<a class="el" href="_shit_script_host_api_8h_source.html">ShitScriptHostApi.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_shit_script_host_api.html">ShitScriptHostApi</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

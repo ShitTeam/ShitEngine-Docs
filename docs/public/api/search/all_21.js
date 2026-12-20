@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['插件_0',['插件',['../group__plugin.html',1,'']]]
+  ['弃用列表_0',['弃用列表',['../deprecated.html',1,'']]]
 ];

@@ -1,15 +1,14 @@
 var searchData=
 [
-  ['targetfps_0',['targetFPS',['../struct_shit_1_1_window_config.html#a8705191cbc0ffb20367a9ef2ba000194',1,'Shit::WindowConfig']]],
-  ['textinputgate_1',['textInputGate',['../class_shit_1_1_engine_context.html#af66f2c76efa2d73abacb2576c04beea7',1,'Shit::EngineContext']]],
-  ['texturepath_2',['texturePath',['../struct_shit_1_1_anim_frame.html#a317ee047b4a1a39fcbc2e9b0461ef2b1',1,'Shit::AnimFrame::texturePath'],['../struct_shit_1_1_animation_clip.html#a317ee047b4a1a39fcbc2e9b0461ef2b1',1,'Shit::AnimationClip::texturePath']]],
-  ['threshold_3',['threshold',['../struct_shit_1_1_animator_transition_condition.html#a376acef8954eadc70f4b55e8e0588e13',1,'Shit::AnimatorTransitionCondition']]],
-  ['time_4',['time',['../class_shit_1_1_engine_context.html#ada213df0f23833509981179817b7beab',1,'Shit::EngineContext']]],
-  ['title_5',['title',['../struct_shit_1_1_window_config.html#ac30fed21fe991cc8475ce543929f8b72',1,'Shit::WindowConfig']]],
-  ['tooltip_6',['tooltip',['../struct_shit_1_1_field_meta.html#a830b29afbe8425dad3ae4c16b898b8f6',1,'Shit::FieldMeta']]],
-  ['tostate_7',['toState',['../struct_shit_1_1_animator_transition.html#a1807cdc4ad7fa7ed539b7e391655e086',1,'Shit::AnimatorTransition']]],
-  ['type_8',['type',['../struct_shit_1_1_animator_parameter.html#aae57cf504e0166326d01a5fb9f2fe5dd',1,'Shit::AnimatorParameter::type'],['../struct_shit_1_1_animator_transition_condition.html#a6388a6231fbf1fe619609d0f67f91091',1,'Shit::AnimatorTransitionCondition::type']]],
-  ['typeindex_9',['typeIndex',['../struct_shit_1_1_type_info.html#a179500c846c41a50dfc9fd26d174f458',1,'Shit::TypeInfo']]],
-  ['typename_10',['typeName',['../struct_shit_1_1_prefab_1_1_component_data.html#a3f13bbbf7a2e3a9357c1053612ecb0ff',1,'Shit::Prefab::ComponentData::typeName'],['../struct_shit_1_1_field_info.html#a3f13bbbf7a2e3a9357c1053612ecb0ff',1,'Shit::FieldInfo::typeName'],['../struct_shit_1_1_property_info.html#a3f13bbbf7a2e3a9357c1053612ecb0ff',1,'Shit::PropertyInfo::typeName']]],
-  ['typeregistry_11',['typeRegistry',['../class_shit_1_1_engine_context.html#a9417290b37c4a38af77a107c65a702a0',1,'Shit::EngineContext']]]
+  ['scale_0',['scale',['../struct_shit_api_table.html#a92ad29e268fe3f79f3519ebceb553129',1,'ShitApiTable::scale'],['../struct_shit_api_table.html#a1d28dec57cce925ad92342891bd71e7c',1,'ShitApiTable::scale']]],
+  ['scenemanager_1',['sceneManager',['../class_shit_1_1_engine_context.html#a9b68e0a0516c26a87a9c42a12e248d01',1,'Shit::EngineContext']]],
+  ['serializealways_2',['serializeAlways',['../struct_shit_1_1_field_meta.html#a1f696a3feb39210b5cd2fe903dea99b0',1,'Shit::FieldMeta']]],
+  ['setter_3',['setter',['../struct_shit_1_1_property_info.html#abb11932dcd97931279b28bccbce349ae',1,'Shit::PropertyInfo']]],
+  ['settername_4',['setterName',['../struct_shit_1_1_property_info.html#a9f6840a03ac1c78a7b75aaba4d778661',1,'Shit::PropertyInfo']]],
+  ['size_5',['size',['../struct_shit_1_1_field_info.html#a854352f53b148adc24983a58a1866d66',1,'Shit::FieldInfo::size'],['../struct_shit_1_1_type_info.html#a854352f53b148adc24983a58a1866d66',1,'Shit::TypeInfo::size'],['../struct_shit_1_1_font_key.html#aa6ea9b07932df851a61fa72bd01761fe',1,'Shit::FontKey::size']]],
+  ['source_6',['source',['../struct_shit_1_1_type_info.html#a14ee39a9a59b08e6fad497e78e450f7e',1,'Shit::TypeInfo']]],
+  ['spacing_7',['spacing',['../struct_shit_1_1_animation_clip.html#aedc6398ddf4719ad026969c7a74ab8ba',1,'Shit::AnimationClip']]],
+  ['step_8',['step',['../struct_shit_1_1_field_meta.html#a863c86bdfd96bf9c461846689c2614aa',1,'Shit::FieldMeta']]],
+  ['str_9',['str',['../struct_shit_1_1_field_value.html#a5d55e2558544e2ad2ea0b54f8e3d41fc',1,'Shit::FieldValue']]],
+  ['structsize_10',['structSize',['../struct_shit_api_table.html#acd6bbfd3f8e8a87e0580fb6624055703',1,'ShitApiTable::structSize'],['../struct_shit_script_host_api.html#acd6bbfd3f8e8a87e0580fb6624055703',1,'ShitScriptHostApi::structSize']]]
 ];

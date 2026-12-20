@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['核心框架_0',['核心框架',['../group__core.html',1,'']]]
+  ['新人阅读路径_0',['新人阅读路径',['../index.html#autotoc_md3',1,'']]]
 ];

@@ -192,6 +192,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:af83d38d84c66cc8ea7a83659d941a323" id="r_af83d38d84c66cc8ea7a83659d941a323"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af83d38d84c66cc8ea7a83659d941a323">getTag</a> () const</td></tr>
 <tr class="memitem:a0c36c4965240371f43c896f8d6af7feb" id="r_a0c36c4965240371f43c896f8d6af7feb"><td class="memItemLeft"><a class="el" href="#a032858ae1fe02d2d1170981c2af2d67c">Scene</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a0c36c4965240371f43c896f8d6af7feb">getScene</a> () const</td></tr>
 <tr class="memitem:af9c9255af4b284a0b456483acbfe1b0e" id="r_af9c9255af4b284a0b456483acbfe1b0e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af9c9255af4b284a0b456483acbfe1b0e">isNeedDestroy</a> () const</td></tr>
+<tr class="memitem:a97e301e58185f753feb7a36d6f936393" id="r_a97e301e58185f753feb7a36d6f936393"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a97e301e58185f753feb7a36d6f936393">getUuid</a> () const</td></tr>
+<tr class="memdesc:a97e301e58185f753feb7a36d6f936393"><td class="mdescLeft">&#160;</td><td class="mdescRight">对象持久 ID（单调分配、**永不复用**；构造时确定，跨对象生命周期不变）  <br /></td></tr>
 <tr class="memitem:a354c7d206ec624b9bdbb81f3b788f826" id="r_a354c7d206ec624b9bdbb81f3b788f826"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a354c7d206ec624b9bdbb81f3b788f826">isActive</a> () const</td></tr>
 <tr class="memdesc:a354c7d206ec624b9bdbb81f3b788f826"><td class="mdescLeft">&#160;</td><td class="mdescRight">自身启用标志（isActiveInHierarchy 为含父链的最终生效状态）  <br /></td></tr>
 <tr class="memitem:ae29ff1928c9ccf772dee5613db72f283" id="r_ae29ff1928c9ccf772dee5613db72f283"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae29ff1928c9ccf772dee5613db72f283">isActiveInHierarchy</a> () const</td></tr>
@@ -202,8 +204,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a36f2aa21e8b3898775462d2a378d2e0f" id="r_a36f2aa21e8b3898775462d2a378d2e0f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a36f2aa21e8b3898775462d2a378d2e0f">setScene</a> (<a class="el" href="#a032858ae1fe02d2d1170981c2af2d67c">Scene</a> *scene)</td></tr>
 <tr class="memdesc:a36f2aa21e8b3898775462d2a378d2e0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置所属场景（同时触发未注册组件的 onAttach）  <br /></td></tr>
 <tr class="memitem:a03eb988617fc41944c0de1bbf62a8abf" id="r_a03eb988617fc41944c0de1bbf62a8abf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a03eb988617fc41944c0de1bbf62a8abf">setNeedDestroy</a> (bool needDestroy)</td></tr>
-<tr class="memitem:a8ec3a8d4557c78eebb2cafef428070c3" id="r_a8ec3a8d4557c78eebb2cafef428070c3"><td class="memItemLeft">std::unordered_map&lt; std::type_index, std::unique_ptr&lt; <a class="el" href="class_shit_1_1_component.html">Component</a> &gt; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8ec3a8d4557c78eebb2cafef428070c3">getComponents</a> ()</td></tr>
-<tr class="memdesc:a8ec3a8d4557c78eebb2cafef428070c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取全部组件（按 type_index 索引）  <br /></td></tr>
+<tr class="memitem:ac0175c2c026445e388d8a3f613ba6071" id="r_ac0175c2c026445e388d8a3f613ba6071"><td class="memItemLeft">std::unordered_map&lt; uint32_t, std::unique_ptr&lt; <a class="el" href="class_shit_1_1_component.html">Component</a> &gt; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac0175c2c026445e388d8a3f613ba6071">getComponents</a> ()</td></tr>
+<tr class="memdesc:ac0175c2c026445e388d8a3f613ba6071"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取全部组件（按稳定 typeId 索引）  <br /></td></tr>
 <tr class="memitem:a83fda332b3e926aae80bd38bb1766aad" id="r_a83fda332b3e926aae80bd38bb1766aad"><td class="memTemplParams" colspan="2">template&lt;typename Fn&gt; </td></tr>
 <tr class="memitem:a83fda332b3e926aae80bd38bb1766aad template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a83fda332b3e926aae80bd38bb1766aad">forEachComponent</a> (Fn &amp;&amp;fn)</td></tr>
 <tr class="memdesc:a83fda332b3e926aae80bd38bb1766aad"><td class="mdescLeft">&#160;</td><td class="mdescRight">只读遍历全部组件（供系统补扫等使用，避免暴露内部可变 map） 安全遍历：先快照指针再逐回调，且回调前重验组件仍归属本对象—— 回调内 removeComponent 修改 map 不会使迭代器失效，已移除的组件也不会被调用。  <br /></td></tr>
@@ -224,8 +226,10 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a7e3a4076579262cdc6d8b88ee4e609d8" id="r_a7e3a4076579262cdc6d8b88ee4e609d8"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a7e3a4076579262cdc6d8b88ee4e609d8 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e3a4076579262cdc6d8b88ee4e609d8">removeComponent</a> ()</td></tr>
 <tr class="memdesc:a7e3a4076579262cdc6d8b88ee4e609d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除某个组件  <br /></td></tr>
+<tr class="memitem:a91f45b39dec5ddf95ed06f14a28ac471" id="r_a91f45b39dec5ddf95ed06f14a28ac471"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a91f45b39dec5ddf95ed06f14a28ac471">removeComponentById</a> (uint32_t typeId)</td></tr>
+<tr class="memdesc:a91f45b39dec5ddf95ed06f14a28ac471"><td class="mdescLeft">&#160;</td><td class="mdescRight">按稳定类型 ID 移除组件（编辑器/反射场景用，与 <a class="el" href="#a7e3a4076579262cdc6d8b88ee4e609d8" title="移除某个组件">removeComponent&lt;T&gt;()</a> 等价）  <br /></td></tr>
 <tr class="memitem:af7558288a60c59e96e153044b5050aac" id="r_af7558288a60c59e96e153044b5050aac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af7558288a60c59e96e153044b5050aac">removeComponent</a> (const std::type_index &amp;typeIndex)</td></tr>
-<tr class="memdesc:af7558288a60c59e96e153044b5050aac"><td class="mdescLeft">&#160;</td><td class="mdescRight">按类型索引移除组件（编辑器/反射场景用，与 <a class="el" href="#a7e3a4076579262cdc6d8b88ee4e609d8" title="移除某个组件">removeComponent&lt;T&gt;()</a> 等价）  <br /></td></tr>
+<tr class="memdesc:af7558288a60c59e96e153044b5050aac"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 type_index 移除组件（兼容旧调用点；内部转 typeId 查找）  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 友元</h2></td></tr>
@@ -518,8 +522,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="a8ec3a8d4557c78eebb2cafef428070c3" name="a8ec3a8d4557c78eebb2cafef428070c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8ec3a8d4557c78eebb2cafef428070c3">&#9670;&#160;</a></span>getComponents()</h2>
+<a id="ac0175c2c026445e388d8a3f613ba6071" name="ac0175c2c026445e388d8a3f613ba6071"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0175c2c026445e388d8a3f613ba6071">&#9670;&#160;</a></span>getComponents()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -528,7 +532,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::unordered_map&lt; std::type_index, std::unique_ptr&lt; <a class="el" href="class_shit_1_1_component.html">Component</a> &gt; &gt; &amp; getComponents </td>
+          <td class="memname">std::unordered_map&lt; uint32_t, std::unique_ptr&lt; <a class="el" href="class_shit_1_1_component.html">Component</a> &gt; &gt; &amp; getComponents </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -541,7 +545,11 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>获取全部组件（按 type_index 索引） </p>
+<p>获取全部组件（按稳定 typeId 索引） </p>
+<p>Phase 1.2 把键从 <span class="tt">std::type_index</span> 换成 <span class="tt">uint32_t typeId</span>：</p><ul>
+<li><span class="tt">type_index</span> 是进程内 RTTI 地址，跨 DLL/跨编译器不稳定，C# 侧更不存在；</li>
+<li><span class="tt">typeId</span> 由 <a class="el" href="class_shit_1_1_type_registry.html">TypeRegistry</a> 单调分配、永不复用，是可序列化的跨语言身份。 未注册类型也能拿到 ID（惰性分配），因此"反射表未初始化就挂组件"不会塌成同一个桶。 </li>
+</ul>
 
 </div>
 </div>
@@ -644,6 +652,35 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a97e301e58185f753feb7a36d6f936393" name="a97e301e58185f753feb7a36d6f936393"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97e301e58185f753feb7a36d6f936393">&#9670;&#160;</a></span>getUuid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t getUuid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>对象持久 ID（单调分配、**永不复用**；构造时确定，跨对象生命周期不变） </p>
+<p>用途：跨语言的不透明句柄载体（<span class="tt"><a class="el" href="_shit_api_8h.html">CApi/ShitApi.h</a></span> 的 <span class="tt"><a class="el" href="_shit_api_8h.html#a0143ca54b22b369a1a9b9911397d61da">ShitGameObject</a></span>）。 为什么不直接用 <span class="tt">GameObject*</span>：指针会被分配器复用，已销毁对象的旧指针 会在新对象占用同一地址后静默指向新对象。详见 <span class="tt"><a class="el" href="namespace_shit.html#ac82d780722d886e61b2f3773d9ed0488" title="分配下一个 GameObject 持久 ID（单调递增，**永不复用**，从 1 起，0 保留为&quot;无效&quot;）">GenerateGameObjectUuid</a></span>。</p>
+<p>**不序列化**：<span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里的对象身份是数组下标（<span class="tt">parent</span> 字段就用它）， 运行时 ID 每次加载都会重新分配，落盘反而是错的身份。 </p>
 
 </div>
 </div>
@@ -900,10 +937,38 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>按类型索引移除组件（编辑器/反射场景用，与 <a class="el" href="#a7e3a4076579262cdc6d8b88ee4e609d8" title="移除某个组件">removeComponent&lt;T&gt;()</a> 等价） </p>
+<p>按 type_index 移除组件（兼容旧调用点；内部转 typeId 查找） </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">弃用</a></b></dt><dd>新代码请用 <span class="tt">removeComponentById(TypeInfo::typeId)</span> </dd></dl>
+
+</div>
+</div>
+<a id="a91f45b39dec5ddf95ed06f14a28ac471" name="a91f45b39dec5ddf95ed06f14a28ac471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91f45b39dec5ddf95ed06f14a28ac471">&#9670;&#160;</a></span>removeComponentById()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void removeComponentById </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>typeId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按稳定类型 ID 移除组件（编辑器/反射场景用，与 <a class="el" href="#a7e3a4076579262cdc6d8b88ee4e609d8" title="移除某个组件">removeComponent&lt;T&gt;()</a> 等价） </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">typeIndex</td><td>组件类型索引（TypeInfo::typeIndex / typeid(T)） </td></tr>
+    <tr><td class="paramname">typeId</td><td>组件类型 ID（<span class="tt"><a class="el" href="struct_shit_1_1_type_info.html#a48ce364d8ddef6fd3a3e4f8062ee47bc" title="稳定类型 ID（跨编译器、跨语言、可序列化；0 = 未分配/无效）">TypeInfo::typeId</a></span> / <span class="tt"><a class="el" href="class_shit_1_1_type_registry.html#a7292cd6cb40160e3bfa845b6a9a713b4" title="模板类型的稳定 ID（便捷入口；未注册则惰性分配，永不为 0）">TypeRegistry::TypeIdOf</a>&lt;T&gt;()</span>） </td></tr>
   </table>
   </dd>
 </dl>

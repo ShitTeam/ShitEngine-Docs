@@ -26,6 +26,7 @@ var NAVTREE =
 [
   [ "ShitEngine", "index.html", [
     [ "ShitEngine API 参考", "index.html", "index" ],
+    [ "弃用列表", "deprecated.html", null ],
     [ "专题", "topics.html", "topics" ],
     [ "命名空间", "namespaces.html", [
       [ "命名空间列表", "namespaces.html", "namespaces_dup" ],
@@ -44,7 +45,7 @@ var NAVTREE =
       [ "类成员", "functions.html", [
         [ "全部", "functions.html", "functions_dup" ],
         [ "函数", "functions_func.html", "functions_func" ],
-        [ "变量", "functions_vars.html", null ],
+        [ "变量", "functions_vars.html", "functions_vars" ],
         [ "类型定义", "functions_type.html", null ],
         [ "枚举", "functions_enum.html", null ],
         [ "相关符号", "functions_rela.html", null ]
@@ -54,6 +55,10 @@ var NAVTREE =
       [ "文件列表", "files.html", "files_dup" ],
       [ "文件成员", "globals.html", [
         [ "全部", "globals.html", null ],
+        [ "函数", "globals_func.html", null ],
+        [ "类型定义", "globals_type.html", null ],
+        [ "枚举", "globals_enum.html", null ],
+        [ "枚举值", "globals_eval.html", null ],
         [ "宏定义", "globals_defs.html", null ]
       ] ]
     ] ]
@@ -63,16 +68,18 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_animation_8h.html",
-"class_shit_1_1_animator.html#a595954ce03f80953932eebd46181d5c6",
-"class_shit_1_1_camera_component.html",
-"class_shit_1_1_game_object.html#a354c7d206ec624b9bdbb81f3b788f826",
-"class_shit_1_1_render_system.html#a7d186d8169496a0f410a29378f23942b",
-"class_shit_1_1_sprite.html",
-"class_shit_1_1_transform_component.html#ab7640d4219bddbd4e9e7833d1f4b5ce7",
-"class_shit_1_1_u_i_text.html#a2dfac7d5a90b7c54fb0b0f34450988ee",
-"dir_f2a2c5364f18abe3845af547d1b0be61.html",
-"namespaces.html",
-"struct_shit_1_1_rect.html#aa4f0d3eebc3c443f9be81bf48561a217"
+"class_shit_1_1_animation_component.html#a22ed9beabeba3010a6c840d48157472b",
+"class_shit_1_1_behavior.html#acbe76e0ea44ef342a8c85726573860d4",
+"class_shit_1_1_engine_context.html#ad4db59ccea8946af2bb70f8269e99eeb",
+"class_shit_1_1_log.html#aaceb2649b53765286f8eb9310feedc2a",
+"class_shit_1_1_rigid_body2_d.html#a1d1cfd8ffb84e947f82999c682b666a7a84a8921b25f505d0d2077aeb5db4bc16",
+"class_shit_1_1_sprite_sheet.html#a552ecc5353732e3b89c49296afc62ffa",
+"class_shit_1_1_type_registry.html#a94ff67ce97491c2bbb110891f182c7e6",
+"class_shit_1_1_u_i_text_box.html#ae2a88ae3196156ef0400ab1460aee518",
+"functions_t.html",
+"namespace_shit.html#a94b769a2899b14202ace87b550519a0daf2a6c498fb90ee345d997f888fce3b18",
+"struct_shit_1_1_field_value.html#a88b8ce44427932976d4a30a05bc5f95b",
+"struct_shit_api_table.html#a4f924fae6f6a4ccdca6b9af27c9cf220"
 ];
 
 const SYNCONMSG = '点击 关闭 面板同步';

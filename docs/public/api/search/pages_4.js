@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['新人阅读路径_0',['新人阅读路径',['../index.html#autotoc_md3',1,'']]]
+  ['弃用列表_0',['弃用列表',['../deprecated.html',1,'']]]
 ];

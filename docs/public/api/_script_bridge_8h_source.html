@@ -1,0 +1,311 @@
+<!-- HTML header for doxygen 1.17.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShitEngine: include/ShitEngine/Scripting/ScriptBridge.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<!--BEGIN MATHJAX-->
+<!--END MATHJAX-->
+<!--BEGIN DARKMODE-->
+<!--END DARKMODE-->
+<!--BEGIN MERMAID-->
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<!--END MERMAID-->
+<link href="custom.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<!-- Doxygen Awesome JS -->
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript">
+  // 手动初始化 Doxygen Awesome 组件（不依赖 jQuery）
+  (function() {
+    function init() {
+      // darkmode toggle - 追加到标题栏，确保桌面/移动都可见
+      var toggle = document.createElement('doxygen-awesome-dark-mode-toggle');
+      toggle.title = 'Toggle Light/Dark Mode';
+      toggle.updateIcon();
+      toggle.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;' +
+        'width:44px;height:44px;background:#fff;border:1px solid #ddd;' +
+        'border-radius:50%;cursor:pointer;display:flex;align-items:center;' +
+        'justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(toggle);
+      // 跨站导航：返回手册 / 教程主站（API 站为 engine.shitteam.top 的 /api/ 子路径）
+      var guide = document.createElement('a');
+      guide.href = 'https://engine.shitteam.top';
+      guide.textContent = '📘 手册 / 教程';
+      guide.title = '前往 ShitEngine 主文档站（手册与教程）';
+      guide.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9999;' +
+        'padding:8px 14px;background:#fff;color:#3a4a5a;border:1px solid #ddd;' +
+        'border-radius:22px;cursor:pointer;text-decoration:none;font-size:13px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.15);';
+      document.body.appendChild(guide);
+      // fragment copy
+      DoxygenAwesomeFragmentCopyButton.init();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">ShitEngine<span id="projectnumber">&#160;1.4.2</span>
+   </div>
+   <div id="projectbrief">基于 C++20 与 SDL3 的轻量级 2D 游戏引擎</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_script_bridge_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ScriptBridge.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_script_bridge_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/* ══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> * ScriptBridge —— 引擎侧的托管宿主接入点（阶段 3.1/3.2/3.5）</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * ┌─ 职责边界 ─────────────────────────────────────────────────────────────┐</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * │ 这个类是引擎里**唯一**知道 &quot;ShitScriptHost.dll 存在&quot; 的地方。           │</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * │                                                                      │</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * │   1. 加载 / 卸载 `ShitScriptHost.dll`（与 `PluginManager` 同一套        │</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> * │      LoadLibrary 逻辑，但**不复用**它——见下）；                        │</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * │   2. 取回 `Shit_CreateScriptHostApi` 导出的函数表；                     │</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * │   3. 把宿主枚举出来的托管类型**注册进 `TypeRegistry`**，并为每个类型    │</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * │      装好 factory（产出 `ManagedComponent` 代理）、字段访问器、元数据；  │</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * │   4. 热重载：卸载屏障 → 卸载程序集 → 重新加载 → 重建类型表。            │</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * │                                                                      │</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * │ 引擎其余部分（BehaviorSystem / Prefab / SceneSerializer / Inspector）  │</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * │ **完全不知道托管的存在** —— 它们只看见普通的 `Component*` 与           │</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> * │ `FieldInfo`（accessor 是委托，谁实现的无所谓）。这是 Phase 1.4 把        │</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * │ 「值在哪里」变成可替换的之后拿到的全部好处。                            │</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * └──────────────────────────────────────────────────────────────────────┘</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> * ┌─ 为什么不复用 PluginManager ───────────────────────────────────────────┐</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * │ `ARCHITECTURE_ROADMAP.md` §4 原本设想「`ShitScriptHost.dll` 实现       │</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * │ PluginManager 的 4 个导出函数，于是加载/卸载零改动」。落地时放弃了这个   │</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * │ 方案，理由是**它会把两种完全不同的东西塞进同一个抽象**：                │</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> * │                                                                      │</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * │   - C++ 插件：`RegisterPluginTypes()` **在引擎进程内**直接调            │</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * │     `TypeRegistry::Register`。类型定义在 DLL 里，factory 是 DLL 里的   │</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> * │     函数指针，`UnregisterTypesBySource` 清掉它们就完事。               │</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * │                                                                      │</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * │   - 托管宿主：类型定义**在 CLR 里**，factory 必须回调 `Host_CreateInstance`│</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> * │     才能建实例；而类型**本来就不在引擎进程的 TypeRegistry 里**——需要     │</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> * │     先问宿主「你有哪些类型」（`Host_GetTypeDescriptor`），再翻译成        │</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> * │     `TypeInfo` 装上。这是一段引擎必须主动执行的**注册流程**，不是一次    │</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"> * │     DLL 回调。                                                        │</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment"> * │                                                                      │</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment"> * │ 强行合并的后果是 `PluginManager` 里出现「如果这个插件是托管的就…」的     │</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment"> * │ 分支，而那个分支要做的事（描述符翻译、访问器安装）与插件加载毫无关系。   │</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment"> * │ 分开之后两边各自简单：`PluginManager` 继续只管 C++ 插件（一行不改），    │</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment"> * │ `ScriptBridge` 只管托管宿主。共享的只是最底下那 30 行 LoadLibrary 包装。 │</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"> * └──────────────────────────────────────────────────────────────────────┘</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> * 引擎在**没有 .NET 的机器上也能编译和运行**：本文件不 include 任何托管相关</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> * 头、不链接 hostfxr。宿主 DLL 是运行时按路径尝试加载的，找不到就</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> * `IsAvailable()` 为假，其余一切照常（纯 C++ 项目不受任何影响）。</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#include &quot;<a class="code" href="_core_8h.html">ShitEngine/Core/Core.h</a>&quot;</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#include &quot;<a class="code" href="_shit_script_host_api_8h.html">ShitEngine/CApi/ShitScriptHostApi.h</a>&quot;</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_shit.html">Shit</a> {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">class </span><a class="code hl_class" href="class_shit_1_1_managed_component.html">ManagedComponent</a>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">struct </span><a class="code hl_struct" href="struct_shit_1_1_type_info.html">TypeInfo</a>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="};">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html">   68</a></span>    <span class="keyword">class </span><a class="code hl_define" href="_core_8h.html#a58974cbf2d8d9423b235379fdafb8380">SHIT_API</a> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a> final {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#a274f33bb5d94b931d23cac924848634c">   71</a></span>        <span class="keyword">static</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a>&amp; <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a274f33bb5d94b931d23cac924848634c">Get</a>();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#aabad42e48722dc3c4e7b140dad21b486">   82</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#aabad42e48722dc3c4e7b140dad21b486">Load</a>(<span class="keyword">const</span> std::string&amp; hostDllPath, <span class="keyword">const</span> std::string&amp; assemblyPath);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#a3b6de0309d755948fc19f38c1cda9524">   92</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a3b6de0309d755948fc19f38c1cda9524">Unload</a>();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#a87138a8e87603bc28ef362d43b800701">   95</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a87138a8e87603bc28ef362d43b800701">IsAvailable</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_api != <span class="keyword">nullptr</span> &amp;&amp; m_api-&gt;Host_IsReady(); }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#af435c899e7e8e171d51bfb19c384bace">   98</a></span>        <span class="keyword">const</span> <a class="code hl_struct" href="struct_shit_script_host_api.html">ShitScriptHostApi</a>* <a class="code hl_function" href="class_shit_1_1_script_bridge.html#af435c899e7e8e171d51bfb19c384bace">Api</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_api; }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#a455b07fba56815843a074d0fe1487bfa">  105</a></span>        <a class="code hl_class" href="class_shit_1_1_managed_component.html">ManagedComponent</a>* <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a455b07fba56815843a074d0fe1487bfa">CreateComponent</a>(uint32_t scriptTypeId);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#a4077ca835eed5da67b0f59729c88b048">  117</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a4077ca835eed5da67b0f59729c88b048">Reload</a>(<span class="keyword">const</span> std::string&amp; newAssemblyPath);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#a958b5bd1efa11c34445b770f75405756">  132</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a958b5bd1efa11c34445b770f75405756">ReloadWithSceneBarrier</a>(<span class="keyword">const</span> std::string&amp; newAssemblyPath);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#ad833319194023f352277baa39962aa10">  135</a></span>        <span class="keyword">const</span> std::string&amp; <a class="code hl_function" href="class_shit_1_1_script_bridge.html#ad833319194023f352277baa39962aa10">GetLastHostError</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_lastError; }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#aafba171630e49d5c09c587f1ac6949af">  138</a></span>        <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; <a class="code hl_function" href="class_shit_1_1_script_bridge.html#aafba171630e49d5c09c587f1ac6949af">GetRegisteredTypeNames</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_registeredNames; }</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">  140</a></span>        <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a>(<span class="keyword">const</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="class_shit_1_1_script_bridge.html#aebb7540c748304c61d2f06004e99cace">  141</a></span>        <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a>&amp; <a class="code hl_function" href="class_shit_1_1_script_bridge.html#aebb7540c748304c61d2f06004e99cace">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">ScriptBridge</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <a class="code hl_function" href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">~ScriptBridge</a>();</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordtype">bool</span> acquireApi();</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keywordtype">bool</span> registerManagedTypes();</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="keywordtype">void</span> unregisterManagedTypes();</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keywordtype">void</span>* loadLibrary(<span class="keyword">const</span> std::string&amp; path);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keywordtype">void</span>  freeLibrary(<span class="keywordtype">void</span>* handle);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordtype">void</span>* getSymbol(<span class="keywordtype">void</span>* handle, <span class="keyword">const</span> <span class="keywordtype">char</span>* name);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordtype">void</span>  setError(<span class="keyword">const</span> std::string&amp; msg);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keywordtype">void</span>*                   m_module = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keyword">const</span> <a class="code hl_struct" href="struct_shit_script_host_api.html">ShitScriptHostApi</a>* m_api   = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        std::string             m_hostPath;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        std::string             m_assemblyPath;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        std::string             m_lastError;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        std::vector&lt;std::string&gt; m_registeredNames;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kSourceTag = <span class="stringliteral">&quot;__managed_scripts__&quot;</span>;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    };</div>
+</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>} <span class="comment">// namespace Shit</span></div>
+<div class="ttc" id="a_core_8h_html"><div class="ttname"><a href="_core_8h.html">Core.h</a></div></div>
+<div class="ttc" id="a_core_8h_html_a58974cbf2d8d9423b235379fdafb8380"><div class="ttname"><a href="_core_8h.html#a58974cbf2d8d9423b235379fdafb8380">SHIT_API</a></div><div class="ttdeci">#define SHIT_API</div><div class="ttdef"><b>定义</b> Core.h:14</div></div>
+<div class="ttc" id="a_shit_script_host_api_8h_html"><div class="ttname"><a href="_shit_script_host_api_8h.html">ShitScriptHostApi.h</a></div></div>
+<div class="ttc" id="aclass_shit_1_1_managed_component_html"><div class="ttname"><a href="class_shit_1_1_managed_component.html">Shit::ManagedComponent</a></div><div class="ttdef"><b>定义</b> ManagedComponent.h:49</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_a274f33bb5d94b931d23cac924848634c"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#a274f33bb5d94b931d23cac924848634c">Shit::ScriptBridge::Get</a></div><div class="ttdeci">static ScriptBridge &amp; Get()</div><div class="ttdoc">进程级实例</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_a3b6de0309d755948fc19f38c1cda9524"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#a3b6de0309d755948fc19f38c1cda9524">Shit::ScriptBridge::Unload</a></div><div class="ttdeci">void Unload()</div><div class="ttdoc">卸载宿主（先清类型、再释放 DLL）</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_a4077ca835eed5da67b0f59729c88b048"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#a4077ca835eed5da67b0f59729c88b048">Shit::ScriptBridge::Reload</a></div><div class="ttdeci">bool Reload(const std::string &amp;newAssemblyPath)</div><div class="ttdoc">热重载：卸载屏障 → 卸载程序集 → 重载 → 重建类型表（阶段 3.5）</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_a455b07fba56815843a074d0fe1487bfa"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#a455b07fba56815843a074d0fe1487bfa">Shit::ScriptBridge::CreateComponent</a></div><div class="ttdeci">ManagedComponent * CreateComponent(uint32_t scriptTypeId)</div><div class="ttdoc">按脚本类型 ID 创建一个代理组件（注册时装进 factory 的入口）</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_a6dcd05d1b677745a385f62c41bb0c2f3"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#a6dcd05d1b677745a385f62c41bb0c2f3">Shit::ScriptBridge::ScriptBridge</a></div><div class="ttdeci">ScriptBridge(const ScriptBridge &amp;)=delete</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_a87138a8e87603bc28ef362d43b800701"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#a87138a8e87603bc28ef362d43b800701">Shit::ScriptBridge::IsAvailable</a></div><div class="ttdeci">bool IsAvailable() const</div><div class="ttdoc">宿主是否已加载并就绪</div><div class="ttdef"><b>定义</b> ScriptBridge.h:95</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_a958b5bd1efa11c34445b770f75405756"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#a958b5bd1efa11c34445b770f75405756">Shit::ScriptBridge::ReloadWithSceneBarrier</a></div><div class="ttdeci">bool ReloadWithSceneBarrier(const std::string &amp;newAssemblyPath)</div><div class="ttdoc">热重载的**场景侧**编排（引擎内唯一正确的顺序）</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_aabad42e48722dc3c4e7b140dad21b486"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#aabad42e48722dc3c4e7b140dad21b486">Shit::ScriptBridge::Load</a></div><div class="ttdeci">bool Load(const std::string &amp;hostDllPath, const std::string &amp;assemblyPath)</div><div class="ttdoc">加载宿主 DLL 并注册全部托管脚本类型</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_aafba171630e49d5c09c587f1ac6949af"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#aafba171630e49d5c09c587f1ac6949af">Shit::ScriptBridge::GetRegisteredTypeNames</a></div><div class="ttdeci">const std::vector&lt; std::string &gt; &amp; GetRegisteredTypeNames() const</div><div class="ttdoc">已注册的托管脚本类型名（诊断/日志用）</div><div class="ttdef"><b>定义</b> ScriptBridge.h:138</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_ad833319194023f352277baa39962aa10"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#ad833319194023f352277baa39962aa10">Shit::ScriptBridge::GetLastHostError</a></div><div class="ttdeci">const std::string &amp; GetLastHostError() const</div><div class="ttdoc">最近一次失败的描述（空串 = 无失败）</div><div class="ttdef"><b>定义</b> ScriptBridge.h:135</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_aebb7540c748304c61d2f06004e99cace"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#aebb7540c748304c61d2f06004e99cace">Shit::ScriptBridge::operator=</a></div><div class="ttdeci">ScriptBridge &amp; operator=(const ScriptBridge &amp;)=delete</div></div>
+<div class="ttc" id="aclass_shit_1_1_script_bridge_html_af435c899e7e8e171d51bfb19c384bace"><div class="ttname"><a href="class_shit_1_1_script_bridge.html#af435c899e7e8e171d51bfb19c384bace">Shit::ScriptBridge::Api</a></div><div class="ttdeci">const ShitScriptHostApi * Api() const</div><div class="ttdoc">宿主函数表（未加载返回 nullptr）</div><div class="ttdef"><b>定义</b> ScriptBridge.h:98</div></div>
+<div class="ttc" id="anamespace_shit_html"><div class="ttname"><a href="namespace_shit.html">Shit</a></div><div class="ttdef"><b>定义</b> AnimationClip.h:13</div></div>
+<div class="ttc" id="astruct_shit_1_1_type_info_html"><div class="ttname"><a href="struct_shit_1_1_type_info.html">Shit::TypeInfo</a></div><div class="ttdef"><b>定义</b> TypeInfo.h:213</div></div>
+<div class="ttc" id="astruct_shit_script_host_api_html"><div class="ttname"><a href="struct_shit_script_host_api.html">ShitScriptHostApi</a></div><div class="ttdoc">脚本宿主函数表（由 ShitScriptHost.dll 填满，引擎只读）。</div><div class="ttdef"><b>定义</b> ShitScriptHostApi.h:180</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.17.0-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_c76797f37f06329ec62c77a68991e14f.html">ShitEngine</a></li><li class="navelem"><a href="dir_3f1a92b540a6e2aea9094362cfdee5f7.html">Scripting</a></li><li class="navelem"><a href="_script_bridge_8h.html">ScriptBridge.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -172,6 +172,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_shit_1_
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a558706ef95f65fdca18e76256cb6aab0" id="r_a558706ef95f65fdca18e76256cb6aab0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a558706ef95f65fdca18e76256cb6aab0">isReference</a> () const</td></tr>
 <tr class="memdesc:a558706ef95f65fdca18e76256cb6aab0"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否为组件引用字段（ComponentRef&lt;T&gt;）  <br /></td></tr>
+<tr class="memitem:ae56b46a3252778e3e07f217a4185e078" id="r_ae56b46a3252778e3e07f217a4185e078"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae56b46a3252778e3e07f217a4185e078">hasAccessors</a> () const</td></tr>
+<tr class="memdesc:ae56b46a3252778e3e07f217a4185e078"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否有统一访问器（两者必须同时存在才有意义）  <br /></td></tr>
+<tr class="memitem:a4fe087ab01834dd30d9eab78fbcf8a6a" id="r_a4fe087ab01834dd30d9eab78fbcf8a6a"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4fe087ab01834dd30d9eab78fbcf8a6a">effectiveKind</a> () const</td></tr>
+<tr class="memdesc:a4fe087ab01834dd30d9eab78fbcf8a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">生效的 <span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span>（<span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">kind</a></span> 未设置时按类型名 + 宽度回退推导）  <br /></td></tr>
 <tr class="memitem:a8363464886eec1d714f2943132017463" id="r_a8363464886eec1d714f2943132017463"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#a8363464886eec1d714f2943132017463">GetFieldPtr</a> (void *obj) const</td></tr>
 <tr class="memdesc:a8363464886eec1d714f2943132017463"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取可变对象中字段的指针（用于 in-place 修改）  <br /></td></tr>
 <tr class="memitem:a62f73e00b6063b31e676d9ad6662fec2" id="r_a62f73e00b6063b31e676d9ad6662fec2"><td class="memItemLeft">const void *&#160;</td><td class="memItemRight"><a class="el" href="#a62f73e00b6063b31e676d9ad6662fec2">GetFieldPtr</a> (const void *obj) const</td></tr>
@@ -180,6 +184,10 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a088489ad81830f1d1617cb9e31ef1306"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字段值拷贝到 outBuffer（调用者确保 outBuffer 至少 size 字节）  <br /></td></tr>
 <tr class="memitem:a7f7e7151e55400960f53a6fa775ba135" id="r_a7f7e7151e55400960f53a6fa775ba135"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7f7e7151e55400960f53a6fa775ba135">SetValue</a> (void *obj, const void *value) const</td></tr>
 <tr class="memdesc:a7f7e7151e55400960f53a6fa775ba135"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 value 内容写入到字段（调用者确保 value 指向至少 size 字节的有效数据）  <br /></td></tr>
+<tr class="memitem:a52cd97b15a569d5287acc4ddea7b10e7" id="r_a52cd97b15a569d5287acc4ddea7b10e7"><td class="memItemLeft"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a52cd97b15a569d5287acc4ddea7b10e7">ReadValue</a> (const void *obj) const</td></tr>
+<tr class="memdesc:a52cd97b15a569d5287acc4ddea7b10e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">统一取值入口（**下游一律走这里，不要再用 <span class="tt"><a class="el" href="#a8363464886eec1d714f2943132017463" title="获取可变对象中字段的指针（用于 in-place 修改）">GetFieldPtr</a></span> + 强转**）  <br /></td></tr>
+<tr class="memitem:a05537c3caf0d2f73188f6e69fc128371" id="r_a05537c3caf0d2f73188f6e69fc128371"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a05537c3caf0d2f73188f6e69fc128371">WriteValue</a> (void *obj, const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;value) const</td></tr>
+<tr class="memdesc:a05537c3caf0d2f73188f6e69fc128371"><td class="mdescLeft">&#160;</td><td class="mdescRight">统一写值入口  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
@@ -191,8 +199,47 @@ Public 属性</h2></td></tr>
 <tr class="memdesc:ae798b5109d23cfc98128b29520eef49d"><td class="mdescLeft">&#160;</td><td class="mdescRight">字段元数据（编辑器属性面板用）  <br /></td></tr>
 <tr class="memitem:a77433187068d7df2d7841a7f652165ab" id="r_a77433187068d7df2d7841a7f652165ab"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a77433187068d7df2d7841a7f652165ab">refType</a></td></tr>
 <tr class="memdesc:a77433187068d7df2d7841a7f652165ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用目标类型名（归一化，无命名空间前缀；空 = 普通字段）  <br /></td></tr>
+<tr class="memitem:aed1e02b393ba1389dace7678736e198f" id="r_aed1e02b393ba1389dace7678736e198f"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#aed1e02b393ba1389dace7678736e198f">kind</a> = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td></tr>
+<tr class="memdesc:aed1e02b393ba1389dace7678736e198f"><td class="mdescLeft">&#160;</td><td class="mdescRight">字段语义类别（<span class="tt">Unknown</span> = 不可编解码）  <br /></td></tr>
+<tr class="memitem:a71b0729d1faa9a6c845193e29859d27f" id="r_a71b0729d1faa9a6c845193e29859d27f"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a0191de5d2543fd9718693796bf22a71f">FieldReadFn</a>&#160;</td><td class="memItemRight"><a class="el" href="#a71b0729d1faa9a6c845193e29859d27f">read</a></td></tr>
+<tr class="memdesc:a71b0729d1faa9a6c845193e29859d27f"><td class="mdescLeft">&#160;</td><td class="mdescRight">取值委托；为空表示本字段不支持统一取值（回退到 <span class="tt"><a class="el" href="#aadb6d6eb83e646653a1402032e45dcab">offset</a></span> + <span class="tt">memcpy</span>）  <br /></td></tr>
+<tr class="memitem:a53b08aab883dc18897347af7b1ef616d" id="r_a53b08aab883dc18897347af7b1ef616d"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a92f7dd536e5ed376936b8e16663994e4">FieldWriteFn</a>&#160;</td><td class="memItemRight"><a class="el" href="#a53b08aab883dc18897347af7b1ef616d">write</a></td></tr>
+<tr class="memdesc:a53b08aab883dc18897347af7b1ef616d"><td class="mdescLeft">&#160;</td><td class="mdescRight">写值委托；返回 false 表示类型不兼容且字段未被修改  <br /></td></tr>
+<tr class="memitem:adbe08d1aeaee2aa8121bfaa7362c80ed" id="r_adbe08d1aeaee2aa8121bfaa7362c80ed"><td class="memItemLeft"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#adbe08d1aeaee2aa8121bfaa7362c80ed">elementKind</a> = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td></tr>
+<tr class="memdesc:adbe08d1aeaee2aa8121bfaa7362c80ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">容器元素语义类别（<span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">kind</a> != Container</span> 时无意义）  <br /></td></tr>
+<tr class="memitem:a276ad43ebe844c35703c3a72641e273b" id="r_a276ad43ebe844c35703c3a72641e273b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a276ad43ebe844c35703c3a72641e273b">elementTypeName</a></td></tr>
+<tr class="memdesc:a276ad43ebe844c35703c3a72641e273b"><td class="mdescLeft">&#160;</td><td class="mdescRight">容器元素是反射聚合体时的类型名（去命名空间前缀；否则为空）  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a4fe087ab01834dd30d9eab78fbcf8a6a" name="a4fe087ab01834dd30d9eab78fbcf8a6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fe087ab01834dd30d9eab78fbcf8a6a">&#9670;&#160;</a></span>effectiveKind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> effectiveKind </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生效的 <span class="tt"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db" title="字段的**语义**类别（不是 C++ 类型）">FieldKind</a></span>（<span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">kind</a></span> 未设置时按类型名 + 宽度回退推导） </p>
+<p>为什么需要这个回退：<span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">kind</a></span> 由 <span class="tt"><a class="el" href="class_shit_1_1_type_info_builder.html">TypeInfoBuilder</a></span> 在注册时填。但 <span class="tt"><a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a></span> 是公开结构体，插件、单元测试、编辑器都可能**手工构造**它（只填 <span class="tt"><a class="el" href="#a3f13bbbf7a2e3a9357c1053612ecb0ff">typeName</a></span> / <span class="tt"><a class="el" href="#aadb6d6eb83e646653a1402032e45dcab">offset</a></span> / <span class="tt"><a class="el" href="#a854352f53b148adc24983a58a1866d66">size</a></span>），那类字段的 <span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">kind</a></span> 会是默认的 <span class="tt">Unknown</span>。 若下游只看 <span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">kind</a></span>，这些字段会突然全部变成"不可序列化"——这是 Phase 1.4 之前不存在的行为倒退。</p>
+<p>回退推导用的正是旧实现的判定逻辑（<span class="tt"><a class="el" href="namespace_shit.html#a762d3e55f8a85025258ee5aa2591cb2c" title="从类型名拼写 + 实际字节数推导 FieldKind">FieldKindFromTypeName</a></span>），因此 **手工构造的字段行为与重构前完全一致**；只有走 builder 注册的字段才享受 编译期精确推导（不透明类型不再有"4 字节就按 int32"的风险）。 </p>
+
+</div>
+</div>
 <a id="a62f73e00b6063b31e676d9ad6662fec2" name="a62f73e00b6063b31e676d9ad6662fec2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a62f73e00b6063b31e676d9ad6662fec2">&#9670;&#160;</a></span>GetFieldPtr() <span class="overload">[1/2]</span></h2>
 
@@ -278,6 +325,33 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
+<a id="ae56b46a3252778e3e07f217a4185e078" name="ae56b46a3252778e3e07f217a4185e078"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae56b46a3252778e3e07f217a4185e078">&#9670;&#160;</a></span>hasAccessors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool hasAccessors </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否有统一访问器（两者必须同时存在才有意义） </p>
+
+</div>
+</div>
 <a id="a558706ef95f65fdca18e76256cb6aab0" name="a558706ef95f65fdca18e76256cb6aab0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a558706ef95f65fdca18e76256cb6aab0">&#9670;&#160;</a></span>isReference()</h2>
 
@@ -302,6 +376,34 @@ Public 属性</h2></td></tr>
 </div><div class="memdoc">
 
 <p>是否为组件引用字段（ComponentRef&lt;T&gt;） </p>
+
+</div>
+</div>
+<a id="a52cd97b15a569d5287acc4ddea7b10e7" name="a52cd97b15a569d5287acc4ddea7b10e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52cd97b15a569d5287acc4ddea7b10e7">&#9670;&#160;</a></span>ReadValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> ReadValue </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>统一取值入口（**下游一律走这里，不要再用 <span class="tt"><a class="el" href="#a8363464886eec1d714f2943132017463" title="获取可变对象中字段的指针（用于 in-place 修改）">GetFieldPtr</a></span> + 强转**） </p>
+<p>有访问器时用访问器；否则按 <span class="tt"><a class="el" href="#a4fe087ab01834dd30d9eab78fbcf8a6a" title="生效的 FieldKind（kind 未设置时按类型名 + 宽度回退推导）">effectiveKind()</a></span> 从 <span class="tt">obj + <a class="el" href="#aadb6d6eb83e646653a1402032e45dcab">offset</a></span> 直接读。 两者都没有时返回 <span class="tt">Unknown</span> 的 <span class="tt"><a class="el" href="struct_shit_1_1_field_value.html" title="字段值的中立载体（不依赖宿主对象的内存布局）">FieldValue</a></span>，调用方据此跳过。 </p>
 
 </div>
 </div>
@@ -336,7 +438,88 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
+<a id="a05537c3caf0d2f73188f6e69fc128371" name="a05537c3caf0d2f73188f6e69fc128371"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05537c3caf0d2f73188f6e69fc128371">&#9670;&#160;</a></span>WriteValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool WriteValue </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>obj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_shit_1_1_field_value.html">FieldValue</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>统一写值入口 </p>
+<dl class="section return"><dt>返回</dt><dd>不兼容 / 不支持时返回 false，字段内容保持不变 </dd></dl>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+<a id="adbe08d1aeaee2aa8121bfaa7362c80ed" name="adbe08d1aeaee2aa8121bfaa7362c80ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbe08d1aeaee2aa8121bfaa7362c80ed">&#9670;&#160;</a></span>elementKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> elementKind = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>容器元素语义类别（<span class="tt"><a class="el" href="#aed1e02b393ba1389dace7678736e198f" title="字段语义类别（Unknown = 不可编解码）">kind</a> != Container</span> 时无意义） </p>
+
+</div>
+</div>
+<a id="a276ad43ebe844c35703c3a72641e273b" name="a276ad43ebe844c35703c3a72641e273b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a276ad43ebe844c35703c3a72641e273b">&#9670;&#160;</a></span>elementTypeName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string elementTypeName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>容器元素是反射聚合体时的类型名（去命名空间前缀；否则为空） </p>
+<p>非空 ⇔ <span class="tt"><a class="el" href="#adbe08d1aeaee2aa8121bfaa7362c80ed" title="容器元素语义类别（kind != Container 时无意义）">elementKind</a> == Struct</span>。用它去 <span class="tt"><a class="el" href="class_shit_1_1_type_registry.html#a1d39c27eec2e796611800f76df4390b8">TypeRegistry::Get</a></span> 取成员的 <span class="tt"><a class="el" href="struct_shit_1_1_field_info.html">FieldInfo</a></span> 列表——这是"容器元素是聚合体"唯一可行的运行时表达。 </p>
+
+</div>
+</div>
+<a id="aed1e02b393ba1389dace7678736e198f" name="aed1e02b393ba1389dace7678736e198f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed1e02b393ba1389dace7678736e198f">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4db">FieldKind</a> kind = <a class="el" href="namespace_shit.html#a18fb9f69320a58c56b512bb38ec0f4dba88183b946cc5f0e8c96b2e66e1c74a7e">FieldKind::Unknown</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>字段语义类别（<span class="tt">Unknown</span> = 不可编解码） </p>
+
+</div>
+</div>
 <a id="ae798b5109d23cfc98128b29520eef49d" name="ae798b5109d23cfc98128b29520eef49d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae798b5109d23cfc98128b29520eef49d">&#9670;&#160;</a></span>meta</h2>
 
@@ -381,6 +564,22 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
+<a id="a71b0729d1faa9a6c845193e29859d27f" name="a71b0729d1faa9a6c845193e29859d27f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71b0729d1faa9a6c845193e29859d27f">&#9670;&#160;</a></span>read</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#a0191de5d2543fd9718693796bf22a71f">FieldReadFn</a> read</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取值委托；为空表示本字段不支持统一取值（回退到 <span class="tt"><a class="el" href="#aadb6d6eb83e646653a1402032e45dcab">offset</a></span> + <span class="tt">memcpy</span>） </p>
+
+</div>
+</div>
 <a id="a77433187068d7df2d7841a7f652165ab" name="a77433187068d7df2d7841a7f652165ab"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77433187068d7df2d7841a7f652165ab">&#9670;&#160;</a></span>refType</h2>
 
@@ -422,6 +621,22 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a53b08aab883dc18897347af7b1ef616d" name="a53b08aab883dc18897347af7b1ef616d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53b08aab883dc18897347af7b1ef616d">&#9670;&#160;</a></span>write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_shit.html#a92f7dd536e5ed376936b8e16663994e4">FieldWriteFn</a> write</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写值委托；返回 false 表示类型不兼容且字段未被修改 </p>
 
 </div>
 </div>

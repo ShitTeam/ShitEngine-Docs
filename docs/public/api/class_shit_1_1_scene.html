@@ -191,6 +191,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a8e78398f1721d60fbd3237b4d120f672"><td class="mdescLeft">&#160;</td><td class="mdescRight">场景中是否存在已启用的相机（含延迟添加的 pending 对象）。 运行态加载场景时对象先进 m_pendingAdditions、m_gameObjects 为空， 只扫正式容器会误判"没有相机"而重复注入兜底相机。  <br /></td></tr>
 <tr class="memitem:adedf6af630101825258dda6f3ffd23b5" id="r_adedf6af630101825258dda6f3ffd23b5"><td class="memItemLeft"><a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="#adedf6af630101825258dda6f3ffd23b5">findGameObjectByName</a> (const std::string &amp;name)</td></tr>
 <tr class="memdesc:adedf6af630101825258dda6f3ffd23b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历全部对象（正式 + pending），返回第一个名为 name 的对象。 与 hasEnabledCamera 同理，覆盖 pending 防止运行态漏判。  <br /></td></tr>
+<tr class="memitem:a86da96d5f10b2590864f7295c9e22260" id="r_a86da96d5f10b2590864f7295c9e22260"><td class="memItemLeft">std::vector&lt; <a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a86da96d5f10b2590864f7295c9e22260">collectGameObjects</a> () const</td></tr>
+<tr class="memdesc:a86da96d5f10b2590864f7295c9e22260"><td class="mdescLeft">&#160;</td><td class="mdescRight">收集全部对象指针（正式容器 + 延迟添加队列），**快照**  <br /></td></tr>
 <tr class="memitem:a011567ea2e90782dc7cffbd962549f88" id="r_a011567ea2e90782dc7cffbd962549f88"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a011567ea2e90782dc7cffbd962549f88">addGameObject</a> (std::unique_ptr&lt; <a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> &gt; &amp;&amp;gameObject)</td></tr>
 <tr class="memdesc:a011567ea2e90782dc7cffbd962549f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">延迟添加 GameObject（帧末生效）  <br /></td></tr>
 <tr class="memitem:a9f4ae128a66f2c918b57e58ed9534677" id="r_a9f4ae128a66f2c918b57e58ed9534677"><td class="memItemLeft"><a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a9f4ae128a66f2c918b57e58ed9534677">createGameObject</a> (const std::string &amp;name)</td></tr>
@@ -241,9 +243,9 @@ Public 成员函数</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
-<tr class="memitem:a12df5ad061e5cf7de37fcddaedcb01df" id="r_a12df5ad061e5cf7de37fcddaedcb01df"><td class="memItemLeft">static constexpr float&#160;</td><td class="memItemRight"><a class="el" href="#a12df5ad061e5cf7de37fcddaedcb01df">FIXED_TIME_STEP</a> = 1.0f / 60.0f</td></tr>
+<tr class="memitem:a12df5ad061e5cf7de37fcddaedcb01df" id="r_a12df5ad061e5cf7de37fcddaedcb01df"><td class="memItemLeft">static constexpr float&#160;</td><td class="memItemRight"><a class="el" href="#a12df5ad061e5cf7de37fcddaedcb01df">FIXED_TIME_STEP</a> = <a class="el" href="class_shit_1_1_fixed_step_accumulator.html#ad84bb50ed17084a0c3ceac426706f374">FixedStepAccumulator::kDefaultStep</a></td></tr>
 <tr class="memdesc:a12df5ad061e5cf7de37fcddaedcb01df"><td class="mdescLeft">&#160;</td><td class="mdescRight">固定步长（秒）：onFixedUpdate 与物理模拟的共同节拍  <br /></td></tr>
-<tr class="memitem:ad74deffbf69a93f0125bc95eafd7ed09" id="r_ad74deffbf69a93f0125bc95eafd7ed09"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ad74deffbf69a93f0125bc95eafd7ed09">MAX_FIXED_STEPS_PER_FRAME</a> = 3</td></tr>
+<tr class="memitem:ad74deffbf69a93f0125bc95eafd7ed09" id="r_ad74deffbf69a93f0125bc95eafd7ed09"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ad74deffbf69a93f0125bc95eafd7ed09">MAX_FIXED_STEPS_PER_FRAME</a> = <a class="el" href="class_shit_1_1_fixed_step_accumulator.html#ac86e5184f9d2b37174f22dae7edeb758">FixedStepAccumulator::kDefaultMaxSteps</a></td></tr>
 <tr class="memdesc:ad74deffbf69a93f0125bc95eafd7ed09"><td class="mdescLeft">&#160;</td><td class="mdescRight">单渲染帧最大固定步数（超出丢弃，防死亡螺旋）  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
@@ -366,6 +368,27 @@ Public 成员函数</h2></td></tr>
 </div><div class="memdoc">
 
 <p>延迟添加 GameObject（帧末生效） </p>
+
+</div>
+</div>
+<a id="a86da96d5f10b2590864f7295c9e22260" name="a86da96d5f10b2590864f7295c9e22260"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86da96d5f10b2590864f7295c9e22260">&#9670;&#160;</a></span>collectGameObjects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> * &gt; collectGameObjects </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>收集全部对象指针（正式容器 + 延迟添加队列），**快照** </p>
+<p>为什么需要它：运行态新建的对象先进 <span class="tt">m_pendingAdditions</span>（帧末才并入 正式容器），但它们**已经是可以合法使用的对象**——<span class="tt"><a class="el" href="#a9f4ae128a66f2c918b57e58ed9534677" title="创建并添加 GameObject">createGameObject</a></span> 返回的就是那个指针。只扫 <span class="tt"><a class="el" href="#ae81a7db40b4b7cdc5f0b037e999fd560">getGameObjects()</a></span> 会让"刚创建的对象" 在整整一帧里查不到，于是跨语言句柄解析（<span class="tt">CApi</span>）会把它误判成 已销毁。C++ 侧同样存在这个落差（<span class="tt"><a class="el" href="#adedf6af630101825258dda6f3ffd23b5" title="遍历全部对象（正式 + pending），返回第一个名为 name 的对象。 与 hasEnabledCamera 同理，覆盖 pending 防止运行态漏判。">findGameObjectByName</a></span> 与 <span class="tt"><a class="el" href="#a8e78398f1721d60fbd3237b4d120f672" title="场景中是否存在已启用的相机（含延迟添加的 pending 对象）。 运行态加载场景时对象先进 m_pendingAdditions、m_gameObjects 为空， 只扫正式容器会误判&quot;没有相机&quot;而重...">hasEnabledCamera</a></span> 都是特意覆盖 pending 的），这里把它统一收口。</p>
+<p>返回的是裸指针快照：调用方可以边遍历边销毁（指针只会变成失效， 不会变成悬垂——销毁是延迟的，实际释放发生在帧末/<span class="tt"><a class="el" href="#a476333bb647cc4e1f5a6085a4a8abf00" title="按指针标记销毁">removeGameObject</a></span> 的搬移阶段），但**不要在遍历中解引用已销毁对象的成员**。 </p>
 
 </div>
 </div>
@@ -1107,7 +1130,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">float FIXED_TIME_STEP = 1.0f / 60.0f</td>
+          <td class="memname">float FIXED_TIME_STEP = <a class="el" href="class_shit_1_1_fixed_step_accumulator.html#ad84bb50ed17084a0c3ceac426706f374">FixedStepAccumulator::kDefaultStep</a></td>
         </tr>
       </table>
   </td>
@@ -1131,7 +1154,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int MAX_FIXED_STEPS_PER_FRAME = 3</td>
+          <td class="memname">int MAX_FIXED_STEPS_PER_FRAME = <a class="el" href="class_shit_1_1_fixed_step_accumulator.html#ac86e5184f9d2b37174f22dae7edeb758">FixedStepAccumulator::kDefaultMaxSteps</a></td>
         </tr>
       </table>
   </td>

@@ -208,6 +208,10 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a34f2dae077ca6d1b6e3a39201c79c796" id="r_a34f2dae077ca6d1b6e3a39201c79c796"><td class="memItemLeft"><a class="el" href="#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a34f2dae077ca6d1b6e3a39201c79c796">operator=</a> (<a class="el" href="#a0171e1571f18dc6a27c8b041de55feec">Component</a> &amp;&amp;)=delete</td></tr>
 <tr class="memitem:a9b36b6de005b18dd7c77687d8621774a" id="r_a9b36b6de005b18dd7c77687d8621774a"><td class="memItemLeft"><a class="el" href="#a00df87c957d8f7ee0fc51f07a0542f4a">GameObject</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a9b36b6de005b18dd7c77687d8621774a">getOwner</a> () const</td></tr>
 <tr class="memitem:ab3318796ce9f4c658aa5cd5b65719246" id="r_ab3318796ce9f4c658aa5cd5b65719246"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab3318796ce9f4c658aa5cd5b65719246">isRegistered</a> () const</td></tr>
+<tr class="memitem:ad5d345753c4f2d2eb0b9d2dd92510fef" id="r_ad5d345753c4f2d2eb0b9d2dd92510fef"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ad5d345753c4f2d2eb0b9d2dd92510fef">getTypeId</a> () const</td></tr>
+<tr class="memdesc:ad5d345753c4f2d2eb0b9d2dd92510fef"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件的稳定类型 ID（Phase 1.2：跨语言身份，C# 组件同样适用）  <br /></td></tr>
+<tr class="memitem:a067a4596a9821e5d96777ab3f0498b93" id="r_a067a4596a9821e5d96777ab3f0498b93"><td class="memItemLeft">virtual const <a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a067a4596a9821e5d96777ab3f0498b93">getTypeInfo</a> () const</td></tr>
+<tr class="memdesc:a067a4596a9821e5d96777ab3f0498b93"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件在反射表里的类型身份（阶段 3.2）  <br /></td></tr>
 <tr class="memitem:a97e301e58185f753feb7a36d6f936393" id="r_a97e301e58185f753feb7a36d6f936393"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a97e301e58185f753feb7a36d6f936393">getUuid</a> () const</td></tr>
 <tr class="memdesc:a97e301e58185f753feb7a36d6f936393"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件持久 ID（随 .scene 序列化，是 <a class="el" href="class_shit_1_1_component_ref.html" title="可序列化的组件引用（存 UUID，懒解析，自动失效）">ComponentRef&lt;T&gt;</a> 引用字段的寻址依据）  <br /></td></tr>
 <tr class="memitem:abab895b8aff7bde6865ec1a74624b0e9" id="r_abab895b8aff7bde6865ec1a74624b0e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abab895b8aff7bde6865ec1a74624b0e9">setUuid</a> (uint64_t uuid)</td></tr>
@@ -223,6 +227,8 @@ Protected 属性</h2></td></tr>
 <tr class="memitem:ae8fd281c96362b5079bc11b6ae10007a" id="r_ae8fd281c96362b5079bc11b6ae10007a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae8fd281c96362b5079bc11b6ae10007a">m_isRegistered</a> = false</td></tr>
 <tr class="memitem:a3d8f7ab3c5e355a10d043dc922da7706" id="r_a3d8f7ab3c5e355a10d043dc922da7706"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a3d8f7ab3c5e355a10d043dc922da7706">m_uuid</a> = 0</td></tr>
 <tr class="memdesc:a3d8f7ab3c5e355a10d043dc922da7706"><td class="mdescLeft">&#160;</td><td class="mdescRight">持久 ID（构造时随机分配；0 仅在序列化前尚未赋值时短暂存在）  <br /></td></tr>
+<tr class="memitem:adbaaf1a35fdfbbde70f5673bf0f1b7ba" id="r_adbaaf1a35fdfbbde70f5673bf0f1b7ba"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#adbaaf1a35fdfbbde70f5673bf0f1b7ba">m_typeId</a> = 0</td></tr>
+<tr class="memdesc:adbaaf1a35fdfbbde70f5673bf0f1b7ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">稳定类型 ID（挂载时由 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a> 写入；见 TypeRegistry::typeIdOf）  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 友元</h2></td></tr>
@@ -352,6 +358,70 @@ Protected 属性</h2></td></tr>
 
 </div>
 </div>
+<a id="ad5d345753c4f2d2eb0b9d2dd92510fef" name="ad5d345753c4f2d2eb0b9d2dd92510fef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5d345753c4f2d2eb0b9d2dd92510fef">&#9670;&#160;</a></span>getTypeId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t getTypeId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>组件的稳定类型 ID（Phase 1.2：跨语言身份，C# 组件同样适用） </p>
+<p>由 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a> 在挂载时写入（见 <span class="tt">setTypeId</span>）。未挂载时为 0。 与 <span class="tt">typeid(*this)</span> 的区别：这是**与语言无关的稳定数字**，不受编译器 RTTI 布局影响，也不依赖类型是否已注册进反射表。 </p>
+
+</div>
+</div>
+<a id="a067a4596a9821e5d96777ab3f0498b93" name="a067a4596a9821e5d96777ab3f0498b93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a067a4596a9821e5d96777ab3f0498b93">&#9670;&#160;</a></span>getTypeInfo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const <a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a> * getTypeInfo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>组件在反射表里的类型身份（阶段 3.2） </p>
+<p>**这是「这个组件是什么类型」的唯一正确答案**，序列化 / 检查器 / 预制体 捕获 / 稳定 typeId 分配都必须走它，**不要再用 <span class="tt">typeid(*component)</span>**。</p>
+<p>为什么（托管组件的出现让它从"能省一步"变成了"不改就错"）： 原生组件的类型身份可以由 RTTI 得到——<span class="tt">typeid(*comp)</span> 就是它的真实类。 但 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 是**一个 C++ 类服务 N 个托管脚本类型**（<span class="tt">Player</span> / <span class="tt">Enemy</span> / <span class="tt">Bullet</span>… 在 C++ 侧全是同一个 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span>）。 若下游仍用 <span class="tt">typeid(*comp)</span>：</p><ul>
+<li>所有托管脚本会拿到同一个 typeId → <span class="tt"><a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a></span> 的组件键塌进一个桶， 同一个对象上挂两个不同脚本时后者被静默丢弃；</li>
+<li><span class="tt">.<a class="el" href="group__scene.html" title="场景持有、切换与 .scene 数据驱动加载。">场景管理</a></span> 里托管组件的 <span class="tt">type</span> 会写成 <span class="tt">"<a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a>"</span>， 丢失真正的脚本类型 → 重开场景后脚本全部变成基类，字段全丢；</li>
+<li>检查器会按 <span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 的字段集渲染，而不是脚本自己的 <span class="tt">[Export]</span>。</li>
+</ul>
+<p>默认实现返回 <span class="tt">TypeRegistry::Get(typeid(*this))</span>（对派生类自动正确， 因为 <span class="tt">typeid(*this)</span> 在虚函数里取的是动态类型）；<span class="tt"><a class="el" href="class_shit_1_1_managed_component.html">ManagedComponent</a></span> 覆写它返回脚本自己的 <span class="tt"><a class="el" href="struct_shit_1_1_type_info.html">TypeInfo</a></span>。**下游代码完全看不出差别**—— 与 <span class="tt"><a class="el" href="struct_shit_1_1_field_info.html#a71b0729d1faa9a6c845193e29859d27f" title="取值委托；为空表示本字段不支持统一取值（回退到 offset + memcpy）">FieldInfo::read</a>/write</span> 访问器消掉"原生/托管"差异是同一个手法。 </p>
+
+<p>被 <a class="el" href="class_shit_1_1_managed_component.html#a93346ab7ff317209d37b936a3bf1a2d1">ManagedComponent</a> 重载.</p>
+
+</div>
+</div>
 <a id="a97e301e58185f753feb7a36d6f936393" name="a97e301e58185f753feb7a36d6f936393"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a97e301e58185f753feb7a36d6f936393">&#9670;&#160;</a></span>getUuid()</h2>
 
@@ -429,7 +499,7 @@ Protected 属性</h2></td></tr>
 
 <p>反序列化完成后回调（Prefab::apply 逐组件调用一次，字段已写入）。 用于重建"直写字段绕过了 setter、无法自动触发的引擎状态"（如精灵纹理加载）。 </p>
 
-<p>被 <a class="el" href="class_shit_1_1_animation_component.html#a9270529a4341cf8bf3f6a29a56556366">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#a9270529a4341cf8bf3f6a29a56556366">Animator</a>, <a class="el" href="class_shit_1_1_sprite_renderer.html#a9270529a4341cf8bf3f6a29a56556366">SpriteRenderer</a> , 以及 <a class="el" href="class_shit_1_1_tilemap.html#a9270529a4341cf8bf3f6a29a56556366">Tilemap</a> 重载.</p>
+<p>被 <a class="el" href="class_shit_1_1_animation_component.html#a9270529a4341cf8bf3f6a29a56556366">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#a9270529a4341cf8bf3f6a29a56556366">Animator</a>, <a class="el" href="class_shit_1_1_managed_component.html#a9270529a4341cf8bf3f6a29a56556366">ManagedComponent</a>, <a class="el" href="class_shit_1_1_sprite_renderer.html#a9270529a4341cf8bf3f6a29a56556366">SpriteRenderer</a> , 以及 <a class="el" href="class_shit_1_1_tilemap.html#a9270529a4341cf8bf3f6a29a56556366">Tilemap</a> 重载.</p>
 
 </div>
 </div>
@@ -456,7 +526,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>被 <a class="el" href="class_shit_1_1_animation_component.html#acbef2688cd43fd22241759f89fe12d28">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#acbef2688cd43fd22241759f89fe12d28">Animator</a>, <a class="el" href="class_shit_1_1_behavior.html#acbef2688cd43fd22241759f89fe12d28">Behavior</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#acbef2688cd43fd22241759f89fe12d28">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_camera_component.html#acbef2688cd43fd22241759f89fe12d28">CameraComponent</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#acbef2688cd43fd22241759f89fe12d28">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#acbef2688cd43fd22241759f89fe12d28">Joint2D</a>, <a class="el" href="class_shit_1_1_renderer_component.html#acbef2688cd43fd22241759f89fe12d28">RendererComponent</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#acbef2688cd43fd22241759f89fe12d28">RigidBody2D</a> , 以及 <a class="el" href="class_shit_1_1_u_i_renderer_component.html#acbef2688cd43fd22241759f89fe12d28">UIRendererComponent</a> 重载.</p>
+<p>被 <a class="el" href="class_shit_1_1_animation_component.html#acbef2688cd43fd22241759f89fe12d28">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#acbef2688cd43fd22241759f89fe12d28">Animator</a>, <a class="el" href="class_shit_1_1_behavior.html#acbef2688cd43fd22241759f89fe12d28">Behavior</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#acbef2688cd43fd22241759f89fe12d28">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_camera_component.html#acbef2688cd43fd22241759f89fe12d28">CameraComponent</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#acbef2688cd43fd22241759f89fe12d28">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#acbef2688cd43fd22241759f89fe12d28">Joint2D</a>, <a class="el" href="class_shit_1_1_managed_component.html#acbef2688cd43fd22241759f89fe12d28">ManagedComponent</a>, <a class="el" href="class_shit_1_1_renderer_component.html#acbef2688cd43fd22241759f89fe12d28">RendererComponent</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#acbef2688cd43fd22241759f89fe12d28">RigidBody2D</a> , 以及 <a class="el" href="class_shit_1_1_u_i_renderer_component.html#acbef2688cd43fd22241759f89fe12d28">UIRendererComponent</a> 重载.</p>
 
 </div>
 </div>
@@ -483,7 +553,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>被 <a class="el" href="class_shit_1_1_behavior.html#acbe76e0ea44ef342a8c85726573860d4">Behavior</a>, <a class="el" href="class_shit_1_1_joint2_d.html#acbe76e0ea44ef342a8c85726573860d4">Joint2D</a> , 以及 <a class="el" href="class_shit_1_1_rigid_body2_d.html#acbe76e0ea44ef342a8c85726573860d4">RigidBody2D</a> 重载.</p>
+<p>被 <a class="el" href="class_shit_1_1_behavior.html#acbe76e0ea44ef342a8c85726573860d4">Behavior</a>, <a class="el" href="class_shit_1_1_joint2_d.html#acbe76e0ea44ef342a8c85726573860d4">Joint2D</a>, <a class="el" href="class_shit_1_1_managed_component.html#acbe76e0ea44ef342a8c85726573860d4">ManagedComponent</a> , 以及 <a class="el" href="class_shit_1_1_rigid_body2_d.html#acbe76e0ea44ef342a8c85726573860d4">RigidBody2D</a> 重载.</p>
 
 </div>
 </div>
@@ -510,7 +580,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>被 <a class="el" href="class_shit_1_1_animation_component.html#aee7be93617a6078496df31830d454990">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#aee7be93617a6078496df31830d454990">Animator</a>, <a class="el" href="class_shit_1_1_behavior.html#aee7be93617a6078496df31830d454990">Behavior</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#aee7be93617a6078496df31830d454990">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#aee7be93617a6078496df31830d454990">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#aee7be93617a6078496df31830d454990">Joint2D</a>, <a class="el" href="class_shit_1_1_renderer_component.html#aee7be93617a6078496df31830d454990">RendererComponent</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#aee7be93617a6078496df31830d454990">RigidBody2D</a>, <a class="el" href="class_shit_1_1_u_i_image.html#aee7be93617a6078496df31830d454990">UIImage</a>, <a class="el" href="class_shit_1_1_u_i_renderer_component.html#aee7be93617a6078496df31830d454990">UIRendererComponent</a> , 以及 <a class="el" href="class_shit_1_1_u_i_text.html#aee7be93617a6078496df31830d454990">UIText</a> 重载.</p>
+<p>被 <a class="el" href="class_shit_1_1_animation_component.html#aee7be93617a6078496df31830d454990">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#aee7be93617a6078496df31830d454990">Animator</a>, <a class="el" href="class_shit_1_1_behavior.html#aee7be93617a6078496df31830d454990">Behavior</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#aee7be93617a6078496df31830d454990">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#aee7be93617a6078496df31830d454990">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#aee7be93617a6078496df31830d454990">Joint2D</a>, <a class="el" href="class_shit_1_1_managed_component.html#aee7be93617a6078496df31830d454990">ManagedComponent</a>, <a class="el" href="class_shit_1_1_renderer_component.html#aee7be93617a6078496df31830d454990">RendererComponent</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#aee7be93617a6078496df31830d454990">RigidBody2D</a>, <a class="el" href="class_shit_1_1_u_i_image.html#aee7be93617a6078496df31830d454990">UIImage</a>, <a class="el" href="class_shit_1_1_u_i_renderer_component.html#aee7be93617a6078496df31830d454990">UIRendererComponent</a> , 以及 <a class="el" href="class_shit_1_1_u_i_text.html#aee7be93617a6078496df31830d454990">UIText</a> 重载.</p>
 
 </div>
 </div>
@@ -537,7 +607,7 @@ Protected 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>被 <a class="el" href="class_shit_1_1_behavior.html#ad43b1fbcd8f355c3f312fa47fb3be914">Behavior</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_camera_component.html#ad43b1fbcd8f355c3f312fa47fb3be914">CameraComponent</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">Joint2D</a>, <a class="el" href="class_shit_1_1_renderer_component.html#ad43b1fbcd8f355c3f312fa47fb3be914">RendererComponent</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">RigidBody2D</a> , 以及 <a class="el" href="class_shit_1_1_u_i_renderer_component.html#ad43b1fbcd8f355c3f312fa47fb3be914">UIRendererComponent</a> 重载.</p>
+<p>被 <a class="el" href="class_shit_1_1_behavior.html#ad43b1fbcd8f355c3f312fa47fb3be914">Behavior</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_camera_component.html#ad43b1fbcd8f355c3f312fa47fb3be914">CameraComponent</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">Joint2D</a>, <a class="el" href="class_shit_1_1_managed_component.html#ad43b1fbcd8f355c3f312fa47fb3be914">ManagedComponent</a>, <a class="el" href="class_shit_1_1_renderer_component.html#ad43b1fbcd8f355c3f312fa47fb3be914">RendererComponent</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#ad43b1fbcd8f355c3f312fa47fb3be914">RigidBody2D</a> , 以及 <a class="el" href="class_shit_1_1_u_i_renderer_component.html#ad43b1fbcd8f355c3f312fa47fb3be914">UIRendererComponent</a> 重载.</p>
 
 </div>
 </div>
@@ -566,7 +636,7 @@ Protected 属性</h2></td></tr>
 
 <p>检查器直接写反射字段后回调（字段名）。用于绕过 setter 的直写完成后 重新同步引擎状态（如 Box2D 刚体/形状）。默认无操作。 </p>
 
-<p>被 <a class="el" href="class_shit_1_1_animation_component.html#aadba02841897aadd2819172be6c50058">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#aadba02841897aadd2819172be6c50058">Animator</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#aadba02841897aadd2819172be6c50058">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#aadba02841897aadd2819172be6c50058">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#aadba02841897aadd2819172be6c50058">Joint2D</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#aadba02841897aadd2819172be6c50058">RigidBody2D</a> , 以及 <a class="el" href="class_shit_1_1_tilemap.html#aadba02841897aadd2819172be6c50058">Tilemap</a> 重载.</p>
+<p>被 <a class="el" href="class_shit_1_1_animation_component.html#aadba02841897aadd2819172be6c50058">AnimationComponent</a>, <a class="el" href="class_shit_1_1_animator.html#aadba02841897aadd2819172be6c50058">Animator</a>, <a class="el" href="class_shit_1_1_box_collider2_d.html#aadba02841897aadd2819172be6c50058">BoxCollider2D</a>, <a class="el" href="class_shit_1_1_circle_collider2_d.html#aadba02841897aadd2819172be6c50058">CircleCollider2D</a>, <a class="el" href="class_shit_1_1_joint2_d.html#aadba02841897aadd2819172be6c50058">Joint2D</a>, <a class="el" href="class_shit_1_1_managed_component.html#aadba02841897aadd2819172be6c50058">ManagedComponent</a>, <a class="el" href="class_shit_1_1_rigid_body2_d.html#aadba02841897aadd2819172be6c50058">RigidBody2D</a> , 以及 <a class="el" href="class_shit_1_1_tilemap.html#aadba02841897aadd2819172be6c50058">Tilemap</a> 重载.</p>
 
 </div>
 </div>
@@ -759,6 +829,30 @@ Protected 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="adbaaf1a35fdfbbde70f5673bf0f1b7ba" name="adbaaf1a35fdfbbde70f5673bf0f1b7ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbaaf1a35fdfbbde70f5673bf0f1b7ba">&#9670;&#160;</a></span>m_typeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t m_typeId = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>稳定类型 ID（挂载时由 <a class="el" href="class_shit_1_1_game_object.html" title="游戏物体类">GameObject</a> 写入；见 TypeRegistry::typeIdOf） </p>
 
 </div>
 </div>
